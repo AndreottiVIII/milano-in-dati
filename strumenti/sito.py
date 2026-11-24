@@ -17,7 +17,7 @@ AUTORE = {
     '@type': 'Person',
     'name': 'Davide Caniatti',
     'url': 'https://davidecaniatti.com',
-    'sameAs': ['https://davidecaniatti.com', 'https://davidecaniatti96.substack.com'],
+    'sameAs': ['https://davidecaniatti.com', 'https://www.linkedin.com/in/davide-caniatti-86b54b174'],
 }
 
 # Descrizioni scritte a mano per le pagine dove la frase d'apertura la riempie il JavaScript
