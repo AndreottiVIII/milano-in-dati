@@ -3247,3 +3247,4 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 
 ## 24/11/2026 · Link a LinkedIn al posto di Substack
 - Su richiesta di Davide: nella pagina Il sito (Chi l'ha fatto) «La sua rubrica Milano da Bere» diventa «Il suo profilo LinkedIn» (linkedin.com/in/davide-caniatti-86b54b174); anche nei dati per Google (sameAs dell'autore) di tutte le pagine e in strumenti/sito.py.
+- 24/11: nel riquadro Chi l'ha fatto aggiunta la frase scelta da Davide (versione C): sito senza scopi politici, esercizio di un milanese con l'aiuto dell'IA, chiusa con il finale dei Promessi sposi («Se non v'è dispiaciuta affatto... non s'è fatto apposta»).
