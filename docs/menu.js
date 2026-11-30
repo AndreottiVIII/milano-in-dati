@@ -166,7 +166,8 @@
     { path: 'milanese/', label: 'Il milanese' },
     { path: 'peste/', label: 'La peste del 1630' },
     { path: 'stazioni/', label: 'I treni e le stazioni' },
-    { path: 'bombardamenti/', label: 'Agosto 1943: la Milano bombardata' }
+    { path: 'bombardamenti/', label: 'Agosto 1943: la Milano bombardata' },
+    { path: 'rumore/', label: 'Il rumore di Milano' }
   ];
 
   if (document.getElementById('mid-menu')) return; // già inserito
