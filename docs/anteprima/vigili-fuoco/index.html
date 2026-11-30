@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="it"><head><base href="../../vigili-fuoco/"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milano in dati · Un anno di pompieri</title>
+<meta name="description" content="Che cosa fanno i Vigili del fuoco nella provincia di Milano: incendi, ascensori bloccati, porte da aprire, alberi pericolanti. Un anno intero, il 2024, e gli anni dal 2019.">
+<style>
+:root{
+  --ink:#0b0d12;--ink2:#2f3440;--mut:#5f6673;--grid:#e6e8ec;--axis:#9aa1ad;--bg:#fff;--soft:#f4f5f7;
+  --mi:#E30613;     /* Milano: rosso M1 */
+  --m2:#00A651;--m3:#FFD500;--m4:#0072BC;--m5:#7B3FA0;--or:#F58220;
+  --alt:#6b7280;    /* altre province: grigio */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:8px 16px 32px;overflow-wrap:break-word}
+a{color:#0b57d0}
+h1{font-size:2rem;line-height:1.1;margin:.5em 0 .25em;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 1em;color:var(--ink2);font-size:1.02rem}
+/* numeri in alto */
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+@media(min-width:640px){.hl{grid-template-columns:1fr 1fr 1fr}}
+.hl>a{display:block;color:inherit;text-decoration:none;border-top:6px solid var(--c);background:var(--soft);padding:10px 12px 12px;border-radius:0}
+.hl>a:hover,.hl>a:focus-visible{background:#e9ebef}
+.hl .vai{display:block;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+.hl .n{display:block;font-size:2.4rem;line-height:1;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
+.hl .n small{display:block;font-size:1.05rem;line-height:1.2;font-weight:700;letter-spacing:0;margin:5px 0 0}
+.hl p{margin:0;font-size:.9rem;line-height:1.3;color:var(--ink2)}
+.src{font-size:.78rem;color:var(--mut);margin:.4em 0 1.2em;line-height:1.35}
+/* capitoli */
+h2{font-size:1.45rem;line-height:1.15;margin:2.2em 0 .2em;font-weight:800;padding-top:.5em;border-top:3px solid var(--ink)}
+.fig{margin:1.4em 0 0}
+.fig h3{font-size:1.12rem;line-height:1.25;margin:0 0 .15em;font-weight:750}
+.fig .sub{font-size:.9rem;color:var(--mut);margin:0 0 .5em;line-height:1.3}
+.ch{position:relative;width:100%}
+.ch svg{display:block;overflow:visible;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
+.ch svg text{fill:var(--ink)}
+.ch svg .m{fill:var(--mut);font-size:12px}
+.ch svg .b{font-weight:700}
+.ch svg .w{fill:#fff;font-weight:700;font-size:12px}
+.ch svg .k{fill:var(--ink);font-weight:700;font-size:12px}
+.ch svg .halo{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.ch [data-t]{cursor:pointer}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--ink2);margin:.2em 0 .5em}
+.lg span{white-space:nowrap;display:inline-flex;align-items:center}
+.lg i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px}
+.lg i.ln{height:3px;width:18px;border-radius:2px}
+.lg i.dot{border-radius:50%}
+.lg i.ring{border-radius:50%;background:#fff!important;border:2px solid var(--axis)}
+.notes{list-style:none;padding:0;margin:.5em 0 0;font-size:.88rem;color:var(--ink2)}
+.notes li{display:flex;gap:8px;margin:.35em 0;line-height:1.3}
+.notes li b.nb{flex:0 0 20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem;display:inline-flex;align-items:center;justify-content:center}
+.note{font-size:.88rem;color:var(--ink2);margin:.4em 0 0;line-height:1.35}
+.tip{position:absolute;z-index:20;display:none;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:4px;max-width:260px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+/* piccoli grafici ripetuti */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin:.7em 0 0}
+@media(min-width:640px){.mg{grid-template-columns:1fr 1fr 1fr}}
+.mc{border-top:4px solid var(--c);padding-top:4px;min-width:0}
+.mc .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:.9rem;line-height:1.2;min-height:2.4em}
+.mc .mh b{font-weight:750;min-width:0}
+.mc .mh span{font-weight:800;white-space:nowrap}
+.mc svg{display:block;width:100%;height:auto;overflow:visible}
+.mc .mf{font-size:.8rem;color:var(--mut);line-height:1.25;margin-top:2px}
+/* scegli la tua stazione */
+.pick{margin:.6em 0 .8em}
+.pick label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
+.pick input{width:100%;max-width:420px;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+.pick input:focus-visible{outline:3px solid #0b57d0;outline-offset:1px}
+.tn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.6em 0}
+@media(min-width:560px){.tn{grid-template-columns:repeat(4,1fr)}}
+.tn>div{background:var(--soft);border-top:5px solid var(--c);padding:7px 10px 9px}
+.tn b{display:block;font-size:1.55rem;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.tn span{display:block;font-size:.82rem;color:var(--ink2);line-height:1.25;margin-top:2px}
+.tc h4{font-size:1.05rem;margin:.9em 0 .1em}
+.tc p{margin:.4em 0;font-size:.92rem;color:var(--ink2);line-height:1.35}
+/* in fondo */
+.fondo{margin-top:2.6em;border-top:3px solid var(--ink)}
+details{border-bottom:1px solid var(--grid)}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:750;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;font-weight:400;color:var(--mut)}
+details[open] summary::after{content:"−"}
+details .in{padding:0 0 14px;font-size:.92rem;color:var(--ink2)}
+details .in li{margin:.45em 0}
+details .in ul{padding-left:1.1em;margin:.2em 0}
+dl.par dt{font-weight:700;margin-top:.6em} dl.par dd{margin:0}
+footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
+</style><script src="../menu.js" defer></script></head><body><div style="background:#FFD500;color:#000;font:600 14px/1.3 system-ui,Arial,sans-serif;padding:8px 16px;text-align:center">Anteprima: questa versione non è ancora pubblicata. <a href="../../vigili-fuoco/" style="color:#000">Pagina attuale</a></div><main>
+<h1>Un anno di pompieri</h1>
+<p class="lead">Che cosa fanno i Vigili del fuoco nella provincia di Milano: incendi, ascensori bloccati, porte da aprire, alberi pericolanti. Un anno intero, il 2024, e gli anni dal 2019.</p>
+
+<div class="hl" id="hl"></div>
+<p class="src">Tutti i numeri: Corpo nazionale dei Vigili del fuoco, dati aperti (CC BY 4.0), comando provinciale di Milano: sono gli interventi di <b>tutta la provincia</b>, non solo della città. Anno 2024, l'ultimo con dati completi.</p>
+
+<!-- ============ 1 ============ -->
+<h2 id="un-anno">Un anno di interventi</h2>
+<div class="fig">
+  <h3 id="t-tipi"></h3>
+  <p class="sub">Interventi nel 2024 per tipo, in tutta la provincia di Milano. A destra quanti al giorno. Le barre a colori sono i tipi dei numeri in alto.</p>
+  <div class="ch" id="ch-tipi" role="img" aria-label="Barre orizzontali: interventi dei Vigili del fuoco nella provincia di Milano nel 2024, per tipo"></div>
+  <p class="note" id="nt-tipi"></p>
+  <p class="src">Fonte: Corpo nazionale dei Vigili del fuoco, open data (CC BY 4.0). Un intervento è un'uscita registrata dal comando, non una persona né un mezzo.</p>
+</div>
+
+<div class="fig">
+  <h3 id="t-mesi"></h3>
+  <p class="sub">Per ogni tipo, i dodici mesi. Più il quadretto è scuro, più interventi di un mese medio (il mese medio vale 100). Media degli anni 2022-2024. Il riquadro nero è il mese più carico.</p>
+  <div class="ch" id="ch-mesi" role="img" aria-label="Strisce colorate: quali mesi hanno più interventi per ogni tipo"></div>
+  <p class="src">Fonte: Corpo nazionale dei Vigili del fuoco, open data (CC BY 4.0). Media dei tre anni 2022, 2023 e 2024.</p>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="anno-per-anno">Anno per anno</h2>
+<div class="fig">
+  <h3 id="t-anni"></h3>
+  <p class="sub">Interventi in un anno, dal 2019 al 2024, per tipo. La scala di ogni piccolo grafico parte da zero e ha il suo massimo. In alto a destra la variazione 2024 su 2019.</p>
+  <div class="mg" id="ch-anni"></div>
+  <p class="note" id="nt-anni"></p>
+  <p class="src">Fonte: Corpo nazionale dei Vigili del fuoco, open data (CC BY 4.0). Il 2025 non compare: dall'estate i dati sono incompleti (vedi i limiti in fondo).</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="altre-province">Milano e le altre grandi province</h2>
+<div class="fig">
+  <h3 id="t-prov"></h3>
+  <p class="sub">Interventi del 2024 ogni 10.000 abitanti, nelle dieci province con le città più grandi. Ogni pallino è una provincia; il rosso è Milano; la barretta nera è l’Italia intera.</p>
+  <div class="ch" id="ch-prov" role="img" aria-label="Pallini su una linea: interventi per 10.000 abitanti nelle grandi province italiane, per tipo"></div>
+  <p class="note" id="nt-prov"></p>
+  <p class="src">Fonte: Corpo nazionale dei Vigili del fuoco, open data (CC BY 4.0); residenti: ISTAT, popolazione al 1° gennaio 2024 e 2025, media dei due (CC BY 4.0). Ogni provincia è il territorio del suo comando provinciale.</p>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="pioggia-e-alberi">Pioggia, alberi e acqua</h2>
+<div class="fig">
+  <h3 id="t-pioggia"></h3>
+  <p class="sub">Ogni punto è un mese tra gennaio 2019 e dicembre 2024: a destra quanta pioggia è caduta a Milano, in alto quanti interventi per alberi pericolanti. In blu i mesi con almeno un giorno sopra i 30 mm.</p>
+  <div class="lg" id="lg-pioggia"></div>
+  <div class="ch" id="ch-pioggia" role="img" aria-label="Grafico a punti: pioggia del mese a Milano e interventi per alberi pericolanti in provincia"></div>
+  <p class="note" id="nt-pioggia"></p>
+  <p class="src">Fonte: interventi, Corpo nazionale dei Vigili del fuoco (CC BY 4.0); pioggia: sensori a Milano, come nella pagina <a href="../pioggia/">Pioggia</a>. Sono due cose che si vedono insieme: il grafico non dice che la pioggia sia la causa.</p>
+</div>
+
+<div class="fig">
+  <h3 id="t-acqua"></h3>
+  <p class="sub">Stessa idea per i danni d'acqua e gli allagamenti: la pioggia del mese a destra, gli interventi in alto.</p>
+  <div class="ch" id="ch-acqua" role="img" aria-label="Grafico a punti: pioggia del mese a Milano e interventi per danni d'acqua in provincia"></div>
+  <p class="note">Gli alberi, la neve e la nebbia hanno le loro pagine: <a href="../alberi/">Alberi</a>, <a href="../neve-e-nebbia/">Neve e nebbia</a>.</p>
+  <p class="src">Fonte: interventi, Corpo nazionale dei Vigili del fuoco (CC BY 4.0); pioggia: sensori a Milano (<a href="../pioggia/">Pioggia</a>). Il vento e la grandine non sono nei dati di pioggia.</p>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="il-tuo-tipo">Il tuo tipo di intervento</h2>
+<div class="fig">
+  <h3 id="t-tua"></h3>
+  <p class="sub">Scegli un tipo dall'elenco: vedi ogni mese dal 2019, anno per anno. Più il quadretto è scuro, più interventi. I mesi a righe grigie sono quelli con dati incompleti.</p>
+  <div class="pick"><label for="q-tipo">Tipo di intervento</label><input id="q-tipo" type="text" list="l-tipo" autocomplete="off" placeholder="Scegli un tipo"><datalist id="l-tipo"></datalist></div>
+  <div class="ch" id="ch-tua" role="img" aria-label="Tabella a colori: interventi per mese e per anno del tipo scelto"></div>
+  <p class="note" id="nt-tua"></p>
+  <p class="src">Fonte: Corpo nazionale dei Vigili del fuoco, open data (CC BY 4.0), provincia di Milano.</p>
+</div>
+
+<div class="fondo">
+<details id="limiti"><summary>Limiti dei dati</summary><div class="in"><ul id="limiti-lista"></ul></div></details>
+<details id="parole"><summary>Parole usate</summary><div class="in"><dl class="par">
+<dt>Intervento</dt><dd>Un'uscita dei Vigili del fuoco registrata dal comando. Una stessa uscita può servire più persone, e più squadre che escono insieme contano una volta sola.</dd>
+<dt>Comando provinciale</dt><dd>L'ufficio che coordina i Vigili del fuoco di una provincia. Quello di Milano copre tutta la provincia (oltre tre milioni di abitanti), non solo la città (circa un milione e quattrocentomila).</dd>
+<dt>Ogni 10.000 abitanti</dt><dd>Un modo per confrontare province grandi e piccole: se in una provincia ci sono 20 interventi ogni 10.000 abitanti, in una di 100.000 abitanti ce ne aspetti 200.</dd>
+<dt>Mese medio = 100</dt><dd>Per ogni tipo, il numero medio di interventi di un mese diventa 100. Se un mese vale 150, ha un mezzo in più della media; se vale 50, la metà.</dd>
+<dt>Falso allarme</dt><dd>Un'uscita per un allarme che poi risulta infondato, per esempio un impianto che suona senza che ci sia un incendio.</dd>
+</dl></div></details>
+<details id="metodo"><summary>Come è fatto</summary><div class="in"><ul id="metodo-lista"></ul></div></details>
+<details id="download"><summary>File</summary><div class="in">
+<p>Valori separati da punto e virgola, con la virgola per i decimali.</p>
+<ul>
+<li><a href="data/interventi_milano_mensili.csv">Interventi per tipo e per mese, provincia di Milano, 2019-2026</a></li>
+<li><a href="data/interventi_per_anno_2019_2024.csv">Interventi per tipo e per anno, con la variazione</a></li>
+<li><a href="data/province_per_abitante_2024.csv">Le grandi province: interventi del 2024 e ogni 10.000 abitanti</a></li>
+<li><a href="data/riepilogo.json">Tutti i numeri di questa pagina</a></li>
+</ul>
+<p>I file originali si scaricano dal portale dei dati aperti dei Vigili del fuoco (vedi sotto).</p></div></details>
+</div>
+
+<footer>
+<p><b>Fonti e licenze.</b> Interventi: Corpo nazionale dei Vigili del fuoco, Dipartimento dei Vigili del fuoco, del soccorso pubblico e della difesa civile, «<a href="https://opendata.vigilfuoco.it/">Portale Open Data</a>», schede «Interventi di soccorso tecnico urgente» per tipo e per mese, comando provinciale; licenza CC BY 4.0; schede aggiornate dal Corpo l’8 novembre 2026. Residenti: ISTAT, «<a href="https://demo.istat.it/app/?i=POS&amp;l=it">Popolazione residente per età e sesso al 1° gennaio</a>», per provincia (CC BY 4.0). Pioggia: sensori a Milano, come nella pagina <a href="../pioggia/">Pioggia</a>. File scaricati il 30 novembre 2026.</p>
+<p>Programmi e note: <a href="https://github.com/AndreottiVIII/milano-in-dati">github.com/AndreottiVIII/milano-in-dati</a>.</p>
+</footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+'use strict';
+var DATA='data/';
+var CS=getComputedStyle(document.documentElement);
+function cv(n){return CS.getPropertyValue(n).trim()}
+var C={mi:cv('--mi'),m2:cv('--m2'),m3:cv('--m3'),m4:cv('--m4'),m5:cv('--m5'),or:cv('--or'),alt:cv('--alt'),grid:cv('--grid'),axis:cv('--axis'),mut:cv('--mut'),ink:cv('--ink'),ink2:cv('--ink2'),light:'#c9ced6',ghost:'#dfe2e7'};
+/* un colore per ciascun tipo dei numeri in alto; gli altri tipi sono grigi */
+var COL={totale:C.mi,incendi:C.or,porte:C.m3,ascensori:C.m4,alberi:C.m2,animali:C.m5};
+function colk(k){return COL[k]||C.alt}
+var MN=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+var MI=['G','F','M','A','M','G','L','A','S','O','N','D'];
+var D,TK={};
+
+/* ---------- formattazione ---------- */
+function grp(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function f0(x){if(x==null)return '';var r=Math.round(x);return (r<0?'−':'')+grp(String(Math.abs(r)))}
+function f1(x){if(x==null)return '';var r=(Math.round(Math.abs(x)*10)/10).toFixed(1).split('.');return (x<0&&+r.join('.')>0?'−':'')+grp(r[0])+','+r[1]}
+function sg0(x){var r=Math.round(x);return (r>0?'+':r<0?'−':'')+grp(String(Math.abs(r)))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+function last(a){return a[a.length-1]}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function pctv(a,b){return (b/a-1)*100}
+function dec(x){return x>=10?f0(x):f1(x)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function minimo(a){return Math.min.apply(null,a)}
+function massimo(a){return Math.max.apply(null,a)}
+function mix(c1,c2,t){var a=[1,3,5].map(function(i){return parseInt(c1.substr(i,2),16)}),b=[1,3,5].map(function(i){return parseInt(c2.substr(i,2),16)});return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+
+/* ---------- svg ---------- */
+var cvs=document.createElement('canvas').getContext('2d');
+function tw(s,size,bold){cvs.font=(bold?'700 ':'400 ')+(size||13)+'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';return cvs.measureText(String(s).replace(/&[a-z]+;/g,'x')).width}
+function r1(v){return Math.round(v*10)/10}
+function T(x,y,s,o){o=o||{};return '<text x="'+r1(x)+'" y="'+r1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.c?' class="'+o.c+'"':'')+(o.st?' style="'+o.st+'"':'')+'>'+s+'</text>'}
+function L(x1,y1,x2,y2,col,w,extra){return '<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+(col||C.grid)+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'}
+function tip(h){return ' data-t="'+esc(h)+'"'}
+function svgOpen(W,H,extra){return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"'+(extra||' aria-hidden="true"')+'>'}
+function sw(c){return '<i style="background:'+c+'"></i>'}
+function width(id){return Math.max(300,Math.floor($(id).clientWidth))}
+function PATH(pts){return 'M'+pts.map(function(p){return r1(p[0])+' '+r1(p[1])}).join('L')}
+
+/* ---------- riquadro al tocco ---------- */
+var TIP=$('tip');
+function showTip(e,el){
+  TIP.innerHTML=el.getAttribute('data-t');TIP.style.display='block';
+  var w=TIP.offsetWidth,h=TIP.offsetHeight,vw=document.documentElement.clientWidth;
+  var x=e.pageX+12,y=e.pageY-h-14;
+  if(x+w>window.scrollX+vw-8)x=e.pageX-w-12;
+  if(x<window.scrollX+8)x=window.scrollX+8;
+  if(y<window.scrollY+8)y=e.pageY+18;
+  TIP.style.left=x+'px';TIP.style.top=y+'px';
+}
+document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var el=e.target.closest&&e.target.closest('[data-t]');if(el)showTip(e,el);else TIP.style.display='none'});
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-t]');if(el)showTip(e,el);else TIP.style.display='none'});
+window.addEventListener('scroll',function(){if(TIP.style.display==='block'&&!matchMedia('(hover:hover)').matches)TIP.style.display='none'},{passive:true});
+
+/* ---------- dati ---------- */
+function getJ(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
+getJ(DATA+'riepilogo.json').then(function(r){
+  D=r;D.tipi.forEach(function(t){TK[t.k]=t});
+  try{tutto()}catch(e){console.error(e);$('hl').innerHTML='<p>Errore nella pagina: '+esc(e.message)+'</p>'}
+}).catch(function(e){$('hl').innerHTML='<p>Dati non caricati: '+esc(e.message)+'</p>'});
+
+var RD=[],CUR=null;
+function draw(f){f();RD.push(f)}
+function tutto(){
+  highlights();
+  draw(tipi);draw(mesi);draw(anni);draw(prov);draw(function(){pioggia('ch-pioggia','alberi','t-pioggia','nt-pioggia')});draw(function(){pioggia('ch-acqua','acqua','t-acqua')});
+  tua();limiti();metodo();
+  var rt,lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rt);rt=setTimeout(function(){RD.forEach(function(f){f()});if(CUR)griglia(CUR)},150)});
+}
+var A=2024,GG=366; /* anno di riferimento e giorni dell'anno (il 2024 era bisestile) */
+function y24(k){return TK[k].anni[A]}
+function mesePicco(t){return MN[t.mese_max-1]}
+function altriNomi(k){return TK[k].nome.toLowerCase()}
+
+/* ---------- in alto: i numeri ---------- */
+function highlights(){
+  var tot=y24('totale'),day=tot/GG,I=TK.incendi,P=TK.porte,AS=TK.ascensori,AL=TK.alberi,AN=TK.animali;
+  var pr=D.province,mi=pr[0],byN={};pr.forEach(function(p){byN[p.nome]=p});
+  var picco=D.pioggia.filter(function(r){return r.alberi!=null&&r.anno<=2024}).sort(function(a,b){return b.alberi-a.alberi})[0];
+  var Tn=[
+    {c:C.mi,h:'t-tipi',n:f0(tot),u:' interventi',p:'nel 2024 in provincia di Milano: '+f0(day)+' al giorno, uno ogni '+f0(1440/day)+' minuti.'},
+    {c:C.or,h:'t-mesi',n:f0(y24('incendi')),u:' incendi',p:'nel 2024: '+f0(y24('incendi')/GG)+' al giorno, quasi uguali in tutti i mesi: in Italia l’estate ne porta il doppio.'},
+    {c:C.m3,h:'t-anni',n:f0(y24('porte')),u:' porte da aprire',p:'nel 2024, '+f0(y24('porte')/GG)+' al giorno: '+sg0(pctv(P.anni[2019],P.anni[A]))+'% sul 2019.'},
+    {c:C.m4,h:'t-prov',n:f0(y24('ascensori')),u:' ascensori bloccati',p:'nel 2024: uno ogni '+f1(GG*24/y24('ascensori'))+' ore. Ogni 10.000 abitanti: '+f1(mi.per_10mila.ascensori)+', a Roma '+f1(byN['Roma'].per_10mila.ascensori)+'.'},
+    {c:C.m2,h:'t-pioggia',n:f0(y24('alberi')),u:' alberi pericolanti',p:'nel 2024. Il mese peggiore dal 2019: '+MN[picco.mese-1]+' '+picco.anno+', con '+f0(picco.alberi)+' interventi.'},
+    {c:C.m5,h:'t-tua',n:f0(y24('animali')),u:' animali salvati',p:'interventi nel 2024 per salvare un animale: quasi due al giorno.'}
+  ];
+  $('hl').innerHTML=Tn.map(function(t){return '<a href="#'+t.h+'" style="--c:'+t.c+'"><b class="n">'+t.n+(t.u?'<small>'+t.u+'</small>':'')+'</b><p>'+t.p+'</p><span class="vai">↓ il grafico</span></a>'}).join('');
+}
+
+/* ---------- 1. barre per tipo ---------- */
+function tipi(){
+  var box=$('ch-tipi'),W=width('ch-tipi'),rows=D.tipi.filter(function(t){return t.k!=='totale'}).sort(function(a,b){return b.anni[A]-a.anni[A]});
+  var mx=rows[0].anni[A],vw=Math.ceil(tw('99.999',13,true))+8,bw=W-vw,rh=40,top=2,H=top+rows.length*rh,s=svgOpen(W,H),tot=y24('totale');
+  rows.forEach(function(t,i){
+    var y=top+i*rh,v=t.anni[A],col=colk(t.k),pd=v/GG;
+    s+=T(0,y+14,esc(t.nome),{c:'b'})+T(W,y+14,dec(pd)+' al giorno',{a:'end',c:'m'});
+    s+='<rect x="0" y="'+(y+20)+'" width="'+r1(Math.max(2,v/mx*bw))+'" height="14" fill="'+col+'"/>';
+    s+=T(v/mx*bw+6,y+32,f0(v),{c:'b'});
+    s+='<rect x="0" y="'+y+'" width="'+W+'" height="'+(rh-2)+'" fill="transparent"'+tip('<b>'+esc(t.nome)+'</b><br>2024: '+f0(v)+' interventi<br>'+dec(pd)+' al giorno, uno ogni '+f1(GG*24/v)+' ore<br>'+f1(v/tot*100)+'% di tutti gli interventi')+'/>';
+  });
+  box.innerHTML=s+'</svg>';
+  var p1=rows[0],p2=rows[1],somma=0;rows.forEach(function(t){somma+=t.anni[A]});
+  $('t-tipi').textContent='Nel 2024 i Vigili del fuoco della provincia di Milano sono intervenuti '+f0(tot)+' volte, '+f0(tot/GG)+' al giorno: il tipo più frequente è «'+p1.nome.toLowerCase()+'», '+f0(p1.anni[A])+' volte';
+  $('nt-tipi').textContent='I dodici tipi sommano '+f0(somma)+' interventi su '+f0(tot)+': il resto sono altri tipi, per esempio recuperi di merci e beni, soccorsi per fughe di sostanze, aeroporti e porti, e uscite poi non più necessarie.';
+}
+
+/* ---------- 2. strisce dei mesi ---------- */
+function mesi(){
+  var box=$('ch-mesi'),W=width('ch-mesi'),rows=D.tipi.filter(function(t){return t.k!=='totale'}),RR=[];
+  rows.forEach(function(t){RR.push({t:t,nome:t.nome,ix:t.indice_mesi,ita:false});if(t.k==='incendi')RR.push({t:t,nome:'Incendi in tutta Italia',ix:t.italia_indice_mesi,ita:true})});
+  var cw=W/12,ch=22,bh=ch+22+8,top=18,H=top+RR.length*bh+22,s=svgOpen(W,H);
+  MI.forEach(function(l,i){s+=T(i*cw+cw/2,12,l,{a:'middle',c:'m'});s+=T(i*cw+cw/2,H-6,l,{a:'middle',c:'m'})});
+  RR.forEach(function(q,j){
+    var y=top+j*bh,pk=q.ix.indexOf(massimo(q.ix)),ex=q.ix[pk]-100,t=q.t,piatta=!q.ita&&massimo(q.ix)-minimo(q.ix)<40;
+    s+=T(0,y+13,esc(q.nome),{c:'b',st:q.ita?'fill:'+C.mut:''})+T(W,y+13,piatta?'nessun mese spicca':q.ita?MN[pk]+' '+sg0(ex)+'%':MN[pk]+' '+sg0(ex)+'%',{a:'end',c:'m'});
+    q.ix.forEach(function(ix,i){
+      var f=Math.max(0,Math.min(1,(ix-70)/110));
+      s+='<rect x="'+r1(i*cw+0.8)+'" y="'+(y+19)+'" width="'+r1(cw-1.6)+'" height="'+ch+'" fill="'+mix('#eef1f5',q.ita?'#6b7280':'#0072BC',f)+'"'+tip('<b>'+esc(q.nome)+'</b>, '+MN[i]+'<br>'+(q.ita?'':f0(t.mesi_tipici[i])+' interventi in un mese tipico<br>')+'indice '+f0(ix)+' (mese medio = 100)')+'/>';
+    });
+    if(!piatta)s+='<rect x="'+r1(pk*cw+0.8)+'" y="'+(y+19)+'" width="'+r1(cw-1.6)+'" height="'+ch+'" fill="none" stroke="'+C.ink+'" stroke-width="2.2" pointer-events="none"/>';
+  });
+  box.innerHTML=s+'</svg>';
+  function ampio(t){return massimo(t.indice_mesi)-minimo(t.indice_mesi)}
+  var est=rows.filter(function(t){return t.mese_max>=6&&t.mese_max<=8&&ampio(t)>=40}),piatti=rows.filter(function(t){return ampio(t)<40}),inc=TK.incendi;
+  var tx=numP(est.length)+' tipi su '+numP(rows.length).toLowerCase()+' hanno un mese chiaramente più carico tra giugno e agosto';
+  if(piatti.length)tx+='; '+piatti.map(function(t){return t.nome.toLowerCase()}).join(' e ').replace('incendi ed esplosioni','gli incendi').replace('soccorso a persone','il soccorso a persone')+' quasi non hanno stagione'+(piatti.indexOf(inc)>=0?', mentre in tutta Italia gli incendi di luglio sono '+f1(massimo(inc.italia_indice_mesi)/100)+' volte il mese medio':'');
+  $('t-mesi').textContent=tx;
+}
+function numP(n){var a=['Nessuno','Uno','Due','Tre','Quattro','Cinque','Sei','Sette','Otto','Nove','Dieci','Undici','Dodici'];return a[n]||String(n)}
+
+/* ---------- 3. piccoli grafici anno per anno ---------- */
+function anni(){
+  var box=$('ch-anni'),W=width('ch-anni'),cols=W>=640?3:2,cw=(W-(cols-1)*14)/cols,yrs=D.meta.anni;
+  var rows=D.tipi.filter(function(t){return t.k!=='totale'}).sort(function(a,b){return pctv(b.anni[2019],b.anni[A])-pctv(a.anni[2019],a.anni[A])});
+  var h=70,mg={l:2,r:6,t:8,b:4};
+  box.innerHTML=rows.map(function(t){
+    var vals=yrs.map(function(a){return t.anni[a]}),mx=massimo(vals),v=pctv(vals[0],vals[vals.length-1]),col=colk(t.k);
+    var X=function(i){return mg.l+i*(cw-mg.l-mg.r)/(yrs.length-1)},Y=function(x){return mg.t+(h-mg.t-mg.b)*(1-x/(mx*1.08))};
+    var s='<svg viewBox="0 0 '+r1(cw)+' '+h+'" width="'+r1(cw)+'" height="'+h+'" aria-hidden="true">';
+    s+=L(mg.l,Y(0),cw-mg.r,Y(0),C.axis,1);
+    s+='<path d="'+PATH(vals.map(function(x,i){return [X(i),Y(x)]}))+'" fill="none" stroke="'+C.ink+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    s+='<circle cx="'+r1(X(0))+'" cy="'+r1(Y(vals[0]))+'" r="3.4" fill="#fff" stroke="'+C.ink+'" stroke-width="1.6"/>';
+    s+='<circle cx="'+r1(X(vals.length-1))+'" cy="'+r1(Y(last(vals)))+'" r="4.6" fill="'+col+'" stroke="'+C.ink+'" stroke-width="1.2"/>';
+    s+='</svg>';
+    var det='<b>'+esc(t.nome)+'</b><br>'+yrs.map(function(a,i){return a+': '+f0(vals[i])}).join('<br>');
+    return '<div class="mc" style="--c:'+col+'" data-t="'+esc(det)+'"><div class="mh"><b>'+esc(t.nome)+'</b><span style="color:'+(v>=0?'#00803f':C.mi)+'">'+sg0(v)+'%</span></div>'+s+'<div class="mf">2019: '+f0(vals[0])+' → 2024: <b style="color:var(--ink)">'+f0(last(vals))+'</b></div></div>';
+  }).join('');
+  var su=rows.filter(function(t){return pctv(t.anni[2019],t.anni[A])>0}),tt=TK.totale;
+  var best=rows[0],worst=rows[rows.length-1];
+  var gr=rows.filter(function(t){return pctv(t.anni[2019],t.anni[A])>0}),pt=pctv(tt.anni[2019],tt.anni[A]);
+  $('t-anni').textContent='Dal 2019 al 2024 gli interventi totali '+(pt<0?'calano del '+f0(-pt):'salgono del '+f0(pt))+'%: '+(gr.length?(gr.length===1?'cresce un solo tipo':'crescono '+numP(gr.length).toLowerCase()+' tipi')+' ('+gr.map(function(t){return t.nome.toLowerCase()+' '+sg0(pctv(t.anni[2019],t.anni[A]))+'%'}).join(', ')+'), ':'non cresce nessun tipo, ')+'il calo maggiore: '+worst.nome.toLowerCase()+' ('+sg0(pctv(worst.anni[2019],worst.anni[A]))+'%)';
+  var g=D.tipi.filter(function(t){return t.gen_mag_2024>0});
+  var tg=TK.totale;
+  $('nt-anni').textContent='Totale in tutti i tipi: '+yrs.map(function(a){return a+' '+f0(tt.anni[a])}).join(', ')+'. Il 2020 è l\'anno del Covid. Nei primi cinque mesi del 2025, gli ultimi con dati completi, gli interventi totali sono '+f0(tg.gen_mag_2025)+' contro '+f0(tg.gen_mag_2024)+' dello stesso periodo del 2024 ('+sg0(pctv(tg.gen_mag_2024,tg.gen_mag_2025))+'%).';
+}
+
+/* ---------- 4. le province, per abitante ---------- */
+function prov(){
+  var box=$('ch-prov'),W=width('ch-prov'),ROW=['totale','soccorso','incendi','porte','ascensori','alberi','animali'],P=D.province,I=D.italia;
+  var pl=10,pr=10,pw=W-pl-pr,rh=100,top=2,H=top+ROW.length*rh,s=svgOpen(W,H);
+  var named={Milano:1,Roma:1,Napoli:1,Torino:1};
+  ROW.forEach(function(k,i){
+    var y=top+i*rh,nm=k==='totale'?'Tutti gli interventi':TK[k].nome,vals=P.map(function(p){return {n:p.nome,v:p.per_10mila[k],p:p}}),iv=I.per_10mila[k];
+    var mx=massimo(vals.map(function(v){return v.v}).concat([iv]))*1.04,X=function(v){return pl+v/mx*pw},ay=y+62;
+    s+=T(0,y+14,esc(nm)+' <tspan class="m" style="font-weight:400">ogni 10.000 abitanti</tspan>',{c:'b'});
+    s+=L(pl,ay,W-pr,ay,C.grid,3);
+    s+=T(pl,y+14+0,'',{});
+    /* province */
+    var ord=vals.slice().sort(function(a,b){return a.n==='Milano'?1:b.n==='Milano'?-1:a.v-b.v});
+    ord.forEach(function(q){var mi=q.n==='Milano';
+      s+='<circle cx="'+r1(X(q.v))+'" cy="'+ay+'" r="'+(mi?9:6)+'" fill="'+(mi?C.mi:'#8b919c')+'" stroke="#fff" stroke-width="1.8"'+tip('<b>'+q.n+'</b><br>'+f1(q.v)+' ogni 10.000 abitanti<br>'+f0(q.p.n[k])+' interventi, '+f0(q.p.pop_media)+' residenti')+'/>'});
+    /* Italia: una barretta nera che attraversa la linea */
+    s+=L(X(iv),ay-16,X(iv),ay+16,C.ink,2.6)+'<rect x="'+r1(X(iv)-8)+'" y="'+(ay-16)+'" width="16" height="32" fill="transparent"'+tip('<b>Italia</b><br>'+f1(iv)+' ogni 10.000 abitanti<br>'+f0(I.n[k])+' interventi nel 2024')+'/>';
+    /* etichette: sopra e sotto, a due livelli */
+    var imp=[],srt=vals.slice().sort(function(a,b){return b.v-a.v}),mxv=srt[0].n,mnv=last(srt).n;
+    ['Milano','Roma','Napoli','Torino',mxv,mnv].forEach(function(n){if(imp.indexOf(n)<0)imp.push(n)});
+    var placed=[],lv=[[-1,ay-15],[1,ay+22],[-2,ay-31],[2,ay+38]],lns='',txs='',todo=imp.map(function(n){var q=vals.filter(function(v){return v.n===n})[0];return {x:X(q.v),lab:n==='Milano'?'Milano '+f1(q.v):n,st:n==='Milano'?'fill:'+C.mi:''}});
+    todo.push({x:X(iv),lab:'Italia',st:'fill:'+C.mut});
+    todo.forEach(function(q){
+      var w=tw(q.lab,12,true)+4,x=q.x,l=Math.max(0,Math.min(W-w,x-w/2));
+      for(var j=0;j<lv.length;j++){
+        var yy=lv[j][1],ok=true;
+        for(var m=0;m<placed.length&&ok;m++){var p=placed[m];if(p.y===yy&&l<p.l+p.w+2&&l+w+2>p.l)ok=false}
+        if(ok){placed.push({l:l,w:w,y:yy});
+          lns+=L(x,ay+(lv[j][0]<0?-9:9),x,yy+(lv[j][0]<0?3:-11),'#9aa1ad',1);
+          txs+=T(l+2,yy,esc(q.lab),{c:'halo b',st:'font-size:12px;'+q.st});break}
+      }
+    });
+    s+=lns+txs;
+  });
+  box.innerHTML=s+'</svg>';
+  var m=P[0],r=P.filter(function(p){return p.nome==='Roma'})[0],n=P.filter(function(p){return p.nome==='Napoli'})[0],to=P.filter(function(p){return p.nome==='Torino'})[0];
+  var rk=P.slice().sort(function(a,b){return b.per_10mila.totale-a.per_10mila.totale}).map(function(p){return p.nome}).indexOf('Milano')+1;
+  $('t-prov').textContent='Ogni 10.000 abitanti Milano ha avuto '+f0(m.per_10mila.totale)+' interventi nel 2024: '+(rk===1?'più':rk===P.length?'meno':'al posto '+rk+' su '+P.length+' tra')+' di Roma ('+f0(r.per_10mila.totale)+'), Napoli ('+f0(n.per_10mila.totale)+') e Torino ('+f0(to.per_10mila.totale)+')';
+  var PH={};
+  ROW.forEach(function(k){if(k==='totale')return;var o=P.slice().sort(function(a,b){return b.per_10mila[k]-a.per_10mila[k]}).map(function(p){return p.nome}),r=o.indexOf('Milano')+1,ph=r<=3?['al primo posto','al secondo posto','al terzo posto'][r-1]:r>=P.length-1?(r===P.length?'all’ultimo posto':'al penultimo posto'):null;if(ph){(PH[ph]=PH[ph]||[]).push(TK[k].nome.toLowerCase())}});
+  var parts=['al primo posto','al secondo posto','al terzo posto','al penultimo posto','all’ultimo posto'].filter(function(k){return PH[k]}).map(function(k){return k+' per '+PH[k].join(' e ')});
+  var nt=parts.length?'Milano è '+parts.join('; ')+'. ':'';
+  $('nt-prov').textContent=nt+'Un confronto da leggere con prudenza: ogni comando classifica a modo suo e il clima cambia da una città all’altra. Il grafico dice quanto lavoro c’è, non chi lavora meglio.';
+}
+
+/* ---------- 5. pioggia e interventi ---------- */
+function pioggia(id,key,tid,nid){
+  var box=$(id),W=width(id),H=W<480?300:330,m={l:44,r:14,t:26,b:46},R=D.pioggia.filter(function(r){return r[key]!=null&&r.anno<=2024});
+  var xmx=Math.ceil(massimo(R.map(function(r){return r.mm}))/50)*50,ymx=Math.ceil(massimo(R.map(function(r){return r[key]}))*1.06/50)*50;
+  var pw=W-m.l-m.r,ph=H-m.t-m.b,X=function(v){return m.l+v/xmx*pw},Y=function(v){return m.t+ph-v/ymx*ph};
+  var s=svgOpen(W,H);
+  var ys=ymx<=200?50:100;
+  for(var v=0;v<=ymx;v+=ys){s+=L(m.l,Y(v),W-m.r,Y(v),C.grid)+T(m.l-6,Y(v)+4,f0(v),{a:'end',c:'m'})}
+  for(var x=0;x<=xmx;x+=100)s+=L(X(x),m.t,X(x),m.t+ph,C.grid)+T(X(x),m.t+ph+16,f0(x),{a:'middle',c:'m'});
+  s+=T(m.l+pw/2,H-6,'pioggia caduta a Milano nel mese, in millimetri →',{a:'middle',c:'m'});
+  s+=T(m.l-38,m.t-12,'↑ interventi nel mese',{c:'m',st:'font-weight:600'});
+  var items=R.slice().sort(function(a,b){return b[key]-a[key]}).map(function(r){return {r:r,x:X(r.mm),y:Y(r[key]),rr:4.6,text:MN[r.mese-1].slice(0,3)+' '+r.anno}});
+  items.forEach(function(it){var r=it.r,bl=r.giorni_30>0;
+    s+='<circle cx="'+r1(it.x)+'" cy="'+r1(it.y)+'" r="4.6" fill="'+(bl?C.m4:'#9aa1ad')+'" fill-opacity="'+(bl?.9:.75)+'" stroke="#fff" stroke-width="1.2"'+tip('<b>'+cap(MN[r.mese-1])+' '+r.anno+'</b><br>'+f0(r[key])+' interventi<br>'+f0(r.mm)+' mm di pioggia'+(r.giorni_30>0?'<br>'+r.giorni_30+(r.giorni_30===1?' giorno':' giorni')+' sopra i 30 mm':'')+'<br>giorno più piovoso: '+f0(r.max_giorno)+' mm')+'/>'});
+  var cir=items.map(function(it){return {x:it.x,y:it.y,r:it.rr,text:it.text}}),et=etichette(cir,W,H,cir.slice(0,5)); /* si scrivono solo i cinque mesi con piu' interventi */
+  box.innerHTML=s+et.map(lineEt).join('')+et.map(function(l){return textEt(l,'halo','font-size:12px;font-weight:600')}).join('')+'</svg>';
+  if(key==='alberi'){
+    $('lg-pioggia').innerHTML='<span><i class="dot" style="background:'+C.m4+'"></i>mese con almeno un giorno sopra i 30 mm</span><span><i class="dot" style="background:#9aa1ad"></i>gli altri mesi</span>';
+  }
+  var bl=R.filter(function(r){return r.giorni_30>0}),nb=R.filter(function(r){return r.giorni_30===0});
+  function med(a){var b=a.map(function(r){return r[key]}).sort(function(x,y){return x-y}),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2}
+  var top1=R.slice().sort(function(a,b){return b[key]-a[key]})[0];
+  if(key==='alberi'){
+    $(tid).textContent='I mesi con più alberi pericolanti non sono i più piovosi: il record è '+MN[top1.mese-1]+' '+top1.anno+' ('+f0(top1.alberi)+' interventi, '+f0(top1.mm)+' mm di pioggia)';
+    $(nid).textContent='In mediana, nei '+bl.length+' mesi con almeno un giorno sopra i 30 mm gli interventi per alberi sono '+f0(med(bl))+', negli altri '+nb.length+' mesi '+f0(med(nb))+'. Le cadute di alberi dipendono molto anche dal vento e dalla grandine, che qui non sono misurati: due cose che stanno insieme non sono una la causa dell\'altra.';
+  }else{
+    $(tid).textContent='Con più pioggia le uscite per acqua salgono di poco: in mediana '+f0(med(bl))+' nei mesi con un giorno sopra i 30 mm, '+f0(med(nb))+' negli altri';
+  }
+}
+/* etichette: la prima posizione libera vicino al cerchio; se non c'e', piu' lontano con una lineetta */
+function etichette(items,W,H,order){
+  var placed=[],out=[];
+  (order||items).forEach(function(it){
+    if(!it.text)return;
+    var tl=it.text.split('\n'),w=Math.max.apply(null,tl.map(function(t){return tw(t,12,true)}))+3,h=14*tl.length+1,r=it.r+3,cand=[];
+    cand.push([it.x+r,it.y-h/2,0],[it.x-r-w,it.y-h/2,0],[it.x-w/2,it.y-r-h,0],[it.x-w/2,it.y+r,0],[it.x+r*0.7,it.y-r-h+3,0],[it.x+r*0.7,it.y+r*0.7,0],[it.x-r*0.7-w,it.y-r-h+3,0],[it.x-r*0.7-w,it.y+r*0.7,0]);
+    [18,32,48,66,88].forEach(function(dd){for(var an=0;an<360;an+=30){
+      var t=an*Math.PI/180,c=Math.cos(t),sn=Math.sin(t),d=it.r+dd,px=it.x+d*c,py=it.y+d*sn;
+      cand.push([c>0.3?px:c<-0.3?px-w:px-w/2,sn>0.3?py:sn<-0.3?py-h:py-h/2,[it.x+it.r*c,it.y+it.r*sn,px,py]])}});
+    for(var i=0;i<cand.length;i++){
+      var l=cand[i][0],t0=cand[i][1],ok=l>=1&&l+w<=W-1&&t0>=1&&t0+h<=H-1;
+      if(!ok)continue;
+      for(var j=0;j<placed.length&&ok;j++){var p=placed[j];if(l<p.l+p.w+1&&l+w+1>p.l&&t0<p.t+p.h&&t0+h>p.t)ok=false}
+      if(ok){placed.push({l:l,t:t0,w:w,h:h});out.push({x:l+1.5,y:t0+11,lines:tl,ln:cand[i][2]||null});break}
+    }
+  });
+  return out;
+}
+function lineEt(l){return l.ln?L(l.ln[0],l.ln[1],l.ln[2],l.ln[3],'#9aa1ad',1):''}
+function textEt(l,c,st){return '<text x="'+r1(l.x)+'" y="'+r1(l.y)+'" class="'+c+'" style="'+st+'">'+l.lines.map(function(t,i){return '<tspan x="'+r1(l.x)+'" dy="'+(i?14:0)+'">'+esc(t)+'</tspan>'}).join('')+'</text>'}
+
+/* ---------- 6. il tuo tipo: mesi per anni ---------- */
+function tua(){
+  var ts=D.tipi.slice().sort(function(a,b){return a.k==='totale'?-1:b.k==='totale'?1:a.nome<b.nome?-1:1});
+  $('l-tipo').innerHTML=ts.map(function(t){return '<option value="'+esc(t.nome)+'"></option>'}).join('');
+  var inp=$('q-tipo');
+  function trova(q){
+    q=norm(q);if(q.length<2)return null;
+    var ex=D.tipi.filter(function(r){return norm(r.nome)===q});if(ex.length===1)return ex[0];
+    var pa=D.tipi.filter(function(r){return norm(r.nome).indexOf(q)>=0});return pa.length===1?pa[0]:null;
+  }
+  function on(){var r=trova(inp.value);if(r)griglia(r)}
+  inp.addEventListener('input',on);inp.addEventListener('change',on);
+  inp.value=TK.alberi.nome;
+  griglia(TK.alberi);
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href="#t-tua"]');if(l){inp.value=TK.animali.nome;griglia(TK.animali)}});
+}
+function griglia(t){
+  CUR=t;var box=$('ch-tua'),W=width('ch-tua'),yrs=[2019,2020,2021,2022,2023,2024,2025],lw=34,cw=(W-lw)/12,rh=cw>=26?30:28,top=18,H=top+yrs.length*rh+6,s=svgOpen(W,H);
+  var ok25=D.meta.ultimo_mese_ok_2025,mx=0,rec=null;
+  yrs.forEach(function(a){t.mesi_per_anno[a].forEach(function(v,i){
+    var vuoto=v==null||(a===2025&&i+1>ok25);
+    if(!vuoto){if(v>mx){mx=v;rec={a:a,m:i}}}})});
+  var vv=[];yrs.forEach(function(a){t.mesi_per_anno[a].forEach(function(v,i){if(v!=null&&!(a===2025&&i+1>ok25))vv.push(v)})});vv.sort(function(x,y){return x-y});var mille=vv[Math.floor(vv.length/2)]>=1000;
+  MI.forEach(function(l,i){s+=T(lw+i*cw+cw/2,12,l,{a:'middle',c:'m'})});
+  yrs.forEach(function(a,j){
+    var y=top+j*rh;
+    s+=T(0,y+rh/2+4,String(a),{c:'m'});
+    t.mesi_per_anno[a].forEach(function(v,i){
+      var x=lw+i*cw,vuoto=v==null||(a===2025&&i+1>ok25);
+      if(vuoto){s+='<rect x="'+r1(x+0.8)+'" y="'+(y+1)+'" width="'+r1(cw-1.6)+'" height="'+(rh-2)+'" fill="url(#rr)" stroke="#d3d7de" stroke-width="1"'+tip('<b>'+cap(MN[i])+' '+a+'</b><br>'+(v==null?'dati non disponibili':'dati incompleti: dall\'estate 2025 i file hanno molti meno interventi'))+'/>';return}
+      var f=Math.max(0,Math.min(1,v/mx)),col=mix('#eef1f5','#0072BC',Math.pow(f,.85)),isrec=rec&&rec.a===a&&rec.m===i;
+      s+='<rect x="'+r1(x+0.8)+'" y="'+(y+1)+'" width="'+r1(cw-1.6)+'" height="'+(rh-2)+'" fill="'+col+'"'+tip('<b>'+cap(MN[i])+' '+a+'</b><br>'+f0(v)+' interventi')+'/>';
+      var txt=mille?f1(v/1000):f0(v);
+      if(tw(txt,12,false)<cw-2)s+=T(x+cw/2,y+rh/2+4,txt,{a:'middle',st:'font-size:12px;fill:'+(f>.5?'#fff':C.ink)});
+      if(isrec)s+='<rect x="'+r1(x+0.8)+'" y="'+(y+1)+'" width="'+r1(cw-1.6)+'" height="'+(rh-2)+'" fill="none" stroke="'+C.ink+'" stroke-width="2.4" pointer-events="none"/>';
+    });
+  });
+  s=s.replace('<svg ','<svg ')+'<defs><pattern id="rr" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="2" height="6" fill="#e3e6eb"/></pattern></defs>';
+  box.innerHTML=s+'</svg>';
+  $('t-tua').textContent=t.nome+': il mese con più interventi dal 2019 è '+MN[rec.m]+' '+rec.a+', con '+f0(mx);
+  var an=t.anni;
+  $('nt-tua').textContent='Quadretti: '+(mille?'migliaia di interventi, con una cifra dopo la virgola':'interventi nel mese')+'. Totale del 2024: '+f0(an[A])+'. Il 2025 ha i dati regolari solo fino a '+MN[ok25-1]+'.';
+}
+
+/* ---------- in fondo ---------- */
+function limiti(){
+  var L=[],tt=TK.totale,r=TK.ascensori.rottura_italia,po=TK.porte.rottura_italia,inc=TK.incendi.rottura_italia;
+  L.push('<b>È la provincia, non la città.</b> Il comando provinciale di Milano risponde a tutta la provincia, oltre tre milioni di abitanti, non solo ai circa 1,4 milioni della città. I dati non dicono in quale comune sia stato fatto ogni intervento: per questo non c\'è una mappa dei quartieri.');
+  L.push('<b>Il 2025 è incompleto, e il 2026 anche.</b> Nei file del 2025 gli interventi calano di colpo dall\'estate, in tutta Italia e in tutti i tipi: per esempio gli ascensori bloccati in Italia passano da '+f0(D.nazione_ascensori[0])+' ad agosto 2024 a '+f0(D.nazione_ascensori[1])+' ad agosto 2025, e le porte da aprire da '+f0(D.nazione_porte[0])+' a '+f0(D.nazione_porte[1])+'. Succede con la stessa forma ovunque, quindi non è un calo del lavoro dei Vigili del fuoco ma un buco nei dati; il Corpo non spiega perché. Per questo «un anno» è il 2024, l\'ultimo intero, e il 2025 compare solo per i primi cinque mesi, quelli in cui tutti i tipi sono ancora regolari. I totali del 2025 che si leggono nei file originali, per esempio per gli ascensori bloccati e le porte da aprire, sono dunque troppo bassi.');
+  var sm=0;D.tipi.forEach(function(x){if(x.k!=='totale')sm+=x.anni[A]});var ps=[];[2019,2020,2021,2022,2023,2024].forEach(function(a){var s=0;D.tipi.forEach(function(x){if(x.k!=='totale')s+=x.anni[a]});ps.push(s/TK.totale.anni[a]*100)});
+  var c25=D.confronto_2025;
+  L.push('<b>Le schede per tipo sono fette di quella generale.</b> Ascensori bloccati, animali salvati, nidi di insetti e soccorso a persone sono voci della scheda dei soccorsi, e '+(D.schede_coincidono_2019_2024?'fino al 2024 i loro numeri coincidono con quelli della scheda dei soccorsi':'i loro numeri non coincidono sempre con quelli della scheda dei soccorsi')+'. I dodici tipi sommano '+f0(sm)+' interventi su '+f0(TK.totale.anni[A])+' nel 2024 (ogni 100 interventi, tra '+f0(minimo(ps))+' e '+f0(massimo(ps))+' stanno nei dodici tipi, in tutti gli anni dal 2019): il resto sono altri tipi, per esempio i recuperi di merci e beni, le uscite poi non più necessarie, gli interventi in aeroporti e porti. Per il 2025 le due schede dicono cose diverse: gli ascensori bloccati sono '+f0(c25.ascensori[1])+' in quella dei soccorsi e '+f0(c25.ascensori[0])+' in quella dedicata, gli animali '+f0(c25.animali[1])+' e '+f0(c25.animali[0])+'. Non sono due misure: sono due copie incomplete, aggiornate in momenti diversi. Per questo il 2025 non si usa.');
+  L.push('<b>Solo il mese, non il giorno.</b> Le schede danno gli interventi per mese e per comando, senza giorno né ora. Non si può fare un calendario, né sapere a che ora si bloccano gli ascensori, né il giorno di un temporale.');
+  L.push('<b>Le uscite non sono le emergenze.</b> Un intervento è un\'uscita registrata, non una persona soccorsa né un danno: un temporale può causare decine di uscite per un solo evento. «Animali salvati» conta gli interventi per salvare un animale, non gli animali.');
+  L.push('<b>Il tipo è quello scelto dal comando.</b> Il tipo si decide quando l\'intervento viene aperto e può cambiare strada facendo; ogni comando ha le sue abitudini di registrazione. Una parte degli interventi finisce in «uscita non più necessaria» e nei falsi allarmi. Per questo il confronto tra province dice quanto lavoro c\'è, non chi è più bravo.');
+  L.push('<b>Il confronto per abitante è grezzo.</b> Gli abitanti sono i residenti ISTAT del 1° gennaio, media del 2024 e del 2025; non contano pendolari, turisti e studenti, che a Milano sono molti. Province con molti boschi (per gli incendi) o poche case alte (per gli ascensori) non si confrontano con Milano alla pari.');
+  L.push('<b>Pioggia e interventi non sono causa ed effetto.</b> I grafici mettono vicino la pioggia del mese a Milano e gli interventi della provincia: la pioggia è misurata in città, gli interventi sono di tutta la provincia, e per gli alberi contano molto vento e grandine, che non sono nei dati. Correlazione non è causa.');
+  L.push('<b>Il 2020 è un anno speciale.</b> Marzo e aprile 2020 sono i mesi del primo blocco per il Covid: gli interventi di quei mesi non sono confrontabili con gli altri. Il Covid ha la sua pagina: <a href="../anno-covid/">L\'anno del Covid</a>.');
+  $('limiti-lista').innerHTML=L.map(function(t){return '<li>'+t+'</li>'}).join('');
+}
+function metodo(){
+  var L=[],M=D.meta;
+  L.push('<b>Quali dati.</b> Tredici schede del portale dei dati aperti dei Vigili del fuoco: gli interventi per tipo (incendi, porte e finestre, ascensori, alberi, animali, danni d\'acqua, fughe di gas, incidenti stradali, insetti, crolli e dissesti, falsi allarmi, soccorso a persone) e quella con tutti gli interventi. Un file per anno, dal 2019; ogni riga è un mese, un comando provinciale e un numero. Tenuto il comando di Milano.');
+  L.push('<b>Anno di riferimento.</b> Il 2024 è l\'ultimo anno con tutti i dodici mesi regolari in tutte le schede (vedi i limiti). I giorni dell\'anno sono 366, perché il 2024 era bisestile.');
+  L.push('<b>Mese tipico.</b> Per ogni tipo, la media dei tre anni 2022-2024 di ciascun mese, divisa per la media dei dodici mesi e moltiplicata per 100. Si sono usati questi tre anni per lasciare fuori il Covid.');
+  L.push('<b>Variazione.</b> Interventi del 2024 diviso interventi del 2019, meno 1, arrotondato all\'intero.');
+  L.push('<b>Per abitante.</b> Interventi del 2024 diviso la media dei residenti al 1° gennaio 2024 e 2025 (ISTAT), per 10.000. Le province sono le dieci con le città più grandi (Roma, Milano, Napoli, Torino, Palermo, Bari, Catania, Bologna, Firenze, Genova); l\'Italia è la somma di tutti i comandi diviso tutti i residenti.');
+  L.push('<b>Pioggia.</b> I millimetri di pioggia del mese sono la somma dei giorni della pagina <a href="../pioggia/">Pioggia</a> (sensori a Milano). «Giorno sopra i 30 mm»: almeno 30 mm caduti in un giorno.');
+  L.push('<b>Controlli.</b> Il totale degli interventi e la somma dei tipi non coincidono per costruzione (vedi i limiti); si è controllato che la serie nazionale di ogni tipo abbia lo stesso andamento di quella di Milano nei mesi con dati incompleti, per distinguere un buco nei dati da un calo vero.');
+  $('metodo-lista').innerHTML=L.map(function(t){return '<li>'+t+'</li>'}).join('');
+}
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;
+  e.preventDefault();el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname+'#'+id)},true);
+</script></body></html>
