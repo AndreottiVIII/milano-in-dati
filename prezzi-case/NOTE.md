@@ -143,3 +143,39 @@ Fatta per sovrapposizione di aree (UTM 32N), con `scripts\05_zone_corrispondenza
 4. Il codice zona della pagina (`Codice zona`) è copiato dall'indirizzo richiesto: i nostri codici vengono dalle chiamate `richiesta=8` e dai perimetri GEOPOI.
 5. Gli intervalli OMI sono stime dell'Agenzia, non prezzi di vendita (come in fase 1).
 6. Il `Cod_Tip` e le colonne territoriali nei CSV ricostruiti sono ricavati (vedi `raw\omi_pubblico\README.md`); `Microzona` = 0.
+
+---
+
+# Capitolo "Contratti registrati" (30 novembre 2026, bozza in anteprima)
+
+Programma: `scripts\12_locazioni_registrate.py` (uso: `python -I -X utf8 12_locazioni_registrate.py <cartella milano-in-dati>`). Scrive file NUOVI in `docs\prezzi-case\data\`: `locazioni_registrate.csv` (153 righe: anno dei dati, segmento, città, numeri, pagina) e `locazioni_pagina.json` (numeri della pagina). I file già online non sono toccati.
+
+## Fonte e licenza
+- Agenzia delle Entrate, OMI, Rapporto immobiliare residenziale, capitolo "Le locazioni", tabelle "Dati nelle principali città" (nuovi contratti registrati nell'anno, case intere). PDF in `raw\omi_rapporti\` (non nel repo): 2022, 2023, 2024 dal sito dell'Agenzia (200 OK, User-Agent `milano-in-dati/1.0`); 2025 copia su informazionefiscale.it; 2026 copia su inumeridibolognametropolitana.it (stessa del file in `_esplorazione`). Rapporti 2019-2021 (dati 2018-2020): non trovati a indirizzo noto dell'Agenzia (404 su 4 prove), non cercati oltre: la serie parte dai dati 2021.
+- Licenza: il Rapporto NON scrive CC BY 4.0. Pagina 2 di ogni edizione: informazioni di proprietà dell'Agenzia, "non è consentito vendere, affittare, trasferire, cedere i dati"; "possono essere utilizzate, anche ai fini della loro elaborazione, purché, nel caso di pubblicazione, venga citata la relativa fonte". CC BY 4.0 vale per le banche dati OMI (quotazioni). Nella pagina: "uso consentito citando la fonte".
+
+## Pagine (PDF / stampata sul foglio) dei valori 2025 (Rapporto 2026)
+| Tabella | Segmento | PDF | Stampata | Milano: abitazioni, €/m² anno |
+|---|---|---|---|---|
+| 54 | ORD_L libero lungo | 79 | 77 | 29.173 - 206,0 (IML 7,4%, sup. media 68,6) |
+| 57 | ORD_T libero transitorio | 82 | 80 | 23.592 - 166,9 |
+| 60 | AGE_L concordato lungo | 84 | 82 | 8.793 - 182,9 |
+| 63 | AGE_T concordato transitorio | 86 | 84 | 2.720 - 182,9 |
+Altre città nella Tabella 54: Roma 162,2; Napoli 91,8; Torino 113,3; Palermo 68,5; Genova 87,1; Bologna 156,3; Firenze 167,0; totale 8 città 155,2. Il 206 e il confronto "Firenze, Roma, Bologna 156-167" dell'esplorazione sono confermati.
+Serie ORD_L Milano (dati - €/m² anno - contratti; edizione, tabella, pagina PDF): 2021: 165,0 - 39.297 (2022, T59, p.76); 2022: 181,1 - 35.029 (2023, T51, p.75); 2023: 194,2 - 31.986 (2024, T56, p.77); 2024: 208,9 - 29.671 (2025, T56, p.81); 2025: 206,0 - 29.173 (2026, T54, p.79). Pagine di ogni riga: colonne `pagina_pdf` e `pagina_stampata` del CSV.
+
+## Controlli
+Ogni riga letta dal PDF con le coordinate delle celle (PyMuPDF `find_tables`). Per ognuna delle 153 righe: canone complessivo / superficie complessiva = canone al m² (scarto 0,6% + arrotondamento 0,1 milioni) e superficie complessiva / abitazioni = superficie media. Tutti passati. Letti a occhio sull'immagine: tutte le tabelle del 2026 e due delle altre (2021 e 2024). Milano tutti i tipi 2025: 64.278 contratti, 187,9 €/m² anno (media pesata sui m²).
+Mensile: 206/12 = 17,17 €/m² al mese; 50 m² = 859 €; casa media (68,6 m²) = 1.178 €/mese (412,5 milioni / 29.173 / 12).
+
+## Confronto delle tre misure (anno 2024, stesso anno per tutte)
+Stima OMI 13,74 €/m² al mese (media civici di Milano, `docs\permettersi\data\dati.json`, anno 2024) = 687 € per 50 m²; contratti ORD_L 2024: 208,9/12 = 17,41 = 871 € (+27%); annunci 22,4 (Immobiliare.it Insights, fine 2024) e 23,0 (Idealista, 3° trim. 2024) = 1.120 e 1.150 € (+63%, +67%). Gli annunci sono cifre già citate nella pagina Permettersi: i due siti rifiutano i programmi (Idealista 403), NON verificate da noi, niente scraping. Stima OMI 2021-2024: 10,15 - 10,99 - 12,45 - 13,74 (+35%); contratti 2021-2024 +27%.
+
+## ISTAT
+Flusso DF_DCSS_HUDW_1_COM, comune 015146 (Milano), anno 2021, `NPHH_AV`: famiglie 713.971; in affitto 231.364 (32,4%); proprietà 448.605; altro titolo 34.001. Somma torna. CC BY 4.0. Valore verificato.
+
+## Limiti
+- Il metodo dell'Agenzia cambia: dal Rapporto 2025 (dati 2024) contati anche i contratti sotto l'anno; nel 2026 i canoni anomali non sono esclusi ma sostituiti con il valore di mezzo e i segmenti rinominati (AGE_C -> AGE_L, AGE_S -> AGE_T; nuovo ORD_T). Effetti visibili a Milano: ORD_T 201,8 (dati 2024) -> 166,9 (dati 2025); concordato 160,9 (4.471) -> 182,9 (8.793). Non uniti in serie: la pagina mostra solo ORD_L 2021-2025, "indicativa".
+- Il canone al m² di un tipo di contratto dipende dalle case affittate: un tipo può risultare più caro di un altro anche contro le regole (nota 28 del Rapporto).
+- Stima OMI = case "normali" di zona, superficie lorda; contratti = tutte le case, superficie dal catasto; non è lo stesso conto. Canone registrato può non essere quello pagato.
+- I 2025 non sono confrontabili con la stima OMI 2025 della pagina (il file Permettersi arriva al 2024).
