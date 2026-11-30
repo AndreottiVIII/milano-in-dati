@@ -24,7 +24,7 @@ AUTORE = {
 # o e' troppo corta per fare da descrizione.
 DESCRIZIONI_FISSE = {
     '': 'Milano raccontata con i dati aperti: oltre cento pagine con grafici, mappe e fonti '
-        'su casa, persone, clima, soldi, muoversi e voto, dal 1763 a oggi.',
+        'su casa, persone, clima, soldi, muoversi e voto, dal 1630 a oggi.',
     'il-sito': 'Quante pagine, grafici, numeri e fonti ci sono in Milano in dati, da dove '
                'vengono i dati e chi ha costruito il sito, Davide Caniatti.',
 }

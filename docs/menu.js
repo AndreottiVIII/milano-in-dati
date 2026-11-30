@@ -163,7 +163,8 @@
     { path: 'senza-dimora/', label: 'Senza dimora' },
     { path: 'anziani/', label: 'Chi si prende cura degli anziani' },
     { path: 'quiz/', label: 'Quante ne sai di Milano?' },
-    { path: 'milanese/', label: 'Il milanese' }
+    { path: 'milanese/', label: 'Il milanese' },
+    { path: 'peste/', label: 'La peste del 1630' }
   ];
 
   if (document.getElementById('mid-menu')) return; // già inserito
