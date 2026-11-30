@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="it"><head><base href="../../stazioni/"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milano in dati · Treni e stazioni</title>
+<meta name="description" content="Chi è tornato a prendere il treno dopo il Covid e chi no: le persone che salgono ogni giorno nelle stazioni di Milano, dal 2015 al 2025.">
+<style>
+:root{
+  --ink:#0b0d12;--ink2:#2f3440;--mut:#5f6673;--grid:#e6e8ec;--axis:#9aa1ad;--bg:#fff;--soft:#f4f5f7;
+  --mi:#E30613;     /* Milano: rosso M1 */
+  --up:#00A651;     /* cresce: verde M2 */
+  --d1:#E30613;--d2:#EE6A70;--d3:#F4A9AD; /* cala: tre rossi */
+  --metro:#7B3FA0;  /* il metrò: viola M5 */
+  --pas:#F58220;    /* Passante: arancio */
+  --fn:#0072BC;     /* Ferrovie Nord: blu M4 */
+  --alt:#6b7280;    /* altre linee: grigio */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:8px 16px 32px;overflow-wrap:break-word}
+a{color:#0b57d0}
+h1{font-size:2rem;line-height:1.1;margin:.5em 0 .25em;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 1em;color:var(--ink2);font-size:1.02rem}
+/* numeri in alto */
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+@media(min-width:640px){.hl{grid-template-columns:1fr 1fr 1fr}}
+.hl>a{display:block;color:inherit;text-decoration:none;border-top:6px solid var(--c);background:var(--soft);padding:10px 12px 12px;border-radius:0}
+.hl>a:hover,.hl>a:focus-visible{background:#e9ebef}
+.hl .vai{display:block;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+.hl .n{display:block;font-size:2.4rem;line-height:1;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
+.hl .n small{font-size:1.05rem;font-weight:700;letter-spacing:0;margin-left:2px}
+.hl p{margin:0;font-size:.9rem;line-height:1.3;color:var(--ink2)}
+.src{font-size:.78rem;color:var(--mut);margin:.4em 0 1.2em;line-height:1.35}
+/* capitoli */
+h2{font-size:1.45rem;line-height:1.15;margin:2.2em 0 .2em;font-weight:800;padding-top:.5em;border-top:3px solid var(--ink)}
+.fig{margin:1.4em 0 0}
+.fig h3{font-size:1.12rem;line-height:1.25;margin:0 0 .15em;font-weight:750}
+.fig .sub{font-size:.9rem;color:var(--mut);margin:0 0 .5em;line-height:1.3}
+.ch{position:relative;width:100%}
+.ch svg{display:block;overflow:visible;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
+.ch svg text{fill:var(--ink)}
+.ch svg .m{fill:var(--mut);font-size:12px}
+.ch svg .b{font-weight:700}
+.ch svg .w{fill:#fff;font-weight:700;font-size:12px}
+.ch svg .k{fill:var(--ink);font-weight:700;font-size:12px}
+.ch svg .halo{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.ch [data-t]{cursor:pointer}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--ink2);margin:.2em 0 .5em}
+.lg span{white-space:nowrap;display:inline-flex;align-items:center}
+.lg i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px}
+.lg i.ln{height:3px;width:18px;border-radius:2px}
+.lg i.dot{border-radius:50%}
+.lg i.ring{border-radius:50%;background:#fff!important;border:2px solid var(--axis)}
+.notes{list-style:none;padding:0;margin:.5em 0 0;font-size:.88rem;color:var(--ink2)}
+.notes li{display:flex;gap:8px;margin:.35em 0;line-height:1.3}
+.notes li b.nb{flex:0 0 20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem;display:inline-flex;align-items:center;justify-content:center}
+.note{font-size:.88rem;color:var(--ink2);margin:.4em 0 0;line-height:1.35}
+.tip{position:absolute;z-index:20;display:none;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:4px;max-width:260px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0}
+/* piccoli grafici ripetuti */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin:.7em 0 0}
+@media(min-width:640px){.mg{grid-template-columns:1fr 1fr 1fr}}
+.mc{border-top:4px solid var(--c);padding-top:4px;min-width:0}
+.mc .mh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.9rem;line-height:1.2}
+.mc .mh b{font-weight:750;min-width:0}
+.mc .mh span{font-weight:800;white-space:nowrap}
+.mc svg{display:block;width:100%;height:auto;overflow:visible}
+.mc .mf{font-size:.8rem;color:var(--mut);line-height:1.25;margin-top:2px}
+/* scegli la tua stazione */
+.pick{margin:.6em 0 .8em}
+.pick label{display:block;font-weight:700;font-size:.95rem;margin-bottom:4px}
+.pick input{width:100%;max-width:420px;font:inherit;font-size:1rem;padding:11px 12px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+.pick input:focus-visible{outline:3px solid #0b57d0;outline-offset:1px}
+.tn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.6em 0}
+@media(min-width:560px){.tn{grid-template-columns:repeat(4,1fr)}}
+.tn>div{background:var(--soft);border-top:5px solid var(--c);padding:7px 10px 9px}
+.tn b{display:block;font-size:1.55rem;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.tn span{display:block;font-size:.82rem;color:var(--ink2);line-height:1.25;margin-top:2px}
+.tc h4{font-size:1.05rem;margin:.9em 0 .1em}
+.tc p{margin:.4em 0;font-size:.92rem;color:var(--ink2);line-height:1.35}
+/* in fondo */
+.fondo{margin-top:2.6em;border-top:3px solid var(--ink)}
+details{border-bottom:1px solid var(--grid)}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:750;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;font-weight:400;color:var(--mut)}
+details[open] summary::after{content:"−"}
+details .in{padding:0 0 14px;font-size:.92rem;color:var(--ink2)}
+details .in li{margin:.45em 0}
+details .in ul{padding-left:1.1em;margin:.2em 0}
+dl.par dt{font-weight:700;margin-top:.6em} dl.par dd{margin:0}
+footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
+</style><script src="../menu.js" defer></script></head><body><div style="background:#FFD500;color:#000;font:600 14px/1.3 system-ui,Arial,sans-serif;padding:8px 16px;text-align:center">Anteprima: questa versione non è ancora pubblicata. <a href="../../stazioni/" style="color:#000">Pagina attuale</a></div><main>
+
+<h1>I treni e le stazioni di Milano</h1>
+<p class="lead">Chi è tornato a prendere il treno dopo il Covid e chi no: le persone che salgono ogni giorno nelle stazioni di Milano, dal 2015 al 2025.</p>
+
+<div class="hl" id="hl"></div>
+<p class="src">Tutti i numeri: Regione Lombardia, dati Trenord, giorno feriale medio di novembre (CC0). «Saliti» = le persone che salgono su un treno in quella stazione.</p>
+
+<!-- ============ 1 ============ -->
+<h2 id="chi-e-tornato">Chi è tornato sul treno</h2>
+<div class="fig">
+  <h3 id="t-mappa"></h3>
+  <p class="sub">Le stazioni di Milano nel 2025 rispetto al 2019. Il cerchio è tanto più grande quanti più saliti ha nel 2025. Tocca una stazione per leggerla.</p>
+  <div class="lg" id="lg-mappa"></div>
+  <div class="ch" id="ch-mappa" role="img" aria-label="Mappa di Milano con le stazioni dei treni, colorate per la variazione dei saliti tra 2019 e 2025"></div>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0); posizioni dall'orario Trenord (CC BY 4.0); quartieri: Comune di Milano. Porta Garibaldi ha due stazioni a pochi metri: sulla mappa sono un cerchio solo.</p>
+</div>
+
+<div class="fig">
+  <h3 id="t-metro"></h3>
+  <p class="sub">Saliti nelle stazioni dei treni di Milano e passeggeri del metrò, 2019 = 100.</p>
+  <div class="lg" id="lg-metro"></div>
+  <div class="ch" id="ch-metro" role="img" aria-label="Linee: treni e metrò di Milano, indice 2019 = 100, dal 2016 al 2025"></div>
+  <ol class="notes" id="nt-metro"></ol>
+  <p class="note">Il metrò, linea per linea: <a href="../metro/">Metro</a>. Quante persone entrano in città ogni giorno da fuori: <a href="../pendolari/">Pendolari</a>. Il 2020 ha la sua pagina: <a href="../anno-covid/">L'anno del Covid</a>.</p>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0); passeggeri del metrò: AMAT, Report della Mobilità 2024 (2016-2024) e fonte secondaria per il 2025, come nella pagina Metro.</p>
+</div>
+
+<div class="fig">
+  <h3 id="t-class"></h3>
+  <p class="sub">Saliti in un giorno feriale di novembre. La barra grigia è il 2019, quella colorata il 2025; a destra il 2025 e, tra parentesi, il 2019.</p>
+  <div class="lg" id="lg-class"></div>
+  <div class="ch" id="ch-class" role="img" aria-label="Barre: saliti per stazione nel 2019 e nel 2025, dalla più usata alla meno usata"></div>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0). Tibaldi Bocconi compare nei dati dal 2024: nessun confronto con il 2019.</p>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="stazione-per-stazione">Stazione per stazione</h2>
+<div class="fig">
+  <h3 id="t-mini"></h3>
+  <p class="sub">Saliti ogni novembre dal 2015 al 2025. La linea tratteggiata è il livello del 2019; la scala di ogni stazione è la sua.</p>
+  <div class="mg" id="ch-mini"></div>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0). Il crollo del 2020 è nella pagina <a href="../anno-covid/">L'anno del Covid</a>.</p>
+</div>
+
+<div class="fig">
+  <h3 id="t-scat"></h3>
+  <p class="sub">Ogni punto è una stazione. Da sinistra a destra: quanti scendono per ogni persona che sale tra le 7 e le 9 del mattino nel 2019 (più a destra = stazione dove si arriva). Dal basso in alto: i saliti 2025 in percento del 2019. Il punto è grande quanto la stazione nel 2019.</p>
+  <div class="lg" id="lg-scat"></div>
+  <div class="ch" id="ch-scat" role="img" aria-label="Grafico a punti: arrivi al mattino e ripresa dei saliti per stazione, con il gruppo di linee"></div>
+  <p class="note" id="nt-scat"></p>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0). I gruppi di linee vengono dalla linea ferroviaria indicata nella scheda. Correlazione non è causa: il grafico non dice perché.</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="le-linee">Le linee</h2>
+<div class="fig">
+  <h3 id="t-linee"></h3>
+  <p class="sub">Viaggiatori di tutta la linea in un giorno feriale di novembre: il cerchio vuoto è il 2024, il pieno il 2025. A destra la variazione.</p>
+  <div class="lg" id="lg-linee"></div>
+  <div class="ch" id="ch-linee" role="img" aria-label="Punti collegati: viaggiatori delle linee suburbane S nel novembre 2024 e 2025"></div>
+  <p class="note" id="nt-linee"></p>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0). Per le linee i dati cominciano nel 2024: non si può confrontare con il 2019.</p>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="la-tua-stazione">La tua stazione</h2>
+<div class="fig">
+  <h3 id="t-tua"></h3>
+  <p class="sub">Scrivi il nome o sceglilo dall'elenco: vedi come è andata la tua stazione dal 2015.</p>
+  <div class="pick"><label for="q-staz">Stazione</label><input id="q-staz" type="text" list="l-staz" autocomplete="off" placeholder="Scegli la tua stazione"><datalist id="l-staz"></datalist></div>
+  <div class="tc" id="ch-tua"></div>
+  <p class="src">Fonte: Regione Lombardia, dati Trenord (CC0).</p>
+</div>
+
+<div class="fondo">
+<details id="limiti"><summary>Limiti dei dati</summary><div class="in"><ul id="limiti-lista"></ul></div></details>
+<details id="parole"><summary>Parole usate</summary><div class="in"><dl class="par">
+<dt>Saliti</dt><dd>Le persone che salgono su un treno in quella stazione in un giorno. I «discesi» sono, secondo la Regione, statisticamente uguali ai saliti, e per questo non si contano due volte.</dd>
+<dt>Giorno feriale medio</dt><dd>La media dei giorni da lunedì a venerdì in un periodo di rilevazione. Qui si usa sempre quella di novembre.</dd>
+<dt>Passante</dt><dd>La linea sotterranea che attraversa Milano da nord-ovest a sud-est (Villapizzone, Lancetti, Porta Garibaldi, Repubblica, Porta Venezia, Dateo, Porta Vittoria, Forlanini). Ci passano le linee S.</dd>
+<dt>Ferrovie Nord</dt><dd>La rete che parte da Cadorna e Bovisa e va verso nord: Cadorna, Domodossola, Bovisa, Quarto Oggiaro, Affori, Bruzzano.</dd>
+<dt>Linee S</dt><dd>Le linee suburbane di Trenord, numerate da S1 a S13: treni frequenti che collegano Milano ai comuni intorno.</dd>
+<dt>2019 = 100</dt><dd>Un modo per confrontare cose con numeri diversi: il valore del 2019 diventa 100 e gli altri anni si leggono rispetto a quello. Se a un anno corrisponde 82, vuol dire 18 in meno su 100.</dd>
+</dl></div></details>
+<details id="metodo"><summary>Come è fatto</summary><div class="in"><ul id="metodo-lista"></ul></div></details>
+<details id="download"><summary>File</summary><div class="in">
+<p>Valori per stazione o per linea, separati da punto e virgola, con il punto per i decimali.</p>
+<ul>
+<li><a href="data/stazioni_novembre_feriale_2015_2025.csv">Saliti per stazione, ogni novembre dal 2015 al 2025</a></li>
+<li><a href="data/stazioni_2019_2025.csv">Stazioni: 2019, 2020, 2025, variazione e posizione</a></li>
+<li><a href="data/treni_e_metro_indice.csv">Treni e metrò, 2016-2025, con 2019 = 100</a></li>
+<li><a href="data/linee_s_2024_2025.csv">Le linee S, 2024 e 2025</a></li>
+<li><a href="data/riepilogo.json">Tutti i numeri di questa pagina</a></li>
+</ul>
+<p>Le schede originali della Regione si scaricano dal portale dei dati della Lombardia (vedi sotto).</p></div></details>
+</div>
+
+<footer>
+<p><b>Fonti e licenze.</b> Saliti per stazione: Regione Lombardia, «<a href="https://www.dati.lombardia.it/d/m2u2-frtq">Flussi Stazioni Ferroviarie</a>» (2015-2023) e «<a href="https://www.dati.lombardia.it/d/ut63-s688">Frequentazione delle stazioni del servizio ferroviario regionale</a>» (2024-2025, aggiornata a febbraio 2026), misurati da Trenord; per linea: «<a href="https://www.dati.lombardia.it/d/dpns-ehdj">Dati di frequentazione delle linee del servizio ferroviario regionale</a>». Licenza delle tre schede: CC0 (dominio pubblico). Posizioni delle stazioni: «<a href="https://www.dati.lombardia.it/d/3z4k-mxz9">Orario Ferroviario Regionale GTFS</a>», Trenord (CC BY 4.0). Passeggeri del metrò: AMAT, Report della Mobilità 2024, come nella pagina <a href="../metro/">Metro</a>. Quartieri: Comune di Milano (CC BY). File scaricati il 30 novembre 2026.</p>
+<p>Programmi e note: <a href="https://github.com/AndreottiVIII/milano-in-dati">github.com/AndreottiVIII/milano-in-dati</a>.</p>
+</footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+'use strict';
+var DATA='data/';
+var CS=getComputedStyle(document.documentElement);
+function cv(n){return CS.getPropertyValue(n).trim()}
+var C={mi:cv('--mi'),up:cv('--up'),d1:cv('--d1'),d2:cv('--d2'),d3:cv('--d3'),metro:cv('--metro'),pas:cv('--pas'),fn:cv('--fn'),alt:cv('--alt'),grid:cv('--grid'),axis:cv('--axis'),mut:cv('--mut'),ink:cv('--ink'),ink2:cv('--ink2'),light:'#c9ced6',ghost:'#dfe2e7'};
+var CLS=[C.d1,C.d2,C.d3,C.up],CLN=['oltre −25%','da −25% a −15%','da −15% a 0','più del 2019'];
+var GRP={'Passante':C.pas,'Ferrovie Nord':C.fn,'Altre linee':C.alt};
+var D,NIL,RD=[],ST={};
+
+/* ---------- formattazione ---------- */
+function grp(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function f0(x){if(x==null)return '';var r=Math.round(x);return (r<0?'−':'')+grp(String(Math.abs(r)))}
+function f1(x){if(x==null)return '';var r=(Math.round(Math.abs(x)*10)/10).toFixed(1).split('.');return (x<0&&+r.join('.')>0?'−':'')+grp(r[0])+','+r[1]}
+function sg0(x){var r=Math.round(x);return (r>0?'+':r<0?'−':'')+Math.abs(r)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+function last(a){return a[a.length-1]}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function pctv(a,b){return (b/a-1)*100}
+function cls(v){return v==null?4:v<-25?0:v<-15?1:v<0?2:3}
+function colv(v){return v==null?C.light:CLS[cls(v)]}
+function vp(v){return v==null?'nuova':sg0(v)+'%'}
+function curto(n){return n==='Bovisa Politecnico'?'Bovisa':n==='Porta Garibaldi (superficie)'?'Garibaldi (superficie)':n==='Porta Garibaldi (Passante)'?'Garibaldi (Passante)':n}
+
+/* ---------- svg ---------- */
+var cvs=document.createElement('canvas').getContext('2d');
+function tw(s,size,bold){cvs.font=(bold?'700 ':'400 ')+(size||13)+'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';return cvs.measureText(String(s).replace(/&[a-z]+;/g,'x')).width}
+function r1(v){return Math.round(v*10)/10}
+function T(x,y,s,o){o=o||{};return '<text x="'+r1(x)+'" y="'+r1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.c?' class="'+o.c+'"':'')+(o.st?' style="'+o.st+'"':'')+'>'+s+'</text>'}
+function L(x1,y1,x2,y2,col,w,extra){return '<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+(col||C.grid)+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'}
+function tip(h){return ' data-t="'+esc(h)+'"'}
+function svgOpen(W,H,extra){return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"'+(extra||' aria-hidden="true"')+'>'}
+function sw(c){return '<i style="background:'+c+'"></i>'}
+function width(id){return Math.max(300,Math.floor($(id).clientWidth))}
+function PATH(pts){return 'M'+pts.map(function(p){return r1(p[0])+' '+r1(p[1])}).join('L')}
+
+/* ---------- riquadro al tocco ---------- */
+var TIP=$('tip');
+function showTip(e,el){
+  TIP.innerHTML=el.getAttribute('data-t');TIP.style.display='block';
+  var w=TIP.offsetWidth,h=TIP.offsetHeight,vw=document.documentElement.clientWidth;
+  var x=e.pageX+12,y=e.pageY-h-14;
+  if(x+w>window.scrollX+vw-8)x=e.pageX-w-12;
+  if(x<window.scrollX+8)x=window.scrollX+8;
+  if(y<window.scrollY+8)y=e.pageY+18;
+  TIP.style.left=x+'px';TIP.style.top=y+'px';
+}
+document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var el=e.target.closest&&e.target.closest('[data-t]');if(el)showTip(e,el);else TIP.style.display='none'});
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-t]');if(el)showTip(e,el);else TIP.style.display='none'});
+window.addEventListener('scroll',function(){if(TIP.style.display==='block'&&!matchMedia('(hover:hover)').matches)TIP.style.display='none'},{passive:true});
+
+/* ---------- dati ---------- */
+function getJ(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
+Promise.all([getJ(DATA+'riepilogo.json'),getJ('../antenne/data/nil.geojson')]).then(function(r){
+  D=r[0];NIL=r[1];D.stazioni.forEach(function(s){ST[s.nome]=s});
+  try{tutto()}catch(e){console.error(e);$('hl').innerHTML='<p>Errore nella pagina: '+esc(e.message)+'</p>'}
+}).catch(function(e){$('hl').innerHTML='<p>Dati non caricati: '+esc(e.message)+'</p>'});
+
+function draw(f){f();RD.push(f)}
+function tutto(){
+  highlights();
+  draw(mappa);draw(trenimetro);draw(classifica);draw(mini);draw(scat);draw(linee);
+  tua();limiti();metodo();
+  var rt,lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rt);rt=setTimeout(function(){RD.forEach(function(f){f()});if(CUR)mostra(CUR)},150)});
+}
+
+/* ---------- in alto: i numeri ---------- */
+function highlights(){
+  var N=D.numeri,cad=ST['Cadorna'],bg=D.stazioni.filter(function(r){return r.s2019>=10000}).sort(function(a,b){return b.p25-a.p25})[0],G=N.gruppi,pf=(G['Passante'].s2025+G['Ferrovie Nord'].s2025)/(G['Passante'].s2019+G['Ferrovie Nord'].s2019),al=G['Altre linee'];
+  var lc=N.linea_che_cresce,sopra=N.sopra_2019.length;
+  var T=[
+    {c:C.mi,h:'t-metro',n:sg0(N.tot_var25)+'%',p:'saliti nelle '+N.n_confrontabili+' stazioni di Milano, novembre 2025 su 2019: da '+f0(N.tot2019)+' a '+f0(N.tot2025)+'. Il metrò: '+sg0(N.metro_var25)+'%.'},
+    {c:'#FFD500',h:'t-class',n:sg0(cad.var25)+'%',p:'a '+cad.nome+', la stazione più usata: da '+f0(cad.s2019)+' a '+f0(cad.s2025)+' saliti al giorno.'},
+    {c:'#00A651',h:'t-mini',n:sg0(bg.var25)+'%',p:'a '+bg.nome+': ha ritrovato il '+f0(bg.p25)+'% del 2019, più di ogni altra stazione con oltre 10.000 saliti nel 2019.'},
+    {c:'#0072BC',h:'t-mappa',n:sopra,u:' su '+N.n_confrontabili,p:'stazioni hanno più saliti del 2019: '+N.sopra_2019.join(', ').replace(/, ([^,]*)$/,' e $1')+'.'},
+    {c:'#7B3FA0',h:'t-scat',n:sg0((pf-1)*100)+'%',p:'le stazioni del Passante e delle Ferrovie Nord. Quelle delle altre linee: '+sg0(al.var)+'%.'},
+    {c:'#F58220',h:'t-linee',n:sg0(lc[3])+'%',p:'viaggiatori sulla '+lc[0]+' in un anno: la linea che cresce di più tra quelle con più di 10.000 viaggiatori.'}
+  ];
+  $('hl').innerHTML=T.map(function(t){return '<a href="#'+t.h+'" style="--c:'+t.c+'"><b class="n">'+t.n+(t.u?'<small>'+t.u+'</small>':'')+'</b><p>'+t.p+'</p><span class="vai">↓ il grafico</span></a>'}).join('');
+}
+
+/* ---------- 1. mappa ---------- */
+function anelli(f){var g=f.geometry;return g.type==='Polygon'?g.coordinates:[].concat.apply([],g.coordinates)}
+/* etichette: la prima posizione libera vicino al cerchio; se non c'e', piu' lontano con una lineetta */
+function etichette(items,W,H,order){
+  var placed=[],out=[];
+  (order||items).forEach(function(it){
+    var tl=it.text.split('\n'),w=Math.max.apply(null,tl.map(function(t){return tw(t,12,true)}))+3,h=14*tl.length+1,r=it.r+3,cand=[];
+    cand.push([it.x+r,it.y-h/2,0],[it.x-r-w,it.y-h/2,0],[it.x-w/2,it.y-r-h,0],[it.x-w/2,it.y+r,0],[it.x+r*0.7,it.y-r-h+3,0],[it.x+r*0.7,it.y+r*0.7,0],[it.x-r*0.7-w,it.y-r-h+3,0],[it.x-r*0.7-w,it.y+r*0.7,0]);
+    [18,32,48,66,88,112,140].forEach(function(dd){for(var an=0;an<360;an+=30){
+      var t=an*Math.PI/180,c=Math.cos(t),sn=Math.sin(t),d=it.r+dd,px=it.x+d*c,py=it.y+d*sn;
+      cand.push([c>0.3?px:c<-0.3?px-w:px-w/2,sn>0.3?py:sn<-0.3?py-h:py-h/2,[it.x+it.r*c,it.y+it.r*sn,px,py]])}});
+    for(var i=0;i<cand.length;i++){
+      var l=cand[i][0],t0=cand[i][1],ok=l>=1&&l+w<=W-1&&t0>=1&&t0+h<=H-1;
+      if(!ok)continue;
+      for(var j=0;j<placed.length&&ok;j++){var p=placed[j];if(l<p.l+p.w+1&&l+w+1>p.l&&t0<p.t+p.h&&t0+h>p.t)ok=false}
+      for(var k=0;k<items.length&&ok;k++){var o=items[k];if(o===it)continue;
+        var cx=Math.max(l,Math.min(o.x,l+w)),cy=Math.max(t0,Math.min(o.y,t0+h));
+        if(Math.hypot(cx-o.x,cy-o.y)<o.r+1)ok=false}
+      if(ok&&cand[i][2]){ /* la lineetta non deve passare sopra un altro cerchio */
+        var ln=cand[i][2];for(var k2=0;k2<items.length&&ok;k2++){var o2=items[k2];if(o2===it)continue;
+          for(var f=0.15;f<=1;f+=0.17){var qx=ln[0]+(ln[2]-ln[0])*f,qy=ln[1]+(ln[3]-ln[1])*f;if(Math.hypot(qx-o2.x,qy-o2.y)<o2.r+1){ok=false;break}}}}
+      if(ok){placed.push({l:l,t:t0,w:w,h:h});out.push({x:l+1.5,y:t0+11,lines:tl,ln:cand[i][2]||null});break}
+    }
+  });
+  return out;
+}
+function lineEt(l){return l.ln?L(l.ln[0],l.ln[1],l.ln[2],l.ln[3],'#9aa1ad',1):''}
+function textEt(l,c,st){return '<text x="'+r1(l.x)+'" y="'+r1(l.y)+'" class="'+c+'" style="'+st+'">'+l.lines.map(function(t,i){return '<tspan x="'+r1(l.x)+'" dy="'+(i?14:0)+'">'+esc(t)+'</tspan>'}).join('')+'</text>'}
+function mappa(){
+  var box=$('ch-mappa'),WW=width('ch-mappa'),W=Math.min(WW,520),M=D.mappa;
+  var lo=1e9,hi=-1e9,a0=1e9,a1=-1e9,k=Math.cos(45.48*Math.PI/180),pad=0.012;
+  M.forEach(function(s){lo=Math.min(lo,s.lon);hi=Math.max(hi,s.lon);a0=Math.min(a0,s.lat);a1=Math.max(a1,s.lat)});
+  var x0=(lo-pad)*k,x1=(hi+pad)*k,y0=a0-pad,y1=a1+pad,sc=W/(x1-x0),H=Math.round((y1-y0)*sc);
+  function PX(lon){return (lon*k-x0)*sc} function PY(lat){return (y1-lat)*sc}
+  var rmax=W<420?9.5:12,smax=D.numeri.piu_usata_2025?ST[D.numeri.piu_usata_2025].s2025:35190;
+  function R(s){return 2.8+Math.sqrt((s||1000)/smax)*rmax}
+  var s=svgOpen(W,H,' role="img" aria-label="Mappa delle stazioni di Milano" style="overflow:hidden;touch-action:pan-y"');
+  s+='<rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+  NIL.features.forEach(function(f){s+='<path d="'+anelli(f).map(function(rg){return PATH(rg.map(function(p){return [PX(p[0]),PY(p[1])]}))+'Z'}).join('')+'" fill="#e8ebef" stroke="#fff" stroke-width="1"/>'});
+  var items=M.map(function(m){return{m:m,x:PX(m.lon),y:PY(m.lat),r:R(m.s2025),text:curto(m.nome)+(W<420?'\n':' ')+(m.var==null?'':sg0(m.var)+'%')}});
+  items.forEach(function(it){var m=it.m,det='<b>'+esc(m.nome)+'</b>';
+    if(m.parti.length>1)m.parti.forEach(function(n){var q=ST[n];det+='<br>'+esc(n)+': '+f0(q.s2019)+' → '+f0(q.s2025)});
+    det+='<br>2019: '+(m.s2019==null?'—':f0(m.s2019))+' saliti<br>2025: '+f0(m.s2025)+' saliti'+(m.var==null?'<br>Nei dati dal 2024':'<br>'+vp(m.var)+' sul 2019');
+    it.tip=det});
+  items.forEach(function(it){
+    s+='<circle cx="'+r1(it.x)+'" cy="'+r1(it.y)+'" r="'+r1(it.r)+'" fill="'+colv(it.m.var)+'" stroke="#fff" stroke-width="1.6"'+(it.m.var==null?' stroke-dasharray="3 2" style="stroke:#6b7280"':'')+tip(it.tip)+'/>'});
+  var ord=items.slice().sort(function(a,b){var ga=a.m.var>0?1:0,gb=b.m.var>0?1:0;return gb-ga||b.m.s2025-a.m.s2025});
+  var et=etichette(items,W,H,ord);et.forEach(function(l){s+=lineEt(l)});et.forEach(function(l){s+=textEt(l,'halo b','font-size:12px')});
+  box.innerHTML=s+'</svg>';
+  box.firstChild.style.margin='0 auto';
+  var cnt=[0,0,0,0,0];M.forEach(function(m){cnt[cls(m.var)]++});
+  $('lg-mappa').innerHTML=[0,1,2,3].map(function(i){return '<span><i class="dot" style="background:'+CLS[i]+'"></i>'+CLN[i]+' ('+cnt[i]+')</span>'}).join('')+(cnt[4]?'<span><i class="dot" style="background:'+C.light+'"></i>nei dati dal 2024 ('+cnt[4]+')</span>':'');
+  var su=M.filter(function(m){return m.var!=null&&m.var>0}),dmin=Math.floor(Math.min.apply(null,su.map(function(m){return m.km_duomo})));
+  $('t-mappa').textContent=(su.length<=6?'Solo '+numP(su.length).toLowerCase():numP(su.length))+' stazioni su '+D.numeri.n_confrontabili+' hanno più saliti del 2019, e sono tutte a più di '+dmin+' km dal Duomo';
+}
+function numP(n){return ['Nessuna','Una','Due','Tre','Quattro','Cinque','Sei'][n]||String(n)}
+
+/* ---------- 2. treni contro metrò ---------- */
+function trenimetro(){
+  var box=$('ch-metro'),W=width('ch-metro'),H=W<480?300:320,m={l:34,r:W<480?74:96,t:14,b:26},TM=D.treni_metro,n=TM.length;
+  var pw=W-m.l-m.r,ph=H-m.t-m.b,hi=110,X=function(i){return m.l+i*pw/(n-1)},Y=function(v){return m.t+ph-v/hi*ph};
+  var s=svgOpen(W,H);
+  [0,25,50,75,100].forEach(function(v){s+=L(m.l,Y(v),W-m.r,Y(v),v===100?C.axis:C.grid,1,v===100?' stroke-dasharray="4 3"':'')+T(m.l-6,Y(v)+4,v,{a:'end',c:'m'})});
+  TM.forEach(function(r,i){if([2016,2019,2022,2025].indexOf(r.anno)>=0)s+=T(X(i),H-6,r.anno,{a:i===0?'start':i===n-1?'end':'middle',c:'m'})});
+  var i19=TM.map(function(r){return r.anno}).indexOf(2019);
+  s+=L(X(i19),m.t,X(i19),m.t+ph,C.axis,1,' stroke-dasharray="2 3"');
+  s+=T(X(i19)+5,m.t+11,'2019 = 100',{c:'m'});
+  var ser=[{k:'metro_idx',col:C.metro,nome:'Metrò'},{k:'treni_idx',col:C.ink,nome:'Treni'}];
+  ser.forEach(function(g){
+    s+='<path d="'+PATH(TM.map(function(r,i){return [X(i),Y(r[g.k])]}))+'" fill="none" stroke="'+g.col+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    TM.forEach(function(r,i){s+='<circle cx="'+r1(X(i))+'" cy="'+r1(Y(r[g.k]))+'" r="3.4" fill="'+g.col+'" stroke="#fff" stroke-width="1.5"/>'});
+    var e=last(TM);s+=T(X(n-1)+9,Y(e[g.k])+4,g.nome+' <tspan class="b">'+f0(e[g.k])+'</tspan>',{c:'b',st:'fill:'+g.col});
+  });
+  /* note numerate */
+  var i20=TM.map(function(r){return r.anno}).indexOf(2020);
+  [[i20,TM[i20].treni_idx,1,'d'],[n-1,TM[n-1].metro_idx,2,'u']].forEach(function(q){
+    var cx=X(q[0]),cy=Y(q[1])+(q[3]==='d'?18:-20);
+    s+='<circle cx="'+r1(cx)+'" cy="'+r1(cy)+'" r="9" fill="'+C.ink+'"/>'+T(cx,cy+4,q[2],{a:'middle',c:'w'})});
+  TM.forEach(function(r,i){s+='<rect x="'+r1(X(i)-pw/(n-1)/2)+'" y="'+m.t+'" width="'+r1(pw/(n-1))+'" height="'+ph+'" fill="transparent"'+tip('<b>'+r.anno+'</b><br>'+sw(C.metro)+'Metrò: '+f0(r.metro_idx)+' ('+f1(r.metro_mln)+' milioni di passeggeri nell’anno)<br>'+sw(C.ink)+'Treni: '+f0(r.treni_idx)+' ('+f0(r.treni_saliti)+' saliti)')+'/>'});
+  box.innerHTML=s+'</svg>';
+  var e=last(TM),p=TM[TM.length-2];
+  $('lg-metro').innerHTML='<span>'+sw(C.metro).replace('<i','<i class="ln"')+'Metrò, passeggeri in un anno</span><span>'+sw(C.ink).replace('<i','<i class="ln"')+'Treni, saliti in un giorno di novembre</span>';
+  $('t-metro').textContent='Rispetto al 2019 il metrò è a '+f0(e.metro_idx)+' su 100, le stazioni dei treni a '+f0(e.treni_idx)+(Math.abs(e.treni_idx-p.treni_idx)<=0.6?': dal '+p.anno+' i treni non risalgono più':'');
+  $('nt-metro').innerHTML='<li><b class="nb">1</b><span>Novembre 2020 è un mese con le restrizioni, mentre il metrò è la media di tutto l’anno: i due 2020 non si confrontano.</span></li><li><b class="nb">2</b><span>Il metrò del 2025 viene da una fonte secondaria, non verificata. E la rete è cresciuta: la M4, aperta dal 2022, ha '+D.numeri.metro_stazioni_m4+' stazioni. Il treno è un solo giorno di novembre, il metrò un anno intero: guarda la direzione, non il decimale.</span></li>';
+}
+
+/* ---------- 3. classifica ---------- */
+function classifica(){
+  var box=$('ch-class'),W=width('ch-class'),rows=D.stazioni.slice().sort(function(a,b){return b.s2025-a.s2025});
+  var rw=Math.min(112,Math.max(96,tw('35.190 (48.360)',12,true)+6)),bw=W-rw-4,mx=0;
+  rows.forEach(function(r){mx=Math.max(mx,r.s2025,r.s2019||0)});
+  var rh=40,top=4,H=top+rows.length*rh,s=svgOpen(W,H);
+  rows.forEach(function(r,i){
+    var y=top+i*rh,v=r.var25,col=colv(v),bh=12;
+    s+=T(0,y+14,esc(r.nome),{c:'b'})+T(W,y+14,vp(v),{a:'end',c:'b',st:'fill:'+(v==null?C.mut:v>0?C.up:C.d1)});
+    if(r.s2019!=null)s+='<rect x="0" y="'+(y+20)+'" width="'+r1(Math.max(2,r.s2019/mx*bw))+'" height="'+bh+'" fill="'+C.ghost+'"/>';
+    s+='<rect x="0" y="'+(y+20)+'" width="'+r1(Math.max(2,r.s2025/mx*bw))+'" height="'+bh+'" fill="'+col+'"'+(v==null?' style="fill:#9aa1ad"':'')+'/>';
+    s+=T(W,y+30,'<tspan class="b">'+f0(r.s2025)+'</tspan>'+(r.s2019!=null?' <tspan style="fill:'+C.mut+'">('+f0(r.s2019)+')</tspan>':''),{a:'end',st:'font-size:12px'});
+    s+='<rect x="0" y="'+y+'" width="'+W+'" height="'+(rh-2)+'" fill="transparent"'+tip('<b>'+esc(r.nome)+'</b><br>2019: '+(r.s2019==null?'—':f0(r.s2019))+'<br>2020: '+(r.s2020==null?'—':f0(r.s2020))+'<br>2025: '+f0(r.s2025)+'<br>'+(v==null?'nei dati dal 2024':vp(v)+' sul 2019'))+'/>';
+  });
+  box.innerHTML=s+'</svg>';
+  var u=rows.filter(function(r){return r.var25!=null});
+  var cnt=[0,0,0,0];u.forEach(function(r){cnt[cls(r.var25)]++});
+  $('lg-class').innerHTML='<span><i style="background:'+C.ghost+'"></i>2019</span>'+[0,1,2,3].map(function(i){return '<span><i style="background:'+CLS[i]+'"></i>2025: '+CLN[i]+' ('+cnt[i]+')</span>'}).join('');
+  var p1=rows[0],p2=rows[1],p3=rows[2];
+  $('t-class').textContent=p1.nome+' è ancora la stazione più usata, ma ha perso '+f0(-p1.var25)+' saliti ogni 100; seguono '+curto(p2.nome)+' ('+vp(p2.var25)+') e '+curto(p3.nome)+' ('+vp(p3.var25)+')';
+}
+
+/* ---------- 4. piccoli grafici ---------- */
+function mini(){
+  var box=$('ch-mini'),W=width('ch-mini'),cols=W>=640?3:2,cw=(W-(cols-1)*14)/cols,yrs=D.meta.anni;
+  var rows=D.stazioni.slice().sort(function(a,b){return (b.p25==null?-1:b.p25)-(a.p25==null?-1:a.p25)});
+  var h=62,mg={l:2,r:6,t:6,b:4};
+  box.innerHTML=rows.map(function(r){
+    var vals=r.nov,mx=0;vals.forEach(function(v){if(v!=null)mx=Math.max(mx,v)});
+    var X=function(i){return mg.l+i*(cw-mg.l-mg.r)/(yrs.length-1)},Y=function(v){return mg.t+(h-mg.t-mg.b)*(1-v/(mx*1.08))};
+    var s='<svg viewBox="0 0 '+r1(cw)+' '+h+'" width="'+r1(cw)+'" height="'+h+'" aria-hidden="true">';
+    if(r.s2019!=null)s+=L(mg.l,Y(r.s2019),cw-mg.r,Y(r.s2019),C.axis,1,' stroke-dasharray="3 3"');
+    var seg=[],segs=[];vals.forEach(function(v,i){if(v==null){if(seg.length)segs.push(seg);seg=[]}else seg.push([X(i),Y(v)])});if(seg.length)segs.push(seg);
+    segs.forEach(function(sg){s+='<path d="'+PATH(sg)+'" fill="none" stroke="'+C.ink+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'});
+    var i19=yrs.indexOf(2019);
+    if(r.s2019!=null)s+='<circle cx="'+r1(X(i19))+'" cy="'+r1(Y(r.s2019))+'" r="3.4" fill="#fff" stroke="'+C.ink+'" stroke-width="1.6"/>';
+    var li=yrs.length-1;s+='<circle cx="'+r1(X(li))+'" cy="'+r1(Y(last(vals)))+'" r="4.4" fill="'+colv(r.var25)+'" stroke="#fff" stroke-width="1.5"'+(r.var25==null?' style="fill:#9aa1ad"':'')+'/>';
+    s+='</svg>';
+    var tp=r.nome+': '+yrs.map(function(a,i){return vals[i]==null?'':a+' '+f0(vals[i])}).filter(Boolean).join(', ');
+    var cc=r.var25==null?C.axis:colv(r.var25);
+    return '<div class="mc" style="--c:'+cc+'" data-t="'+esc('<b>'+esc(r.nome)+'</b><br>'+yrs.map(function(a,i){return vals[i]==null?'':a+': '+f0(vals[i])}).filter(Boolean).join('<br>'))+'"><div class="mh"><b>'+esc(curto(r.nome))+'</b><span style="color:'+(r.var25==null?C.mut:r.var25>0?'#00803f':C.d1)+'">'+vp(r.var25)+'</span></div>'+s+'<div class="mf">'+(r.s2019!=null?'2019: '+f0(r.s2019)+' → ':'')+'2025: <b style="color:var(--ink)">'+f0(r.s2025)+'</b></div></div>';
+  }).join('');
+  var gi=rows.filter(function(r){return r.var25!=null});
+  var best=gi.filter(function(r){return r.s2019>=10000}).sort(function(a,b){return b.p25-a.p25})[0],worst=gi.filter(function(r){return r.s2019>=10000}).sort(function(a,b){return a.p25-b.p25})[0];
+  $('t-mini').textContent='Tra le grandi stazioni '+best.nome+' è tornata al '+f0(best.p25)+'% del 2019, '+worst.nome+' ferma al '+f0(worst.p25)+'%';
+}
+
+/* ---------- 5. arrivi al mattino e ripresa ---------- */
+function scat(){
+  var box=$('ch-scat'),W=width('ch-scat'),H=W<480?360:380,m={l:42,r:14,t:14,b:46};
+  var P=D.stazioni.filter(function(r){return r.p25!=null&&r.arr});
+  var xl=Math.log(0.5),xh=Math.log(25),y0=20,y1=200,pw=W-m.l-m.r,ph=H-m.t-m.b;
+  var X=function(v){return m.l+(Math.log(v)-xl)/(xh-xl)*pw},Y=function(v){return m.t+ph-(v-y0)/(y1-y0)*ph};
+  var s=svgOpen(W,H);
+  [50,100,150,200].forEach(function(v){s+=L(m.l,Y(v),W-m.r,Y(v),v===100?C.ink:C.grid,v===100?1.4:1,v===100?' stroke-dasharray="5 3"':'')+T(m.l-6,Y(v)+4,v+'%',{a:'end',c:'m'})});
+  [[0.5,'0,5'],[1,'1'],[2,'2'],[5,'5'],[10,'10'],[20,'20']].forEach(function(t){s+=L(X(t[0]),m.t,X(t[0]),m.t+ph,C.grid)+T(X(t[0]),m.t+ph+16,t[1],{a:'middle',c:'m'})});
+  s+=T(m.l+pw/2,H-6,'scendono per ogni persona che sale, 7-9 del mattino, 2019 →',{a:'middle',c:'m'});
+  s+=T(m.l+6,m.t+12,'↑ saliti 2025 in % del 2019',{c:'m',st:'font-weight:600'});
+  s+=T(W-m.r-2,Y(100)-6,'uguale al 2019',{a:'end',c:'m',st:'font-weight:600'});
+  var items=P.slice().sort(function(a,b){return b.s2019-a.s2019}).map(function(q){return{q:q,x:X(q.arr),y:Y(q.p25),r:3.5+Math.sqrt(q.s2019/48360)*8,text:curto(q.nome)}});
+  items.forEach(function(it){var q=it.q;
+    s+='<circle cx="'+r1(it.x)+'" cy="'+r1(it.y)+'" r="'+r1(it.r)+'" fill="'+GRP[q.gruppo]+'" fill-opacity=".85" stroke="#fff" stroke-width="1.6"'+tip('<b>'+esc(q.nome)+'</b> ('+q.gruppo+')<br>2019: '+f0(q.s2019)+' saliti<br>2025: '+f0(q.s2025)+' ('+vp(q.var25)+')<br>Al mattino 2019: scendono '+f1(q.arr)+' persone ogni 1 che sale')+'/>'});
+  var et=etichette(items,W,H);et.forEach(function(l){s+=lineEt(l)});et.forEach(function(l){s+=textEt(l,'halo','font-size:12px;font-weight:600')});
+  box.innerHTML=s+'</svg>';
+  $('lg-scat').innerHTML=Object.keys(GRP).map(function(g){return '<span><i class="dot" style="background:'+GRP[g]+'"></i>'+g+'</span>'}).join('');
+  var G=D.numeri.gruppi,pf=(G['Passante'].s2025+G['Ferrovie Nord'].s2025)/(G['Passante'].s2019+G['Ferrovie Nord'].s2019);
+  $('t-scat').textContent='Le stazioni del Passante e delle Ferrovie Nord hanno perso il '+f0(-(pf-1)*100)+'%, quelle delle altre linee il '+f0(-G['Altre linee'].var)+'%; tra arrivi del mattino e ripresa non c’è un legame netto';
+  $('nt-scat').textContent='Il punto più a destra è Porta Genova: al mattino qui scendono molte più persone di quante salgano. Non si può dire che le stazioni dove al mattino si arriva (uffici, università) siano andate peggio o meglio delle altre.';
+}
+
+/* ---------- 6. le linee S ---------- */
+var LN={S1:'Saronno–Lodi',S2:'Mariano–Rogoredo',S3:'Saronno–Cadorna',S4:'Camnago–Cadorna',S5:'Varese–Treviglio',S6:'Novara–Treviglio',S7:'Lecco–Milano',S8:'Lecco–Garibaldi',S9:'Saronno–Albairate',S11:'Chiasso–Garibaldi',S12:'Melegnano–Bovisa',S13:'Pavia–Bovisa'};
+function linee(){
+  var box=$('ch-linee'),W=width('ch-linee'),rows=D.linee.slice();
+  var LB=rows.map(function(r){return r.n+' '+(LN[r.n]||'')}),lw=Math.ceil(Math.max.apply(null,LB.map(function(t){return tw(t,13,false)+8})))+8,rw=48,rh=32,top=22,H=top+rows.length*rh+4,mx=60000,X=function(v){return lw+v/mx*(W-lw-rw)};
+  var s=svgOpen(W,H);
+  [0,30000,60000].forEach(function(v){s+=L(X(v),top-6,X(v),H-4,C.grid);s+=T(X(v),top-10,v===0?'0':f0(v/1000)+' mila',{a:v===0?'start':v===mx?'end':'middle',c:'m'})});
+  rows.forEach(function(r,i){
+    var y=top+i*rh+rh/2,col=Math.abs(r.var)<0.5?C.alt:r.var>0?C.up:C.d1;
+    s+=T(0,y+4,'<tspan class="b">'+r.n+'</tspan> '+esc(LN[r.n]||''),{});
+    s+=L(X(r.v2024),y,X(r.v2025),y,col,3);
+    s+='<circle cx="'+r1(X(r.v2024))+'" cy="'+y+'" r="5" fill="#fff" stroke="'+col+'" stroke-width="2"/>';
+    s+='<circle cx="'+r1(X(r.v2025))+'" cy="'+y+'" r="6" fill="'+col+'" stroke="#fff" stroke-width="2"/>';
+    s+=T(W,y+4,sg0(r.var)+'%',{a:'end',c:'b',st:'fill:'+(Math.abs(r.var)<0.5?C.ink2:r.var>0?'#00803f':C.d1)});
+    s+='<rect x="0" y="'+(y-rh/2)+'" width="'+W+'" height="'+rh+'" fill="transparent"'+tip('<b>'+r.n+'</b> '+esc(r.nome)+'<br>Novembre 2024: '+f0(r.v2024)+' viaggiatori ('+r.corse2024+' corse)<br>Novembre 2025: '+f0(r.v2025)+' viaggiatori ('+r.corse2025+' corse)<br>'+sg0(r.var)+'%')+'/>';
+  });
+  box.innerHTML=s+'</svg>';
+  $('lg-linee').innerHTML='<span><i class="ring"></i>2024</span><span><i class="dot" style="background:'+C.up+'"></i>2025: cresce</span><span><i class="dot" style="background:'+C.d1+'"></i>2025: cala</span>';
+  var gr=rows.filter(function(r){return r.var>0}).length,s12=rows.filter(function(r){return r.n==='S12'})[0],s8=rows.filter(function(r){return r.n==='S8'})[0],s13=rows.filter(function(r){return r.n==='S13'})[0];
+  $('t-linee').textContent='In un anno la '+s8.n+' guadagna '+f0(s8.v2025-s8.v2024)+' viaggiatori al giorno, la '+s13.n+' ne perde '+f0(s13.v2024-s13.v2025)+'; la S5 resta la più piena, con '+f0(rows[0].v2025)+' viaggiatori';
+  $('nt-linee').textContent='La '+s12.n+' non si confronta: tra il 2024 e il 2025 le sue corse passano da '+s12.corse2024+' a '+s12.corse2025+' al giorno, quindi è cambiato il servizio. Sono i viaggiatori della linea intera, non solo quelli che salgono a Milano.';
+}
+
+/* ---------- 7. la tua stazione ---------- */
+var CUR=null;
+function tua(){
+  var names=D.stazioni.slice().sort(function(a,b){return a.nome<b.nome?-1:1}).map(function(r){return r.nome});
+  $('l-staz').innerHTML=names.map(function(n){return '<option value="'+esc(n)+'"></option>'}).join('');
+  var inp=$('q-staz');
+  function trova(q){
+    q=norm(q);if(q.length<2)return null;
+    var ex=D.stazioni.filter(function(r){return norm(r.nome)===q});if(ex.length===1)return ex[0];
+    var pa=D.stazioni.filter(function(r){return norm(r.nome).indexOf(q)>=0});return pa.length===1?pa[0]:null;
+  }
+  function on(){var r=trova(inp.value);if(r)mostra(r)}
+  inp.addEventListener('input',on);inp.addEventListener('change',on);
+  inp.value='Cadorna';
+  mostra(ST['Cadorna']);
+}
+function mostra(r){
+  CUR=r;var box=$('ch-tua'),W=width('ch-tua'),yrs=D.meta.anni,N=D.numeri;
+  var v=r.var25,col=colv(v),H=190,m={l:8,r:8,t:26,b:24};
+  var mx=0;r.nov.forEach(function(x){if(x!=null)mx=Math.max(mx,x)});
+  var pw=W-m.l-m.r,ph=H-m.t-m.b,X=function(i){return m.l+i*pw/(yrs.length-1)},Y=function(x){return m.t+ph-x/(mx*1.1)*ph};
+  var s=svgOpen(W,H);
+  s+=L(m.l,Y(0),W-m.r,Y(0),C.axis);
+  if(r.s2019!=null)s+=L(m.l,Y(r.s2019),W-m.r,Y(r.s2019),C.axis,1,' stroke-dasharray="4 3"');
+  var segs=[],seg=[];r.nov.forEach(function(x,i){if(x==null){if(seg.length)segs.push(seg);seg=[]}else seg.push([X(i),Y(x)])});if(seg.length)segs.push(seg);
+  segs.forEach(function(sg){s+='<path d="'+PATH(sg)+'" fill="none" stroke="'+C.ink+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'});
+  r.nov.forEach(function(x,i){if(x==null)return;var imp=[0,4,5,10].indexOf(i)>=0;
+    s+='<circle cx="'+r1(X(i))+'" cy="'+r1(Y(x))+'" r="'+(imp?4.6:3)+'" fill="'+(i===10?col:C.ink)+'" stroke="#fff" stroke-width="1.5"'+(i===10&&v==null?' style="fill:#9aa1ad"':'')+tip(yrs[i]+': '+f0(x)+' saliti')+'/>';
+    if(imp)s+=T(X(i),i===5?Y(x)+19:Y(x)-9,(i===0||i===4||i===5?yrs[i]+' ':'')+f0(x),{a:i===0?'start':i===10?'end':'middle',c:'b',st:'font-size:12px'})});
+  [10].forEach(function(i){s+=T(X(i),H-6,yrs[i],{a:'end',c:'m'})});s+=T(m.l,H-6,yrs[0],{c:'m'});
+  s+='</svg>';
+  var has79=r.sal79_2025!=null&&r.des79_2025!=null;
+  var h='<h4>'+esc(r.nome)+'</h4><p>Saliti ogni novembre dal 2015 al 2025; la linea tratteggiata è il livello del 2019.</p>';
+  h+='<div class="tn">'+
+    '<div style="--c:'+C.ink+'"><b>'+(r.s2019==null?'—':f0(r.s2019))+'</b><span>saliti nel 2019</span></div>'+
+    '<div style="--c:'+C.axis+'"><b>'+(r.s2020==null?'—':f0(r.s2020))+'</b><span>nel 2020</span></div>'+
+    '<div style="--c:'+col+'"><b>'+f0(r.s2025)+'</b><span>nel 2025</span></div>'+
+    '<div style="--c:'+col+'"><b>'+vp(v)+'</b><span>2025 su 2019</span></div></div>';
+  if(r.nov.filter(function(x){return x!=null}).length>=4)h+=s;
+  var sab=r.sab2025,fes=r.fes2025,pr=[];
+  if(sab!=null&&fes!=null)pr.push('In un giorno medio di novembre 2025 salgono '+f0(r.s2025)+' persone da lunedì a venerdì, '+f0(sab)+' di sabato e '+f0(fes)+' nei festivi.');
+  if(has79&&r.des79_2019!=null)pr.push('Tra le 7 e le 9 del mattino nel 2025 scendono '+f0(r.des79_2025)+' persone e ne salgono '+f0(r.sal79_2025)+'; nel 2019 scendevano '+f0(r.des79_2019)+' e salivano '+f0(r.sal79_2019)+'.');
+  if(r.corse2019!=null&&r.corse2025!=null)pr.push('Treni che fermano ogni giorno: '+f0(r.corse2025)+' nel 2025, '+f0(r.corse2019)+' nel 2019.');
+  if(r.nome.indexOf('Garibaldi')>=0)pr.push('Porta Garibaldi ha due stazioni vicine, superficie e Passante: qui si leggono una per una.');
+  h+=pr.map(function(t){return '<p>'+t+'</p>'}).join('');
+  box.innerHTML=h;
+  $('t-tua').textContent=r.nome+(v==null?': '+f0(r.s2025)+' saliti nel 2025, nei dati dal 2024':': '+f0(r.s2025)+' saliti nel 2025, '+(v<0?f0(-v)+'% in meno':v>0?f0(v)+'% in più':'come')+' del 2019');
+}
+
+/* ---------- in fondo ---------- */
+function limiti(){
+  var C0=D.controlli,N=D.numeri,L=[];
+  L.push('<b>Sono salite, non persone.</b> Ogni salita su un treno è un conto: chi cambia treno dentro la stazione si conta più volte, chi attraversa la stazione senza salire non si conta. Per questo i totali sono «saliti» e non «viaggiatori» o «pendolari».');
+  L.push('<b>Un giorno solo, novembre.</b> Ogni numero è la media dei giorni da lunedì a venerdì in un periodo di rilevazione, arrotondata alle decine. Dal 2015 al 2022 c’è solo novembre; nel 2023 anche luglio; nel 2024 e 2025 anche maggio e luglio, con sabato e festivi. Nella scheda non è scritto come si conta: si sa solo che li misura Trenord.');
+  var ma=C0.nov_su_mag_2025,mb=C0.nov_su_mag_2024,ce=ST['Centrale'];
+  L.push('<b>Il mese conta.</b> Nelle stesse stazioni novembre ha il '+f0(mb.pct)+'% di saliti in più di maggio nel 2024 e il '+f0(ma.pct)+'% nel 2025. Alla Centrale a maggio 2025 salivano '+f0(ce.mag2025)+' persone, a novembre '+f0(ce.s2025)+': con maggio al posto di novembre sarebbe sopra il 2019. Per questo le differenze di pochi punti tra una stazione e l’altra non vanno lette come un segnale.');
+  L.push('<b>Il 2020 è eccezionale.</b> A novembre 2020 c’erano ancora le restrizioni: il '+f0(N.tot_var20)+'% sul 2019 non dice cosa sia successo nel resto dell’anno. Il Covid ha la sua pagina: <a href="../anno-covid/">L’anno del Covid</a>.');
+  L.push('<b>Solo le stazioni nel comune di Milano.</b> Sono 25, ma i confronti con il 2019 usano le '+N.n_confrontabili+' che c’erano già. Tibaldi Bocconi compare nei dati solo dal 2024 e resta fuori dai totali. Rho, Sesto San Giovanni, San Donato e le altre stazioni intorno a Milano sono in altri comuni e non ci sono.');
+  L.push('<b>I nomi cambiano tra le due schede.</b> Otto stazioni hanno un nome diverso nel 2015-2023 e nel 2024-2025 (per esempio «Milano Nord Cadorna» e «Milano Cadorna», «P.G. Pass.» e «Porta Garibaldi sotterranea»). Sono state riunite stazione per stazione. A Porta Garibaldi le stazioni sono due, superficie e Passante, e nelle classifiche restano separate.');
+  L.push('<b>Treni e metrò non sono la stessa misura.</b> Per il metrò i passeggeri di un anno intero (ingressi ai tornelli), per i treni i saliti di un giorno feriale di novembre. Il metrò del 2025 viene da una fonte secondaria non verificata e la rete è cresciuta con la M4. Il confronto dice la direzione, non il numero esatto.');
+  L.push('<b>Le linee cominciano nel 2024.</b> Per le linee i dati sono due anni soli e contano i viaggiatori dell’intera linea, anche fuori Milano. Non si può dire quali linee siano «tornate» come prima del Covid: si vede solo cosa è successo dal 2024 al 2025. La S12 ha cambiato servizio (da '+D.linee.filter(function(l){return l.n==='S12'})[0].corse2024+' a '+D.linee.filter(function(l){return l.n==='S12'})[0].corse2025+' corse).');
+  L.push('<b>Le stazioni non sono i pendolari.</b> Da una stazione di Milano salgono anche i milanesi che escono dalla città e chi cambia treno; i pendolari che entrano in città, per mezzo e per comune, sono nella pagina <a href="../pendolari/">Pendolari</a>.');
+  L.push('<b>Le posizioni vengono dall’orario.</b> Nella scheda le coordinate di alcune stazioni sono sbagliate (cifre mancanti, e per Tibaldi Bocconi zero): le stazioni sono sulla mappa nei punti dell’orario Trenord. Porta Genova non è nell’orario Trenord e si usa la fermata del metrò con lo stesso nome, a pochi metri.');
+  L.push('<b>Correlazione non è causa.</b> Il grafico dei gruppi di linee mostra che le stazioni del Passante e delle Ferrovie Nord hanno perso di più, non perché. Può dipendere da dove stanno gli uffici, da dove si abita, da quanti giorni si lavora da casa: i dati non lo dicono.');
+  $('limiti-lista').innerHTML=L.map(function(t){return '<li>'+t+'</li>'}).join('');
+}
+function metodo(){
+  var C0=D.controlli,N=D.numeri,L=[];
+  L.push('<b>Quali dati.</b> Due schede della Regione Lombardia con i saliti per stazione di tutta la regione, misurati da Trenord: 2015-2023 e 2024-2025. Tenute le stazioni nel comune di Milano: '+f0(C0.righe_milano)+' righe, 25 stazioni. Per le linee, una terza scheda (2024-2025).');
+  L.push('<b>Pulizia.</b> I nomi delle stazioni, scritti in modo diverso nelle due schede, sono riuniti; i giorni della settimana e i mesi sono ricondotti a tre tipi di giorno e a tre mesi. Nessuna stazione compare due volte nello stesso giorno e mese.');
+  L.push('<b>Controlli.</b> Cadorna: '+f0(C0.cadorna['2019'])+' saliti nel 2019 e '+f0(C0.cadorna['2025'])+' nel 2025, uguali a quelli della pagina Metro; la somma delle '+N.n_confrontabili+' stazioni è '+f0(N.tot2019)+' nel 2019 e '+f0(N.tot2025)+' nel 2025. Treni che fermano nelle '+N.n_confrontabili+' stazioni in un giorno: '+f0(N.treni_al_giorno_2019)+' nel 2019, '+f0(N.treni_al_giorno_2025)+' nel 2025 (il servizio non è diminuito; ogni treno si conta una volta per stazione).');
+  L.push('<b>Come si calcola.</b> La variazione è saliti 2025 diviso saliti 2019, meno 1, arrotondata all’intero. Nei confronti entrano solo le stazioni presenti in tutti e due gli anni. Il metrò e i treni sono messi su una scala comune dividendo ogni anno per il valore del 2019.');
+  L.push('<b>Gruppi di linee.</b> Dalla linea ferroviaria indicata nella scheda: «Passante» ('+N.gruppi['Passante'].n+' stazioni), «Ferrovie Nord» ('+N.gruppi['Ferrovie Nord'].n+'), «Altre linee» ('+N.gruppi['Altre linee'].n+'). Le variazioni dei gruppi sono sulla somma dei saliti.');
+  L.push('<b>Prova di metodo.</b> Il legame tra «quanti scendono ogni 100 che salgono al mattino» (2019) e la ripresa 2025 su 2019 sulle '+C0.legame_arrivi_ripresa.n+' stazioni è debole: due misure di legame danno '+f1(C0.legame_arrivi_ripresa.pearson)+' e '+f1(C0.legame_arrivi_ripresa.spearman)+' (0 vuol dire nessun legame, 1 o −1 un legame perfetto). Per questo il grafico non dice che le stazioni «da ufficio» siano andate peggio.');
+  L.push('<b>Mappa.</b> Quartieri del Comune di Milano; Porta Garibaldi (superficie e Passante) è un cerchio solo, con la somma dei saliti. I chilometri dal Duomo sono in linea retta.');
+  $('metodo-lista').innerHTML=L.map(function(t){return '<li>'+t+'</li>'}).join('');
+}
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;
+  e.preventDefault();el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname+'#'+id)},true);
+</script></body></html>
