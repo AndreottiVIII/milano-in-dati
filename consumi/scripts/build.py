@@ -8,7 +8,8 @@ import csv, datetime as dt, json, math, os, statistics as st, sys
 import numpy as np
 
 DATA_SCARICO = '2026-11-03'
-DATA_SCARICO_NUOVI = '2026-11-04'     # gas (ds1573), lampade (ds1576), Terna per settore
+DATA_SCARICO_NUOVI = '2026-11-04'     # gas (ds1573), lampade (ds1576)
+DATA_SCARICO_TERNA = '2026-12-01'     # Terna per settore, esportazioni Excel scaricate a mano dal centro download
 TEP_PER_GWH = 86.0            # Istat, glossario del report sui consumi elettrici delle citta' capoluogo (anno 2024)
 TEP_PER_KM3 = 0.819           # tep per 1.000 m3 di gas naturale (stesso glossario)
 KWH_PER_TEP = 1e6 / TEP_PER_GWH
@@ -553,7 +554,7 @@ def valori_da_controllare(R, C, caldo, giorni, ann, citta_e, mil, citta_a, ago, 
     add('gas: righe con mezzi Smc (16-19 aprile 2020)', G['n_mezzi'])
     # --- settori Terna, provincia di Milano + Monza e Brianza
     SE = {x['anno']: x for x in nuovi['settori']}
-    add('Terna: anni 2000-2024 senza buchi', [x['anno'] for x in nuovi['settori']] == list(range(2000, 2025)))
+    add('Terna: anni 2000-2025 senza buchi', [x['anno'] for x in nuovi['settori']] == list(range(2000, 2026)))
     add('Terna: totale Milano+Monza 2000, 2008, 2024 (GWh)', (round(SE[2000]['totale']), round(SE[2008]['totale']), round(SE[2024]['totale'])))
     add('Terna: anno del massimo', max(SE, key=lambda a: SE[a]['totale']))
     add('Terna: 2009 Milano (che comprende Monza); 2010 Milano e Monza', (round(SE[2009]['milano']), round(SE[2010]['milano']), round(SE[2010]['monza'])))
@@ -665,7 +666,7 @@ ATTESI = {
     'gas: 2020 su 2019 (%), A2A e ISTAT': (-0.3, -1.1),
     'gas: giorno piu basso e piu alto': ('2020-08-15', '2019-02-01'),
     'gas: righe con mezzi Smc (16-19 aprile 2020)': 4,
-    'Terna: anni 2000-2024 senza buchi': True,
+    'Terna: anni 2000-2025 senza buchi': True,
     'Terna: totale Milano+Monza 2000, 2008, 2024 (GWh)': (19448, 21977, 20182),
     'Terna: anno del massimo': 2008,
     'Terna: 2009 Milano (che comprende Monza); 2010 Milano e Monza': (21132, 17257, 4259),
@@ -705,7 +706,7 @@ def scrivi(dest, R, C, caldo, giorni, ann, citta_e, mil, citta_a, ago, vib, nuov
     mm = caldo['modelli']['tmean']
     pagina = dict(
         data_scarico=DATA_SCARICO,
-        data_scarico_nuovi=DATA_SCARICO_NUOVI,
+        data_scarico_nuovi=DATA_SCARICO_NUOVI, data_scarico_terna=DATA_SCARICO_TERNA,
         tep_per_gwh=TEP_PER_GWH,
         giornaliero=dict(
             inizio=R[0]['data'], gwh=[r['gwh'] for r in R], gas=[round(r['gas'], 3) for r in R], tmax=[r1(r['tmax']) for r in R], tmean=[r1(r['tmean']) for r in R],

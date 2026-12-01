@@ -158,7 +158,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <div class="fig">
   <h3 id="t-terna"></h3>
   <p class="sub">Elettricità di Milano e Monza e Brianza insieme, dal 2000, in GWh all’anno. Terna le conta insieme, non il solo comune.</p>
-  <div class="ch" id="ch-terna" role="img" aria-label="Linee: elettricità totale, industria, servizi e case a Milano e Monza, 2000-2024"></div>
+  <div class="ch" id="ch-terna" role="img" aria-label="Linee: elettricità totale, industria, servizi e case a Milano e Monza, 2000-2025"></div>
   <p class="note" id="nt-terna"></p>
   <p class="src">Fonte: Terna, Download center, «Energia elettrica per settore». Licenza non indicata: mostriamo solo somme annue, con citazione. Dal 2010 Terna separa Monza da Milano: sommiamo sempre le due.</p>
 </div>
@@ -525,7 +525,7 @@ function terna(){
   var Sx=D.settori.serie,box=$('ch-terna'),W=width('ch-terna'),H=310,m={l:52,r:104,t:40,b:26},n=Sx.length,pw=W-m.l-m.r,ph=H-m.t-m.b,hi=24000;
   var X=function(i){return m.l+i*pw/(n-1)},Yv=function(v){return m.t+ph-v/hi*ph},i18=Sx.map(function(x){return x.anno}).indexOf(2018),s=svgOpen(W,H);
   s+=L(m.l,Yv(0),W-m.r,Yv(0),C.axis);
-  Sx.forEach(function(x,i){if([2000,2010,2024].indexOf(x.anno)>=0)s+=T(X(i),H-6,x.anno,{a:i===0?'start':i===n-1?'end':'middle',c:'m'})});
+  Sx.forEach(function(x,i){if([2000,2010,last(Sx).anno].indexOf(x.anno)>=0)s+=T(X(i),H-6,x.anno,{a:i===0?'start':i===n-1?'end':'middle',c:'m'})});
   var xb=(X(i18)+X(i18+1))/2;
   s+=L(xb,m.t-4,xb,m.t+ph,C.ink,1,' stroke-dasharray="3 3"')+T(xb,m.t-22,'Terna cambia',{a:'middle',c:'m',st:'fill:'+C.ink+';font-weight:600'})+T(xb,m.t-8,'le categorie',{a:'middle',c:'m',st:'fill:'+C.ink+';font-weight:600'});
   function path(k,a,b,col,w){var d='';for(var i=a;i<=b;i++)d+=(i===a?'M':'L')+r1(X(i))+' '+r1(Yv(Sx[i][k]));return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>'}
@@ -541,7 +541,7 @@ function terna(){
   box.innerHTML=s+'</svg>';
   var s0=Sx[0],s18=Sx[i18];
   $('t-terna').textContent='Dal 2000 al 2018 l’industria perde il '+f0(Math.abs((s18.industria/s0.industria-1)*100))+'% dell’elettricità, i servizi ne guadagnano il '+f0((s18.servizi/s0.servizi-1)*100)+'%';
-  $('nt-terna').innerHTML='Industria e servizi sono interrotti tra il 2018 e il 2019: Terna ha cambiato le categorie, quindi i confronti di lungo periodo arrivano solo al 2018. Il totale non dipende dalle categorie: '+f0(s0.totale)+' GWh nel 2000, massimo '+f0(Math.max.apply(null,Sx.map(function(x){return x.totale})))+', '+f0(last(Sx).totale)+' nel 2024. I dati non dicono perché.';
+  $('nt-terna').innerHTML='Industria e servizi sono interrotti tra il 2018 e il 2019: Terna ha cambiato le categorie, quindi i confronti di lungo periodo arrivano solo al 2018. Il totale non dipende dalle categorie: '+f0(s0.totale)+' GWh nel 2000, massimo '+f0(Math.max.apply(null,Sx.map(function(x){return x.totale})))+', '+f0(last(Sx).totale)+' nel '+last(Sx).anno+'. I dati non dicono perché.';
 }
 
 /* ---------- 8. acqua: gocce e bicchieri ---------- */
@@ -611,14 +611,14 @@ function metodo(){
   L.push('<b>Quanto è stabile il +'+f2(C0.tmax.per_grado_caldo)+'.</b> Cambiando le regole il risultato va da '+f2(Math.min.apply(null,S.map(function(x){return x.per_grado})))+' a '+f2(Math.max.apply(null,S.map(function(x){return x.per_grado})))+' GWh per grado: '+S.map(function(x){return x.nome.toLowerCase()+' '+f2(x.per_grado)}).join('; ')+'. Con la pausa di agosto dentro, la soglia sale e la pendenza anche: per questo le ferie sono tolte.');
   L.push('<b>Valore tipico</b> = mediana dei giorni. Le percentuali di variazione sono calcolate sui valori della tabella dei dati, non sui numeri arrotondati.');
   L.push('<b>Elettricità e gas ISTAT.</b> Dai tep con 1 GWh = '+f0(D.tep_per_gwh)+' tep e 0,819 tep ogni 1.000 m³ di gas. Per abitante: diviso per i residenti usati da ISTAT.');
-  L.push('<b>Terna.</b> Si sommano sempre Milano e Monza e Brianza. La sola provincia di Milano coincide con la tavola ISTAT 9.1 per il 2017-2024 (entro 0,4 GWh).');
+  L.push('<b>Terna.</b> Si sommano sempre Milano e Monza e Brianza. La sola provincia di Milano coincide con la tavola ISTAT 9.1 per il 2017-2024 (entro 0,05 GWh).');
   $('metodo-lista').innerHTML=L.map(function(x){return '<li>'+x+'</li>'}).join('');
 }
 function fonti(){
   var L=function(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'},sc=dataIt(D.data_scarico),sn=dataIt(D.data_scarico_nuovi);
   var h='<b>Fonti e licenze.</b> <b>Comune di Milano</b>, dati.comune.milano.it, licenza CC BY. Scaricati il '+sc+': '+L('https://dati.comune.milano.it/dataset/bdfc8120-109e-4461-bb53-114d27c859a8','Energia elettrica erogata da A2A, totale giornaliero (2019-2020)')+' · '+L('https://dati.comune.milano.it/dataset/ccf1f52e-a07a-4dc5-b8bf-81d820cbad2a','Consumi di energia elettrica, serie storica (solo controllo del 2014-2018)')+' · '+L('https://dati.comune.milano.it/dataset/be9028dd-0ead-42e6-966d-cb5e34b97ce4','Consumo di acqua ed energia per abitante 2000-2011 (solo citato)')+' · '+L('https://dati.comune.milano.it/dataset/6f2c8cc0-b038-4768-b248-519b87e467c4','Acqua immessa, erogata e perdite 2018 (controllo)')+'. Scaricati il '+sn+': '+L('https://dati.comune.milano.it/dataset/376d8b11-434d-4d21-adcd-25aaab08f331','Gas erogato da A2A, totale giornaliero (2019-2020, in Smc)')+' · '+L('https://dati.comune.milano.it/dataset/e07b64f8-5bb8-46e4-8b2a-ab87050a1238','Transizione illuminazione: da tradizionale a LED (2002-2020)')+'. '
   +'<b>ISTAT</b>, licenza CC BY 4.0, scaricati il '+sc+'. Elettricità e gas: '+L('https://www.istat.it/wp-content/uploads/2026/07/ENERGIA_serie_storiche-1.xlsx','serie storiche Energia, 2003-2024')+' (comunicato '+L('https://www.istat.it/comunicato-stampa/trasformazioni-e-innovazioni-nei-consumi-elettrici-delle-citta-capoluogo-anno-2024/','Trasformazioni e innovazioni nei consumi elettrici delle città capoluogo, anno 2024')+', con '+L('https://www.istat.it/wp-content/uploads/2026/07/Trasformazioni-e-innovazioni-nei-consumi-elettrici-delle-citta-capoluogo_Anno-2024.pdf','testo e nota metodologica')+') e '+L('https://www.istat.it/wp-content/uploads/2026/09/TAVOLE_AMBURB_2024.zip','le tavole Ambiente urbano 2024')+' (energia, tavole 6.3, 6.4 e 9.1, e acqua; comunicato '+L('https://www.istat.it/comunicato-stampa/ambiente-urbano-anno-2024/','Ambiente urbano, anno 2024')+'). Acqua, anni precedenti: '+L('https://www.istat.it/wp-content/uploads/2021/03/Tavole_GMA2021.xlsx','tavole del 2021 (dati 2018)')+', '+L('https://www.istat.it/tavole-di-dati/censimento-delle-acque-per-uso-civile-anno-2020/','Censimento delle acque per uso civile, anno 2020')+' e '+L('https://www.istat.it/wp-content/uploads/2024/03/Istat-GMA2024-Tavole.xlsx','tavole del 2024 (dati 2022)')+'. '
-  +'<b>Terna</b>, '+L('https://dati.terna.it/download-center','Download center')+', Consumi, «Energia elettrica per settore», 2000-2024, scaricato il '+sn+' senza iscrizione. Licenza non indicata: nella pagina e nei file ci sono solo somme annue per settore, con citazione. Sulla riclassificazione: comunicato di Terna del 5 gennaio 2021, riportato da '+L('https://in.marketscreener.com/quote/stock/TERNA-S-P-A-135034/news/Terna-italian-electricity-consumption-data-increasingly-accurate-up-to-date-and-detailed-32122049/','MarketScreener')+'. '
+  +'<b>Terna</b>, '+L('https://dati.terna.it/download-center','Download center')+', Consumi, «Energia elettrica per settore», 2000-2025, scaricato il '+dataIt(D.data_scarico_terna)+' senza iscrizione. Licenza non indicata: nella pagina e nei file ci sono solo somme annue per settore, con citazione. Sulla riclassificazione: comunicato di Terna del 5 gennaio 2021, riportato da '+L('https://in.marketscreener.com/quote/stock/TERNA-S-P-A-135034/news/Terna-italian-electricity-consumption-data-increasingly-accurate-up-to-date-and-detailed-32122049/','MarketScreener')+'. '
   +'<b>ARPA Lombardia</b>, temperatura della stazione Milano v.Brera (sensore 5897), dati.lombardia.it, licenza CC0: è la serie della pagina <a href="../temperature/">Temperature</a>; qui servono i giorni 2019-2020. <b>INGV</b>: vibrazioni del suolo, solo per il rimando alla pagina <a href="../vibrazioni/">Il respiro di Milano</a>.';
   $('fonti').innerHTML=h;
 }
