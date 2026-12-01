@@ -169,7 +169,8 @@
     { path: 'bombardamenti/', label: 'Agosto 1943: la Milano bombardata' },
     { path: 'rumore/', label: 'Il rumore di Milano' },
     { path: 'cause-morte/', label: 'Di cosa si muore a Milano' },
-    { path: 'infortuni/', label: 'Chi si fa male al lavoro' }
+    { path: 'infortuni/', label: 'Chi si fa male al lavoro' },
+    { path: 'dopo-il-2019/', label: 'Milano dopo il 2019' }
   ];
 
   if (document.getElementById('mid-menu')) return; // già inserito
