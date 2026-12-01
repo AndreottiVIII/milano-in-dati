@@ -121,3 +121,11 @@ Edizione 2025: tronco 8 cm esatti 30,6%; altezza 5 m esatti 36,0%; chioma 2 m es
 ## 8. Cosa non ho fatto
 
 Nessuna pagina, nessun grafico. Nessun account. Non ho pulito le misure (solo flag). Non ho scaricato Copernicus. Non ho confrontato con OSM. Nessuna verifica botanica dei nomi.
+
+## Aggiunta 1/12/2026: alberi monumentali dall'elenco nazionale (anteprima, non pubblicato)
+
+- Fonte: MASAF, Elenco degli alberi monumentali d'Italia, undicesimo aggiornamento, decreto del 23/11/2026 (CC BY 4.0), scaricato il 1/12/2026 (rapporto `_idee/raccolta_2026-12-01/storia_citta.md`, idea 24). Dati in `_esplorazione/dati_nuovi/alberi_monumentali/` (estratti da `_esplorazione/dati_nuovi_scripts/alberi_monumentali_milano.py`).
+- Programma: `scripts\monumentali_masaf.py` (`python -I -X utf8 alberi\scripts\monumentali_masaf.py <milano-in-dati>`). Scrive file NUOVI `docs\alberi\data\monumentali_masaf.json` e `.csv`; `monumentali.csv` e `riepilogo.json` (13 alberi del Comune) restano com'erano.
+- Numeri: 26 alberi a Milano; 13 sono anche nella lista del Comune (3/11/2023) e combaciano per nome, altezza e misura (nessuna differenza di misura; posizioni diverse fino a 199 m), 13 solo nell'elenco nazionale. 16 platani, 3 noci del Caucaso, 3 bagolari, 1 cipresso calvo, 1 ginco, 1 quercia rossa, 1 torreya. Giardini Montanelli 7 (4 nella lista del Comune). Il piu' alto: platano a Villa Litta, 43 m (NON e' nella lista del Comune: i 32 m della pagina erano il massimo di quella lista, non un errore di misura). Il piu' grosso: platano ai Giardini Montanelli, 8,30 m di giro (24 m). 25 su 26 per criterio "eta' e/o dimensioni". 1 albero tolto (cedro dell'Himalaya, Villa Belgioioso Bonaparte). Nessuna eta' nell'elenco.
+- Misure: per due intervalli (Villa Litta) e il gruppo di ginco il grafico usa il valore piu' alto; il testo originale e' in `circ_testo`.
+- Il 6o numero in alto passa da 13 a 26 (stessa posizione, stesso grafico): aggiornamento dei dati, non sostituzione.
