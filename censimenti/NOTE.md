@@ -173,3 +173,17 @@ Server "milano-in-dati" (porta 8796): pagina caricata senza errori in console, `
 ## Aperto
 
 `docs\index.html`: aggiungere la voce "Censimenti" in fondo all'elenco (lo fa il coordinatore); `docs\MENU_README.md` parla di 16 sezioni (ora 17). Il testo non spiega perche' alcuni NIL come Giardini P.ta Venezia hanno meno di 100 abitanti oltre a "pochi residenti".
+
+---
+
+# E oggi? Residenti di Milano giorno per giorno (ANPR) - 1 dicembre 2026
+
+Capitolo nuovo nella pagina Censimenti e contatore in home. Dati e metodo:
+
+- **Fonte:** ANPR (Anagrafe nazionale della popolazione residente, Dipartimento per la trasformazione digitale), repository https://github.com/italia/anpr-opendata, file `data/popolazione_residente_export.csv` (residenti per comune, un file al giorno, pubblicato verso le 10:40 ora italiana). Licenza CC0 1.0. Solo il totale per comune: niente eta', sesso, cittadinanza o quartiere.
+- **Serie storica:** dall'8/12/2022 (prima versione del file), 1.328 giorni su 1.455 (mancano 127, il 9%, molti nei fine settimana). Ricostruita leggendo le versioni vecchie del file, con i programmi `anpr_*.py` in `_esplorazione\dati_nuovi_scripts\` (raccolta del 1/12/2026, idea 15). Nessun salto oltre 533 persone per Milano.
+- **File del sito (in `docs\censimenti\data\`, tutti sotto 30 KB):** `anpr_milano_giornaliero.csv` (data, residenti: la storia, non si cancella mai), `anpr_milano.json` (ultimo giorno, variazione sul giorno prima e su un anno fa, massimo, controllo, ultimi 400 giorni: lo legge il contatore in home), `anpr_confronto.csv` (a fine anno 2022-2025: ANPR, anagrafe del Comune al 31/12, ISTAT al 1/1 dopo).
+- **Programmi:** `scripts\anpr_semina.py` (una volta: crea i file dalla serie ricostruita e da `popolazione\pulito\confronto_istat_comune.csv`; non sovrascrive righe gia' presenti) e `scripts\aggiorna_anpr.py` (ogni giorno: solo libreria standard, una richiesta con User-Agent `milano-in-dati/1.0`). Lo lancia il workflow `.github\workflows\anpr_notturno.yml` (cron 11:17 UTC, commit del bot solo se i file cambiano, messaggio "Residenti ANPR del <data>").
+- **Controlli prima di scrivere:** intestazione giusta, almeno 7.500 comuni, una sola data piu' recente dell'ultima salvata, Milano presente una volta sola, totale Italia entro 3.000 persone per giorno dall'ultimo controllo (nei giorni buoni cambia di poche centinaia, nei file rotti di migliaia), Milano entro 2.000 persone per giorno dall'ultimo valore (di solito poche decine). Se un controllo fallisce il programma non cambia nulla e lo scrive nel log. Provato in locale con file veri e file rotti (vuoto, troncato, intestazione diversa, due date, salto di Milano, salto del totale Italia): tutti scartati; i file buoni aggiunti.
+- **Orario:** i file di ANPR sono datati col giorno stesso e compaiono verso le 09:40 UTC (inverno). Un cron alle 05:00 UTC leggerebbe sempre il file di ieri: per questo e' alle 11:17.
+- **Limiti da ricordare:** ANPR e' il numero degli iscritti, sopra l'ISTAT del 2,5-3,0% (l'ISTAT corregge col censimento permanente); dal 2024 coincide col Comune (entro 235 persone), quindi non e' una verifica indipendente; per il 2025 il dato ANPR di fine anno e' del 30/12 (il 31 il file non c'era).
