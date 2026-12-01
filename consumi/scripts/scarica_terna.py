@@ -1,3 +1,6 @@
+# NON USARE (1/12/2026): questo programma chiamava https://dati.terna.it/api/..., percorso vietato dal robots.txt di Terna.
+# I dati ora arrivano dalle esportazioni Excel scaricate a mano dal centro download: vedi terna_da_excel.py.
+import sys; sys.exit("scarica_terna.py dismesso: usa terna_da_excel.py")
 """Consumi di elettricita per settore e provincia dal centro download di Terna (dati.terna.it), 2000-2024.
 Somma le voci di ogni anno: fino al 2020 Terna le divide in molte righe. Scrive solo i totali di Milano, Monza e Italia.
 Uso: python -I -X utf8 scarica_terna.py <radice del progetto>"""

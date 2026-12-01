@@ -675,7 +675,7 @@ ATTESI = {
     'Terna: variazione 2018-2019 servizi, industria, case, totale (%)': (-7, 7, 1, -1),
     'Terna: 2020 e 2024 totale (GWh)': (19644, 20182),
     'Terna provincia di Milano uguale a ISTAT Tav 9.1: 2017-2024 entro 0,5 GWh, 2018-2024 entro 0,05': (True, True),
-    'Terna contro ISTAT Tav 9.1: 2017 e 2024 (GWh)': (16686.8, 16687.2, 15971.3, 15971.3),
+    'Terna contro ISTAT Tav 9.1: 2017 e 2024 (GWh)': (16687.2, 16687.2, 15971.3, 15971.3),
     'LED: anni 2002-2020 senza buchi': True,
     'LED: 2002, 2013, 2014, 2020 (tradizionali, LED)': [(113277, 0), (141963, 0), (65503, 77774), (1557, 151409)],
     'LED: totale lampade 2002, 2013, 2014, 2020': [113277, 141963, 143277, 152966],
