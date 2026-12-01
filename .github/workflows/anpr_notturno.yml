@@ -1,0 +1,60 @@
+name: Residenti ANPR di ogni giorno
+
+# Ogni giorno scarica dall'anagrafe nazionale (ANPR, CC0) il numero di residenti di Milano e aggiorna i due file
+# del sito (docs/censimenti/data/anpr_milano_giornaliero.csv e anpr_milano.json) con un commit del bot di GitHub.
+# Se il file ANPR del giorno e' vuoto, rotto o sospetto, il programma non cambia nulla e il commit non parte.
+# ANPR pubblica il file verso le 10:40 ora italiana (09:40 UTC d'inverno): il cron e' dopo, cosi' il dato e' di oggi.
+# Nessun segreto: basta il GITHUB_TOKEN del workflow. Programma: censimenti/scripts/aggiorna_anpr.py (solo libreria standard).
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+# un solo giro alla volta; se ne arriva un altro, aspetta
+concurrency:
+  group: anpr-notturno
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Scarica e aggiorna
+        run: python3 -I -X utf8 censimenti/scripts/aggiorna_anpr.py
+      - name: Salva se il file e' cambiato
+        id: salva
+        run: |
+          if [ -z "$(git status --porcelain -- docs/censimenti/data)" ]; then
+            echo "Niente da salvare."
+            echo "cambiato=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DATA=$(tail -n 1 docs/censimenti/data/anpr_milano_giornaliero.csv | cut -d, -f1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/censimenti/data/anpr_milano_giornaliero.csv docs/censimenti/data/anpr_milano.json
+          git commit -m "Residenti ANPR del $DATA"
+          fatto=no
+          for prova in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then fatto=si; break; fi
+            echo "Push non riuscito (giro $prova), riprovo."
+            sleep 10
+          done
+          if [ "$fatto" != si ]; then echo "Push non riuscito."; exit 1; fi
+          echo "cambiato=si" >> "$GITHUB_OUTPUT"
+      # Un push fatto con il GITHUB_TOKEN potrebbe non far partire da solo la pubblicazione del sito: la si chiede qui.
+      # Se non serve o non e' permesso, non e' un errore.
+      - name: Chiedi la pubblicazione del sito
+        if: steps.salva.outputs.cambiato == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
