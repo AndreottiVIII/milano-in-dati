@@ -35,3 +35,19 @@ Non può: case, volumi, quota di edilizia sociale, verde promesso, date, soggett
 
 ## 5. Pagina
 `docs/rigenerazione/index.html` + `data/` (0,31 MB). Costruita da `scripts/pagina.py` (controlli interni, rilanciabile). Verificata in browser: nessun errore in console, nessuno scroll orizzontale a 375 px.
+
+## 6. Capitolo "Le fabbriche che restano" (1/12/2026, anteprima, non ancora pubblicato)
+Aggiunto alla pagina come ultimo capitolo. Dati e controlli: `scripts/fabbriche.py` (scrive `docs/rigenerazione/data/fabbriche.geojson`, `fabbriche.csv`, `fabbriche_riepilogo.json`, file nuovi; i vecchi non sono toccati). Pagina: `scripts/fabbriche_pagina.py` parte da `docs/rigenerazione/index.html` pubblicata e scrive `bozze-grafici/rigenerazione-v2/index.html`; poi `bozze-grafici/anteprima.py rigenerazione`.
+```
+python -I -X utf8 R/scripts/fabbriche.py R P
+python -I -X utf8 R/scripts/fabbriche_pagina.py P
+python -I -X utf8 P/bozze-grafici/anteprima.py rigenerazione
+```
+- **Fonte**: Comune di Milano, Direzione Rigenerazione Urbana, geoportale, livello "Archeologia industriale" (MapServer 0), **CC BY 4.0** (riverificata il 1/12/2026 nella descrizione del servizio; "dati aggiornati al 2021", origine: ricerca del Consiglio Comunale). Sagome e "esistente" dal livello; epoca, indirizzo, uso e attività originaria dalle 203 schede PDF del 2001 (già lette dalla raccolta: `_esplorazione/dati_nuovi/archeologia_industriale/`, programmi `_esplorazione/dati_nuovi_scripts/archind_*.py`). **L'"uso" è l'uso al 2001**, scritto così nella pagina.
+- **Numeri** (rifatti dai file): 203 siti, 198,9 ha; 188 esistono, 15 demoliti (78,3 ha). Montedison 38,4 + Pirelli 14,2 + Alfa Romeo 11,2 = 63,8 ha = 81,5% dei persi (la raccolta scriveva 81%; la pagina dice "oltre l'81%"). I demoliti erano il 39% della superficie dei siti.
+- **Tipo**: prima voce dell'"attività originale" nella scheda (servizi, servizio, acquedotto, elettricità, stazione, fermata ferroviaria, trasporti, infrastruttura) o nome con A.T.M./stazione/cabina elettrica/deposito ferroviario, più il Castello Sforzesco (edificio pubblico) = **servizi e reti: 87**; il resto **fabbriche e officine: 116** (105 in piedi). La raccolta diceva 120/83 con un criterio più stretto; qui i mercati, i macelli e le stazioni sono tra i servizi.
+- **Epoca**: la fascia della scheda (1750-1850 e 1800-1850 insieme "fino al 1850"; "1912" in 1900-1915; "1900-1955" risolto con l'anno 1909; "1850-1915" del Castello senza anno = non indicata). Anno preciso per 183 siti (fascia e anno sono sempre coerenti). Pallini sul grafico: solo i 183.
+- **Ambiti**: area del sito dentro l'unione degli ambiti R02 (405 poligoni, UTM 32N, 978,1 ha, come la pagina). 18 siti sono per più di metà dentro un ambito (6 fabbriche, 12 servizi; 57 ha = 29% della superficie dei siti; 4 demoliti, tra cui Montedison e Alfa Romeo al 100%, Pirelli 37% in Bicocca); delle 105 fabbriche in piedi solo 4 stanno in un ambito (Manifattura Tabacchi, Alfieri e Lacroix, Maggioni, Biancotti). 56 ha dei 78 persi sono oggi dentro un ambito.
+- **Grafici**: mappa dei siti sui quartieri (i siti sotto ~7 px sono ingranditi con un pallino) con il perimetro degli ambiti da 1 ha; pallini impilati per anno (blocchi da 5 anni) + tabella per fascia con % demoliti; rettangoli proporzionali (Montedison, Pirelli, Alfa Romeo, altre 12 aree).
+- **Non fatto**: grafico per quartiere (Tortona 14, Bovisa 12, Sarpi 11, Isola 9) e per uso nel 2001; cosa sia oggi ogni sito (servirebbe un altro dato).
+- Proposta per i 6 numeri in alto (non cambiata): sostituire l'ultimo ("+27% prezzi, quasi come negli altri", un non-risultato) con "oltre l'81% della superficie industriale persa è in tre aree: Montedison, Pirelli, Alfa Romeo" (colore arancio, link a #t-fab-persa).
