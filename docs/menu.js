@@ -137,6 +137,7 @@
     { path: 'sport/', label: 'Impianti sportivi' },
     { path: 'violenza-donne/', label: 'Violenza contro le donne' },
     { path: 'terzo-settore/', label: 'Associazioni e terzo settore' },
+    { path: 'cinque-per-mille/', label: 'Dove va il 5 per mille' },
     { path: 'imprese/', label: 'Imprese che nascono e muoiono' },
     { path: 'elenco/', label: 'Elenco di tutte le pagine' },
     { path: 'fonti/', label: 'Fonti e metodo' },
