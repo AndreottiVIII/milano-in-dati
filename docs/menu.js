@@ -167,6 +167,7 @@
     { path: 'peste/', label: 'La peste del 1630' },
     { path: 'stazioni/', label: 'I treni e le stazioni' },
     { path: 'bombardamenti/', label: 'Agosto 1943: la Milano bombardata' },
+    { path: 'ambrogini/', label: 'Tutti gli Ambrogini' },
     { path: 'rumore/', label: 'Il rumore di Milano' },
     { path: 'cause-morte/', label: 'Di cosa si muore a Milano' },
     { path: 'infortuni/', label: 'Chi si fa male al lavoro' },
