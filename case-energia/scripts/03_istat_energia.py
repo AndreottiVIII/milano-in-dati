@@ -19,6 +19,8 @@ METODO
   Controllo: per il 2017 e il 2018 la volumetria ISTAT deve essere identica a quella del Comune gia' nella pagina
   (riepilogo.json), cosi' le due serie si possono mettere in fila. Controllo: abitanti / quota = residenti.
   Elettricita' consumata in citta' (CELECTGWH, GWh): serve solo per il confronto con la produzione possibile del sole.
+  Gas consumato in citta' (CGASMILCUB, milioni di m3), tutti gli usi (domestici e non): una frase nel capitolo sul riscaldamento.
+  Controllo: CGASMILCUB x 0,82 tep ogni 1.000 m3 / 181,67 km2 = CGASHM2 (tep per km2), e CELECTKM2 + CGASHM2 = TOTGASEKM2.
   Controllo: CELECTGWH x 0,086 tep/MWh / 181,67 km2 = CELECTKM2 (tep per km2), cioe' l'unita' e' quella giusta.
   Mai sommate voci di livelli diversi.
 Scrive docs/case-energia/data/istat_energia.json, fotovoltaico_per_anno.csv, teleriscaldamento_istat.csv."""
@@ -67,6 +69,13 @@ for a in sorted(u8['TPPHKLW1000']):
 el = u7['CELECTGWH']
 for a in el:  # unita': GWh x 1000 x 0,086 tep/MWh / km2 = tep/km2 (CELECTKM2)
     assert abs(el[a] * 1000 * 0.086 / KM2 - u7['CELECTKM2'][a]) / u7['CELECTKM2'][a] < 0.01, a
+gas = u7['CGASMILCUB']
+for a in gas:
+    assert abs(gas[a] * 1e6 * 0.82 / 1000 / KM2 - u7['CGASHM2'][a]) / u7['CGASHM2'][a] < 0.01, a
+    assert abs(u7['CELECTKM2'][a] + u7['CGASHM2'][a] - u7['TOTGASEKM2'][a]) < 0.2, a
+g0, g1 = min(gas), max(gas)
+gas_var = 100 * (gas[g1] / gas[g0] - 1)
+print(f'gas consumato in citta: {gas[g0]:.1f} milioni di m3 nel {g0} -> {gas[g1]:.1f} nel {g1} ({gas_var:+.1f}%)')
 z = sol[-1]
 prod = [z['mw'] * h / 1000 for h in ORE_SOLE]  # GWh in un anno
 quota = [100 * p / el[z['a']] for p in prod]
@@ -99,6 +108,8 @@ out = {
     'solare': sol,
     'elettricita_gwh': {str(a): round(v, 1) for a, v in sorted(el.items())},
     'solare_quota_pct': [round(q, 2) for q in quota],
+    'gas_milioni_m3': {str(a): round(v, 1) for a, v in sorted(gas.items())},
+    'gas_var_pct': round(gas_var, 1),
     'tele': tel,
 }
 with open(os.path.join(OUT, 'istat_energia.json'), 'w', encoding='utf-8', newline='') as f:
