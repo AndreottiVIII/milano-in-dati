@@ -151,6 +151,7 @@
     { path: 'vibrazioni/', label: 'Il respiro di Milano' },
     { path: 'consumi/', label: 'Quanta corrente, quanta acqua' },
     { path: 'universita/', label: 'Università' },
+    { path: 'fuori-sede/', label: 'Fuori sede' },
     { path: 'ospedali/', label: 'Ospedali' },
     { path: 'ivg/', label: 'Interruzioni di gravidanza' },
     { path: 'catasto/', label: 'Il catasto' },
