@@ -28,3 +28,9 @@ Filone nuovo del 30/11/2026. Pagina: `docs/cause-morte/` (bozza in `bozze-grafic
 
 ## Da fare se ISTAT torna raggiungibile
 Il 30/11, dopo molte richieste ravvicinate, `esploradati.istat.it` ha smesso di rispondere a questo PC (la connessione non si apre più; probabile blocco per numero di richieste, non confermato da ISTAT). Ripetere con **al massimo 1 richiesta ogni 30 secondi** e provare: (a) RES_8 per ITC45 con DATA_TYPE=STMRATE, tutte le cause; (b) RES_2 con cause e classi di età per ITC4 (si saprebbe se esistono): con la causa per età della Lombardia e la popolazione per età di Milano si potrebbe calcolare un tasso standardizzato per causa anche per Milano (standardizzazione indiretta). Se (a) c'è, basta rilanciare `03_costruisci.py` e la pagina usa Milano al posto della Lombardia da sola (`X0='mi'`).
+
+## Aids e overdose per i trentenni (4/12/2026, anteprima)
+- ISTAT «Health for All - Italia» (giugno 2026, https://www.istat.it/it/archivio/14562): cause di morte per REGIONE dal 1990, per provincia solo dal 2003. Il programma è solo .exe: `scripts/05_aids_giovani.py` legge i file di dati (`HFA/Data/<area>.ind` codici, `.par` territori, `.<anno>` float32 per indicatore × territorio, -1e8 = mancante; area 10000 = regioni, 10300 = province lombarde). Copie in `raw/fonti_esterne/` (non nel repo).
+- Lombardia, uomini 25-34: 1995 180,8 morti ogni 100.000, di cui Aids 84,6 (47%); 1999 94,1 / 7,0: il 90% del calo sono morti per Aids in meno (Italia 88%).
+- Overdose DCSA: per regione online solo dal 2005 (rapporti dal 2014); anni Novanta solo totale Italia (1.080 nel 1998, 1.002 nel 1999, Relazione al Parlamento 1999). ISTAT «dipendenza da droghe» (5_3) inutilizzabile come serie: nel 2007 si dimezza e raddoppiano gli avvelenamenti accidentali (17_1_4).
+- HFA e CMORTE differiscono fino al 7,8% sui morti per Aids degli uomini 2003-2023 (HFA rivista).
