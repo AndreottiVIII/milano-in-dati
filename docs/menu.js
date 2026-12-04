@@ -129,6 +129,7 @@
     { path: 'nascite/', label: 'Nascite e mamme' },
     { path: 'tribunale/', label: 'Il tribunale di Milano' },
     { path: 'auto/', label: 'Le auto dei milanesi' },
+    { path: 'taxi/', label: 'Taxi e NCC' },
     { path: 'carceri/', label: 'Le carceri di Milano' },
     { path: 'musei/', label: 'Musei' },
     { path: 'aeroporti/', label: 'Aeroporti' },
