@@ -116,6 +116,7 @@
     { path: 'parcheggi/', label: 'Parcheggi' },
     { path: 'targhe/', label: 'Lapidi e targhe' },
     { path: 'palazzi/', label: 'Età dei palazzi' },
+    { path: 'eta-palazzi/', label: "L'età di ogni palazzo" },
     { path: 'reati-citta/', label: 'Reati e sicurezza in città' },
     { path: 'omicidi/', label: 'Gli omicidi' },
     { path: 'il-tuo-giorno/', label: 'Il tuo giorno a Milano' },
