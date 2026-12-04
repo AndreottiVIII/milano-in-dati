@@ -16,7 +16,8 @@ FONTE
   Territori: ITC45 Citta' metropolitana (= provincia) di Milano, ITC4 Lombardia, IT Italia. Il comune non c'e'.
 
 METODO E DUBBI RISOLTI (con i soli file locali)
-  1) Unita' di misura. I file non la scrivono (UNIT_MEAS vuoto, nessuna nota) e non contengono il numero assoluto
+  1) Unita' di misura. UFFICIALE (verificato il 4/12/2026, elenco ISTAT CL_TIPO_DATO_ISTR): DISAB = «iscritti disabili
+     per 1000 iscritti». Il passaggio che segue e' il controllo fatto prima della conferma. I file non la scrivono (UNIT_MEAS vuoto, nessuna nota) e non contengono il numero assoluto
      di alunni con disabilita', quindi non si puo' fare «alunni con disabilita' / iscritti». Si ricava cosi':
      a) nella stessa tavola FOR = stranieri / iscritti x 100 e ENROL = iscritti / classi (controllati qui sotto):
         la tavola mescola unita' diverse, quindi DISAB va ricavato a parte;
@@ -25,7 +26,7 @@ METODO E DUBBI RISOLTI (con i soli file locali)
         molto meglio che pesata con le classi;
      c) il moltiplicatore e' 1.000: «per 100» darebbe il 73,6% degli alunni delle medie, impossibile; «per 1.000»
         da' in Italia, sommando i quattro ordini, circa il 4-5% degli iscritti, l'ordine di grandezza dei rapporti
-        ISTAT sull'inclusione scolastica. Resta un'unita' ricavata, non scritta nel file: va detto nei limiti.
+        ISTAT sull'inclusione scolastica. Confermata poi dall'etichetta ufficiale: nei limiti della pagina si scrive che e' ufficiale.
   2) Anno. TIME_PERIOD N = anno scolastico (N-1)/N. Controllo: gli iscritti ISTAT della provincia coincidono con quelli
      dei file del Ministero (scuole/raw/miur, ALUCORSOINDCLA*, codici scuola che iniziano per MI, statali+paritarie)
      dell'anno scolastico che FINISCE in N (scarto entro 0,5% dal 2019/20 per primaria e medie), non di quello che comincia in N.
@@ -155,7 +156,7 @@ if errori:
 
 out = {
     "fonte": "ISTAT, dataflow 52_1045 Scuole (indicatori scolastici e scuole, classi e alunni), scaricati il 2/12/2026",
-    "unita": "alunni con disabilita' ogni 1.000 iscritti (unita' ricavata, non scritta nel file)",
+    "unita": "alunni con disabilita' ogni 1.000 iscritti (etichetta ISTAT: iscritti disabili per 1000 iscritti)",
     "anni_scolastici": [f"{n-1}/{str(n)[2:]}" for n in ANNI],
     "anno_inizio": [n - 1 for n in ANNI],
     "aree": {"ITC45": "Città metropolitana di Milano", "ITC4": "Lombardia", "IT": "Italia"},

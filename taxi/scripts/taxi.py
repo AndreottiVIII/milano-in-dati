@@ -1,4 +1,4 @@
-"""Taxi nelle sette grandi citta': licenze, licenze ogni 1.000 abitanti, quota di licenze per auto ibride.
+"""Taxi nelle sette grandi citta': licenze, licenze ogni 1.000 abitanti, quota di licenze per auto elettriche o ibride.
 
 Fonte e metodo
 - ISTAT, "Dati ambientali nelle citta'", dataflow 609_1_DF_DCCV_URBANENV_13 (Mobilita' urbana - trasporto
@@ -6,8 +6,9 @@ Fonte e metodo
     609_1_DF_DCCV_URBANENV_13__mi.csv            (comune di Milano, 015146)
     609_1_DF_DCCV_URBANENV_13__6terr_058091.csv  (Roma, Torino, Napoli, Bologna, Firenze, Genova)
   Voci usate: TAXILIC (licenze taxi), TAXILIC10000 (licenze ogni 10.000 abitanti),
-  LICHYB e LICHYB10000 (dal 2020; senza descrizione nei file: il significato "licenze per auto ibride" e'
-  RICAVATO dai controlli qui sotto, non c'e' un elenco ufficiale delle voci sul PC).
+  LICHYB e LICHYB10000 (dal 2020). Etichetta ufficiale ISTAT (elenco CL_TIPO_DATO_AMB, verificato il 4/12/2026):
+  "licenze di taxi per esercizio con veicoli elettrici/ibridi". E' una voce sola: non si possono separare le
+  elettriche dalle ibride. Nei nomi interni del programma e dei JSON "ibride" vuol dire "elettriche o ibride".
 - Residenti: ISTAT al 1 gennaio 2025, gli stessi della pagina (docs/auto/data/confronto_citta.csv, anno 2024).
   Licenze ogni 1.000 abitanti = TAXILIC 2024 / residenti * 1.000, come le auto della pagina.
 - Tariffe: indice dei prezzi della voce taxi di Milano (Comune di Milano / ISTAT, 2005 = 100), gia' usato dalla
@@ -20,7 +21,7 @@ Controlli (il programma si ferma se uno non torna)
    popolazione implicita di TAXILIC torna entro l'arrotondamento (0,1). Quindi LICHYB conta licenze sulla stessa
    base dei taxi, non un'altra grandezza.
 3. Nella stessa tabella la voce dei bus FULELHYB diviso BUSES * 100 da' FULEL100BUS (entro 0,1 in oltre 9 casi su 10):
-   la sigla HYB e' usata per contare mezzi (bus elettrici o ibridi). E' un indizio sul nome, non una prova.
+   la sigla HYB e' usata per contare mezzi (bus elettrici o ibridi): confermato dall'elenco ISTAT (FULELHYB = autobus elettrici o ibridi).
 4. Secondo file: licenze ogni 10.000 abitanti rifatte con i residenti ISTAT della pagina tornano con TAXILIC10000
    entro il 2%.
 Storia: scritto per un capitolo della pagina Auto (auto/scripts/taxi.py), mai pubblicato; dal 4/12/2026 e' il primo capitolo
