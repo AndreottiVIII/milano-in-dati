@@ -59,6 +59,7 @@
     { path: 'censimenti/',       label: 'Censimenti' },
     { path: 'prezzi-case/',      label: 'Prezzi delle case' },
     { path: 'bilancio-comune/',  label: 'Bilancio del Comune' },
+    { path: 'spesa-sociale/', label: 'La spesa sociale del Comune' },
     { path: 'appalti/',          label: 'Appalti pubblici' },
     { path: 'affitti-brevi/',    label: 'Affitti brevi' },
     { path: 'case-servizi-reddito/', label: 'Servizi e prezzi delle case' },
