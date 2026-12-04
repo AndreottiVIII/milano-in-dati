@@ -6,6 +6,8 @@ Lancia in ordine:
   2. statico.py         (testo visibile anche senza JavaScript)
   3. riserva_spazio.py  (spazio riservato a numeri e grafici, contro i salti della pagina)
   4. seo.py             (description, canonical, JSON-LD, sitemap, manifest, 404)
+  5. indice_ricerca.py  (docs/indice_ricerca.json: capitoli, grafici e parole per la ricerca del menu;
+                         rifà sempre tutto il sito, dopo statico.py perche' legge i titoli dei grafici dal blocco statico)
 seo.py viene dopo statico.py perche' la data "lastmod" della mappa del sito dipende dal testo della pagina,
 blocco statico compreso. Il server locale (http://localhost:8796) deve essere acceso.
 
@@ -18,10 +20,11 @@ QUI = pathlib.Path(__file__).resolve().parent
 
 def main():
     nomi = [a for a in sys.argv[1:] if not a.startswith('--')]
-    for prog in ('conta_sito.py', 'anteprime_link.py', 'statico.py', 'riserva_spazio.py', 'seo.py'):
+    for prog in ('conta_sito.py', 'anteprime_link.py', 'statico.py', 'riserva_spazio.py', 'seo.py', 'indice_ricerca.py'):
         print('==', prog, flush=True)
-        # conta_sito.py conta sempre tutto il sito e non vuole nomi di pagine
-        r = subprocess.run([sys.executable, '-I', '-X', 'utf8', str(QUI / prog)] + ([] if prog == 'conta_sito.py' else nomi))
+        # conta_sito.py e indice_ricerca.py lavorano sempre su tutto il sito e non vogliono nomi di pagine
+        tutto = prog in ('conta_sito.py', 'indice_ricerca.py')
+        r = subprocess.run([sys.executable, '-I', '-X', 'utf8', str(QUI / prog)] + ([] if tutto else nomi))
         if r.returncode:
             print('%s e\' finito con errore (%d): mi fermo.' % (prog, r.returncode))
             return r.returncode

@@ -259,9 +259,15 @@
     '#mid-menu .mid-chip[aria-pressed=true]{background:var(--c);color:var(--tc);font-weight:700}' +
     '#mid-menu .mid-chip small{font-size:12px;opacity:.8}' +
     '#mid-menu .mid-vuoto{margin:8px 0;color:#555}' +
-    '#mid-menu li[hidden]{display:none}' +
+    '#mid-menu li[hidden],#mid-menu ul[hidden]{display:none}' +
     '@media (min-width:600px){#mid-menu ul{columns:2;column-gap:32px}}' +
     '@media (min-width:900px){#mid-menu ul{columns:3}}' +
+    // risultati della ricerca nei contenuti: una colonna sola, righe alte abbastanza per il dito
+    '#mid-menu ul.mid-ris{columns:1;max-width:760px}' +
+    '#mid-menu .mid-ris a{padding:9px 0;min-height:40px}' +
+    '#mid-menu .mid-ris .mid-da{color:#555}' +
+    // 16px: sotto, l\'iPhone ingrandisce la pagina quando si tocca la casella
+    '@media (max-width:599px){#mid-menu .mid-q{font-size:16px}}' +
     '@media print{#mid-menu{display:none}}';
 
   var style = document.createElement('style');
@@ -325,14 +331,20 @@
   });
   var lis = ul.children;
   var q = document.createElement('input');
-  q.type = 'search'; q.className = 'mid-q'; q.placeholder = 'Cerca una pagina (es. scuole, metro, affitti)'; q.setAttribute('aria-label', 'Cerca una pagina');
+  q.type = 'search'; q.className = 'mid-q'; q.placeholder = 'Cerca pagine e capitoli (es. tso, affitti)'; q.setAttribute('aria-label', 'Cerca pagine e capitoli');
+  q.setAttribute('autocomplete', 'off'); q.setAttribute('enterkeyhint', 'go');
   var chipBox = document.createElement('div');
   chipBox.className = 'mid-chips'; chipBox.setAttribute('role', 'group'); chipBox.setAttribute('aria-label', 'Filtra per tema'); chipBox.hidden = true;
+  // risultati della ricerca nei contenuti (pagine e capitoli): al posto dell'elenco quando si scrive qualcosa
+  var ris = document.createElement('ul');
+  ris.className = 'mid-ris'; ris.hidden = true; ris.setAttribute('aria-label', 'Risultati della ricerca');
   var vuoto = document.createElement('p');
   vuoto.className = 'mid-vuoto'; vuoto.hidden = true; vuoto.textContent = 'Nessuna sezione corrisponde.';
+  vuoto.setAttribute('aria-live', 'polite');
   panel.appendChild(q);
   panel.appendChild(chipBox);
   panel.appendChild(ul);
+  panel.appendChild(ris);
   panel.appendChild(vuoto);
 
   // temi.json (letto una sola volta, da tutti): se manca, il menu funziona senza pulsanti dei temi
@@ -351,7 +363,9 @@
   function radice(w) { return w.length > 3 ? w.replace(/[aeiou]+$/, '') : w; }
   function parole(x) { return norm(x).split(/[^a-z0-9]+/).filter(Boolean); }
   var lisFisse = null, dati = [];
-  function filtra() {
+  // ricerca per titolo (quella di sempre): si usa con la casella vuota, finché l'indice non è arrivato e se non arriva
+  function filtraTitoli() {
+    vuoto.textContent = 'Nessuna sezione corrisponde.';
     if (!lisFisse) lisFisse = Array.prototype.slice.call(ul.children);
     var w = parole(q.value), n = 0, punti = [];
     for (var m = 0; m < SEZIONI.length; m++) {
@@ -383,7 +397,159 @@
     vuoto.hidden = n !== 0;
     Array.prototype.forEach.call(chipBox.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tema') === filtroTema ? 'true' : 'false'); });
   }
-  q.addEventListener('input', filtra);
+  // ---- Ricerca nei contenuti: titoli dei capitoli e dei grafici, "Parole usate", sigle (TSO, IVG, NCC...).
+  // L'indice docs/indice_ricerca.json lo scrive strumenti/indice_ricerca.py e si scarica solo quando si apre "Cerca".
+  // Se non arriva o è rotto, resta la ricerca per titolo. Ordine dei risultati: pagine col titolo che corrisponde,
+  // pagine con la descrizione, capitoli col titolo, capitoli con le parole chiave, poi il resto. Al massimo 12.
+  var MAX_RIS = 12, MAX_CAP_PAGINA = 3;
+  var VUOTE_Q = {};
+  'a ad al allo alla ai agli alle e ed o di del dello della dei degli delle da dal dallo dalla dai dagli dalle in nel nello nella nei negli nelle su sul sullo sulla sui per tra fra con il lo la i gli le un uno una l d che chi'
+    .split(' ').forEach(function (w) { VUOTE_Q[w] = 1; });
+  var idxP = null, IDX = null;
+  function lista(ws) { return { w: ws, r: ws.map(radice) }; }
+  function preparaIndice(T) {
+    if (!T || !T.pagine || !T.pagine.length) return null;
+    var out = [];
+    T.pagine.forEach(function (p, i) {
+      if (!p || typeof p.p !== 'string' || typeof p.t !== 'string') return;
+      var pg = { cap: false, path: p.p, t: p.t, m: p.m || '', w: lista(parole(p.t)), d: lista(parole(p.d || '')), k: lista(parole(p.k || '')), tm: null, o: i * 1000 };
+      out.push(pg);
+      (Array.isArray(p.c) ? p.c : []).forEach(function (c, j) {
+        if (!c || typeof c[1] !== 'string' || !c[1]) return;
+        out.push({ cap: true, pg: pg, a: String(c[0] || ''), t: c[1], w: lista(parole(c[1])), k: lista(parole(c[2] || '')), o: i * 1000 + j + 1 });
+      });
+    });
+    return out.length ? out : null;
+  }
+  function getIndice() {
+    if (!idxP) {
+      idxP = (window.fetch && window.Promise ? fetch(new URL('indice_ricerca.json', rootUrl).href, { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; }) : Promise.resolve(null))
+        .then(function (T) {
+          IDX = preparaIndice(T);
+          if (IDX && !panel.hidden && q.value) filtra();
+        })
+        .catch(function () { IDX = null; });
+    }
+    return idxP;
+  }
+  // 3 = stessa parola (anche singolare/plurale), 2 = inizio di parola, 1 = dentro una parola (solo da 5 lettere in su)
+  function punteggio(w, r, L) {
+    var p = 0;
+    for (var i = 0; i < L.w.length && p < 3; i++) {
+      var x = L.w[i];
+      if (x === w || (r.length > 2 && L.r[i] === r)) p = 3;
+      else if (p < 2 && x.indexOf(w) === 0) p = 2;
+      else if (p < 1 && w.length >= 5 && x.indexOf(w) > 0) p = 1;
+    }
+    return p;
+  }
+  function cercaIndice(testo) {
+    var ws = parole(testo).filter(function (w) { return !VUOTE_Q[w] && (w.length > 1 || /\d/.test(w)); });
+    if (!ws.length) return false; // solo paroline o lettere sparse: ricerca per titolo
+    var rs = ws.map(radice), trovati = [];
+    for (var n = 0; n < IDX.length; n++) {
+      var it = IDX[n], pg = it.cap ? it.pg : it;
+      if (filtroTema && (pg.m || temaDi[pg.path]) !== filtroTema) continue;
+      if (pg.tm === null && nomeTemaDi[pg.path] != null) pg.tm = lista(parole(nomeTemaDi[pg.path]));
+      var liv = 0, pt = 0, nelCap = 0, ok = true;
+      for (var k = 0; k < ws.length && ok; k++) {
+        var w = ws[k], r = rs[k], s;
+        if (!it.cap) {
+          if ((s = punteggio(w, r, it.w))) pt += 3 * s;                                     // titolo della pagina
+          else if ((s = punteggio(w, r, it.d))) { pt += s; liv = Math.max(liv, s === 3 ? 1 : 3); } // descrizione (parola intera prima dei capitoli)
+          else if ((s = punteggio(w, r, it.k) || (pg.tm ? punteggio(w, r, pg.tm) : 0))) { pt += s; liv = 4; } // parole chiave, tema
+          else ok = false;
+        } else {
+          if ((s = punteggio(w, r, it.w))) { pt += 3 * s; nelCap++; liv = Math.max(liv, 2); } // titolo del capitolo
+          else if ((s = punteggio(w, r, it.k))) { pt += s; nelCap++; liv = 3; }               // grafici, sigle, parole usate
+          else if ((s = punteggio(w, r, pg.w) || punteggio(w, r, pg.k))) pt += s;             // "ospedali tso": la pagina aiuta
+          else ok = false;
+        }
+      }
+      if (!ok || (it.cap && !nelCap)) continue;
+      trovati.push({ it: it, liv: it.cap ? Math.max(liv, 2) : liv, pt: pt });
+    }
+    trovati.sort(function (a, b) { return (a.liv - b.liv) || (b.pt - a.pt) || (a.it.o - b.it.o); });
+    // al massimo 3 capitoli della stessa pagina, così entrano più pagine
+    var perPagina = {}, scelti = [], tot = 0;
+    trovati.forEach(function (x) {
+      if (x.it.cap) {
+        var c = perPagina[x.it.pg.path] = (perPagina[x.it.pg.path] || 0) + 1;
+        if (c > MAX_CAP_PAGINA) return;
+      }
+      tot++;
+      if (scelti.length < MAX_RIS) scelti.push(x);
+    });
+    ris.innerHTML = '';
+    scelti.forEach(function (x) {
+      var it = x.it, pg = it.cap ? it.pg : it;
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = new URL(pg.path, rootUrl).href + (it.cap && it.a ? '#' + it.a : '');
+      if (it.cap) {
+        var da = document.createElement('span');
+        da.className = 'mid-da';
+        da.textContent = pg.t + ' → ';
+        a.appendChild(da);
+        a.appendChild(document.createTextNode(it.t));
+      } else {
+        a.textContent = pg.t;
+        if (pg.path === current) a.setAttribute('aria-current', 'page');
+      }
+      li.appendChild(a);
+      ris.appendChild(li);
+    });
+    ul.hidden = true;
+    ris.hidden = false;
+    vuoto.textContent = !scelti.length ? 'Nessuna pagina e nessun capitolo corrisponde.' :
+      tot > scelti.length ? 'Altri ' + (tot - scelti.length) + ' risultati: aggiungi una parola per restringere.' : '';
+    vuoto.hidden = !vuoto.textContent;
+    Array.prototype.forEach.call(chipBox.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tema') === filtroTema ? 'true' : 'false'); });
+    return true;
+  }
+  function filtra() {
+    try {
+      if (IDX && q.value.trim() && cercaIndice(q.value)) return;
+    } catch (e11) { IDX = null; /* indice rotto: da qui in poi solo titoli */ }
+    ris.hidden = true;
+    ris.innerHTML = '';
+    ul.hidden = false;
+    filtraTitoli();
+  }
+  q.addEventListener('input', function () {
+    try { getIndice(); } catch (e13) { /* senza indice: ricerca per titolo */ }
+    filtra();
+  });
+
+  // Tastiera: freccia giù dalla casella va al primo risultato, frecce su e giù tra i risultati, Invio apre il primo
+  function linkVisibili() {
+    return Array.prototype.slice.call(panel.querySelectorAll('ul:not([hidden]) > li:not([hidden]) > a'));
+  }
+  q.addEventListener('keydown', function (e) {
+    var ls;
+    if (e.key === 'ArrowDown') {
+      ls = linkVisibili();
+      if (ls.length) { e.preventDefault(); ls[0].focus(); }
+    } else if (e.key === 'Enter' && q.value.trim()) {
+      ls = linkVisibili();
+      if (ls.length) { e.preventDefault(); ls[0].click(); }
+    }
+  });
+  panel.addEventListener('keydown', function (e) {
+    if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.target === q || e.target.tagName !== 'A') return;
+    var ls = linkVisibili(), i = ls.indexOf(e.target);
+    if (i < 0) return;
+    e.preventDefault();
+    if (e.key === 'ArrowDown') { if (ls[i + 1]) ls[i + 1].focus(); }
+    else if (i > 0) ls[i - 1].focus();
+    else q.focus();
+  });
+  // un risultato nella stessa pagina (un capitolo) fa solo scorrere: il pannello si chiude
+  ris.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) setOpen(false);
+  });
+
   function costruisciTemi() {
     if (chipBox.children.length) return;
     getTemi().then(function (T) {
@@ -416,6 +582,7 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
       costruisciTemi();
+      try { getIndice(); } catch (e12) { /* senza indice: ricerca per titolo */ }
       // la casella di ricerca pronta per scrivere (sul telefono apre la tastiera: è quello che si vuole toccando "Cerca")
       try { q.focus({ preventScroll: true }); } catch (e4) { q.focus(); }
     }
@@ -550,6 +717,24 @@
       rt = setTimeout(function () { if (window.innerWidth !== larg && panel.hidden) { larg = window.innerWidth; tutto(); } }, 200);
     });
   } catch (e0) { /* barra fissa senza capitoli, pagina intatta */ }
+
+  // ---- Arrivo su un capitolo da un'altra pagina (es. un risultato della ricerca: ospedali/#psichiatria).
+  // Il browser salta al capitolo subito, ma poi i grafici disegnati sopra lo spingono giù: per qualche secondo
+  // la pagina torna sul capitolo, e smette appena la persona scorre, tocca o usa la tastiera.
+  try {
+    var bersaglio = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (bersaglio && bersaglio.scrollIntoView) {
+      var mossa = false, inizio = Date.now(), fermi = 0;
+      var smetti = function () { mossa = true; };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, smetti, { passive: true, once: true }); });
+      var giro = setInterval(function () {
+        if (mossa || Date.now() - inizio > 8000 || !document.contains(bersaglio)) { clearInterval(giro); return; }
+        var dove = bersaglio.getBoundingClientRect().top - nav.offsetHeight - 8;
+        if (Math.abs(dove) > 4) { fermi = 0; bersaglio.scrollIntoView({ block: 'start' }); }
+        else if (++fermi > 8 && document.readyState === 'complete') clearInterval(giro); // fermo da 2 secondi: basta
+      }, 250);
+    }
+  } catch (e14) { /* niente: resta il salto normale del browser */ }
 
   // ---- "Pagine vicine": in fondo a ogni pagina (non sulla home né sulle bozze), 3-5 link a pagine dello stesso tema.
   // L'elenco dei temi sta in docs/temi.json (letto una volta); se manca o qualcosa va storto, la pagina resta com'è.
