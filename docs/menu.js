@@ -151,6 +151,7 @@
     { path: 'consumi/', label: 'Quanta corrente, quanta acqua' },
     { path: 'universita/', label: 'Università' },
     { path: 'ospedali/', label: 'Ospedali' },
+    { path: 'ivg/', label: 'Interruzioni di gravidanza' },
     { path: 'catasto/', label: 'Il catasto' },
     { path: 'il-tuo-anno/', label: 'Il tuo anno' },
     { path: 'proverbi/', label: 'I proverbi alla prova' },
