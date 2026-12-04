@@ -19,9 +19,12 @@ METODO
   Codici aggregati (non si sommano alle origini): WORLD (tutti), WRL_X_ITA (stranieri), EU (Unione europea),
   EUR_NEU (Europa fuori dall'UE: il programma verifica che sia la somma di CH_LI, NO, RU, TR, IS, EUR_OTH,
   con UK solo nel 2025 e HR prima del 2013: un altro segno che l'elenco dei paesi cambia nel tempo).
-  I nomi dei gruppi non sono in un elenco ufficiale sul PC: sono dedotti dal codice e dai nomi usati dal Comune di Milano
-  per le stesse voci ISTAT (ASI_W_OTH = "Altri Paesi del Medio Oriente": Israele e Turchia sono contati a parte;
-  ASI_OTH = "Altri Paesi dell'Asia"; AME_C_S_OTH = "Altri Paesi dell'America Latina"; EUR_OTH = "Altri Paesi Europei").
+  I nomi dei gruppi sono quelli dell'elenco ufficiale ISTAT dei codici (CL_ISO), verificato il 4/12/2026 in
+  istat_scarico_2026-12/metadati_xml/: ASI_W_OTH = "Altri Paesi del medio oriente" (Arabia Saudita, Bahrein, Emirati Arabi Uniti,
+  Giordania, Iraq, Iran, Kuwait, Oman, Qatar, Siria, Yemen; Israele e Turchia sono contati a parte);
+  ASI_OTH = "Altri Paesi dell'Asia"; AME_C_S_OTH = "Altri Paesi dell'America centro-meridionale" (non "America Latina");
+  EUR_OTH = "Altri paesi europei". Il Comune di Milano usa nomi suoi per le stesse voci (es. "America Latina"): sono
+  solo la chiave per il controllo 6 (mappa COM).
   Il controllo 6 confronta i numeri del comune con quelli della provincia.
   Per il cambio di conteggio del 2025 (entrano gli affitti brevi non imprenditoriali e il codice nazionale degli alloggi)
   il programma scrive anche la quota del 2024 (vecchio conteggio) e la quota 2025 dei soli alberghi (HOTELLIKE).
@@ -55,7 +58,7 @@ NOMI = {  # nome corto per il grafico, nome lungo per il riquadro
     'IT': ('Italiani', 'Italiani (residenti in Italia)'),
     'ASI_W_OTH': ('Medio Oriente', 'Altri paesi del Medio Oriente (Israele e Turchia a parte)'),
     'ASI_OTH': ('Altra Asia', 'Altri paesi dell’Asia'),
-    'AME_C_S_OTH': ('Altra America Lat.', 'Altri paesi dell’America Latina'),
+    'AME_C_S_OTH': ('Altra America centro-merid.', 'Altri paesi dell’America centro-meridionale'),
     'EUR_OTH': ('Altra Europa', 'Altri paesi europei'),
     'DE': ('Germania',), 'US': ('Stati Uniti',), 'FR': ('Francia',), 'UK': ('Regno Unito',),
     'CH_LI': ('Svizzera', 'Svizzera e Liechtenstein'), 'PL': ('Polonia',), 'AT': ('Austria',), 'ES': ('Spagna',),
