@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="it"><head><base href="../../eta-palazzi/"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milano in dati · L’età di ogni palazzo</title>
+<meta name="description" content="Quando è stato costruito ogni palazzo di Milano: la mappa edificio per edificio, ricostruita da 400.000 attestati energetici, dal centro antico ai quartieri del boom.">
+<style>
+:root{
+  --ink:#0b0d12;--ink2:#2f3440;--mut:#5f6673;--grid:#e6e8ec;--axis:#9aa1ad;--bg:#fff;--soft:#f4f5f7;
+  --mi:#E30613;--m2:#00A651;--m3:#FFD500;--m4:#0072BC;--m5:#7B3FA0;--ora:#F58220;--mag:#E6007E;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:8px 16px 32px;overflow-wrap:break-word}
+a{color:#0b57d0}
+h1{font-size:2rem;line-height:1.1;margin:.5em 0 .25em;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 1em;color:var(--ink2);font-size:1.02rem}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+@media(min-width:640px){.hl{grid-template-columns:1fr 1fr 1fr}}
+.hl>a{display:block;color:inherit;text-decoration:none;border-top:6px solid var(--c);background:var(--soft);padding:10px 12px 12px;border-radius:0}
+.hl>a:hover,.hl>a:focus-visible{background:#e9ebef}
+.hl .vai{display:block;margin-top:6px;font-size:.8rem;font-weight:700;color:var(--ink)}
+.hl .n{display:block;font-size:2.4rem;line-height:1;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
+.hl .n small{font-size:1.05rem;font-weight:700;letter-spacing:0;margin-left:2px}
+.hl p{margin:0;font-size:.9rem;line-height:1.3;color:var(--ink2)}
+.src{font-size:.78rem;color:var(--mut);margin:.4em 0 1.2em;line-height:1.35}
+h2{font-size:1.45rem;line-height:1.15;margin:2.2em 0 .2em;font-weight:800;padding-top:.5em;border-top:3px solid var(--ink)}
+.fig{margin:1.4em 0 0}
+.fig h3{font-size:1.12rem;line-height:1.25;margin:0 0 .15em;font-weight:750}
+.fig .sub{font-size:.9rem;color:var(--mut);margin:0 0 .5em;line-height:1.3}
+.avviso{border-left:8px solid var(--ink);background:var(--soft);padding:8px 12px;font-size:.92rem;line-height:1.35;margin:.6em 0}
+.ch{position:relative;width:100%}
+.ch svg{display:block;overflow:visible;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
+.ch svg text{fill:var(--ink)}
+.ch svg .m{fill:var(--mut);font-size:12px}
+.ch svg .b{font-weight:700}
+.ch svg .halo{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;font-weight:700}
+.ch [data-t]{cursor:pointer}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--ink2);margin:.2em 0 .5em}
+.lg span{white-space:nowrap;display:inline-flex;align-items:center}
+.lg i{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px;border:1px solid rgba(0,0,0,.35)}
+.lg i.ln{height:3px;width:18px;border-radius:0;border:0}
+.lg i.lnd{height:0;width:18px;border:0;border-top:2px dashed var(--ink);border-radius:0}
+.lg i.dot{border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.lg i.sq{background:var(--mag);border:1px solid #fff;outline:1px solid var(--mag);border-radius:0;width:9px;height:9px}
+.note{font-size:.88rem;color:var(--ink2);margin:.4em 0 0;line-height:1.35}
+.tip{position:absolute;z-index:20;display:none;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 9px;border-radius:4px;max-width:260px}
+.tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:0;border:1px solid rgba(255,255,255,.6)}
+/* mappa */
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.5em 0}
+.ctl button{font:inherit;font-size:.95rem;font-weight:700;min-height:44px;min-width:44px;padding:4px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;cursor:pointer}
+.ctl button:hover{background:var(--soft)}
+.ctl label.sw{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;min-height:44px;cursor:pointer}
+.ctl label.sw input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.cv{position:relative;width:100%;border:1px solid var(--grid);background:#fff;overflow:hidden}
+.cv canvas{display:block;width:100%;cursor:grab}
+.cv .stato{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);font-size:.82rem;padding:3px 7px;color:var(--ink2);pointer-events:none}
+.pick{display:flex;gap:8px;align-items:center;margin:.8em 0 .4em;flex-wrap:wrap}
+.pick input{font:inherit;font-size:1.05rem;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);flex:1 1 170px;max-width:340px;min-width:0}
+.pick label{font-weight:700;font-size:.95rem;flex:0 0 100%}
+.gfr{margin:.4em 0;font-size:.95rem}
+.pan{margin:.6em 0 0;border-left:8px solid var(--c,#9aa1ad);background:var(--soft);padding:8px 12px 10px;font-size:.92rem;line-height:1.35;min-height:60px}
+.pan b.t{display:block;font-size:1.05rem;line-height:1.25}
+.pan span{display:block;color:var(--ink2)}
+.pass{display:grid;gap:10px}
+.mini{margin:.5em 0 .2em}
+/* in fondo */
+.fondo{margin-top:2.6em;border-top:3px solid var(--ink)}
+details{border-bottom:1px solid var(--grid)}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:750;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;font-weight:400;color:var(--mut)}
+details[open] summary::after{content:"−"}
+details .in{padding:0 0 14px;font-size:.92rem;color:var(--ink2)}
+details .in li{margin:.45em 0}
+details .in ul{padding-left:1.1em;margin:.2em 0}
+dl.par dt{font-weight:700;margin-top:.6em} dl.par dd{margin:0}
+footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
+.leggi{font-size:.92rem;color:var(--ink2);margin:1.6em 0 0}
+.leggi a{white-space:nowrap}
+</style><script src="../menu.js" defer></script></head><body><div style="background:#FFD500;color:#000;font:600 14px/1.3 system-ui,Arial,sans-serif;padding:8px 16px;text-align:center">Anteprima: questa versione non è ancora pubblicata.</div><main>
+
+<h1>L’età di ogni palazzo</h1>
+<p class="lead">Quando è stato costruito ogni palazzo di Milano, edificio per edificio: dal centro antico ai quartieri del boom, ricostruito da 400.000 attestati energetici.</p>
+
+<div class="hl" id="hl"></div>
+<p class="src">Epoche: attestati energetici CENED+2 della Regione Lombardia (CC0), agganciati ai numeri civici e alle sagome degli edifici del Comune di Milano (CC BY). È una ricostruzione, non un registro ufficiale: vedi i limiti dei dati in fondo.</p>
+
+<!-- ============ 1 ============ -->
+<h2 id="mappa">Palazzo per palazzo</h2>
+<div class="fig">
+  <h3 id="t-mappa"></h3>
+  <p class="sub">Ogni sagoma è un edificio, colorato per l’epoca in cui è stato costruito. Tocca un palazzo per leggerlo; avvicinati con + o allargando due dita, trascina per spostarti.</p>
+  <p class="avviso"><b>La fascia più vecchia è «prima del 1930».</b> Un palazzo del Seicento e uno del 1925 hanno lo stesso colore viola: gli attestati non vanno più indietro. Per i secoli, accendi le mura e i monumenti datati.</p>
+  <div class="pick"><label for="in-nil">Il tuo quartiere: quanti palazzi per epoca?</label><input id="in-nil" list="dl-nil" placeholder="Scrivi il tuo quartiere" autocomplete="off"><datalist id="dl-nil"></datalist></div>
+  <p class="gfr" id="res-nil"></p>
+  <div class="lg" id="lg-mappa"></div>
+  <div class="ctl">
+    <button type="button" id="z-meno" aria-label="Allontana">−</button>
+    <button type="button" id="z-piu" aria-label="Avvicina">+</button>
+    <button type="button" id="z-tutto">Tutta Milano</button>
+    <label class="sw"><input type="checkbox" id="sw-stima"> Stima per i palazzi senza dato</label>
+    <label class="sw"><input type="checkbox" id="sw-mura" checked> Mura e monumenti</label>
+  </div>
+  <div class="cv" id="cv-mappa" role="img" aria-label="Mappa di Milano con le sagome di tutti gli edifici, colorate per epoca di costruzione in sette fasce, dalla più vecchia (prima del 1930) alla più recente (dopo il 2006); in grigio gli edifici senza dato"><canvas id="cnv"></canvas><span class="stato" id="stato">Carico gli edifici…</span></div>
+  <div class="pan" id="pan"></div>
+  <p class="note" id="nt-mappa"></p>
+  <p class="src">Fonte: epoche dagli attestati energetici CENED+2, Regione Lombardia (CC0); numeri civici e sagome degli edifici (Database Topografico 2020), Comune di Milano (CC BY 4.0). Stima: ISTAT, censimento 2011 per sezione (CC BY 4.0). Mura dei Bastioni: confine dell’Area C, Comune di Milano; Cerchia dei Navigli: vie da OpenStreetMap (ODbL); resti romani: Catalogo generale dei beni culturali (CC BY-SA 4.0); monumenti: Wikidata (CC0).</p>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="anelli">Gli anelli della città</h2>
+<div class="fig">
+  <h3 id="t-anelli"></h3>
+  <p class="sub">Ogni barra è un anello largo mezzo chilometro intorno al Duomo: dentro, gli edifici con un’epoca divisi per fascia. Più si scende, più ci si allontana dal centro. Tocca una barra per leggerla.</p>
+  <div class="lg" id="lg-anelli"></div>
+  <div class="ch" id="ch-anelli" role="img" aria-label="Barre orizzontali al cento per cento: per ogni anello di 500 metri dal Duomo, la quota di edifici per epoca di costruzione"></div>
+  <p class="note" id="nt-anelli"></p>
+  <p class="src">Fonte: attestati energetici CENED+2 (Regione Lombardia, CC0) su sagome del Database Topografico 2020 (Comune di Milano, CC BY 4.0). Distanza dal Duomo misurata dal centro di ogni edificio. Contano solo gli edifici con un’epoca.</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="passeggiate">Tre passeggiate</h2>
+<p class="note">Tre riquadri di 700 metri per lato, scelti dai dati: quello con più superficie di prima del 1930, quello più fatto negli anni del boom e quello più recente. Contano solo i riquadri dove almeno metà della superficie costruita ha un’epoca.</p>
+<div class="fig" id="f-vecchia">
+  <h3 id="t-vecchia"></h3>
+  <p class="sub" id="s-vecchia"></p>
+  <div class="cv"><canvas id="cnv-vecchia"></canvas></div>
+  <div class="ch mini" id="mb-vecchia"></div>
+  <p class="note" id="nt-vecchia"></p>
+</div>
+<div class="fig" id="f-boom">
+  <h3 id="t-boom"></h3>
+  <p class="sub" id="s-boom"></p>
+  <div class="cv"><canvas id="cnv-boom"></canvas></div>
+  <div class="ch mini" id="mb-boom"></div>
+  <p class="note" id="nt-boom"></p>
+</div>
+<div class="fig" id="f-nuova">
+  <h3 id="t-nuova"></h3>
+  <p class="sub" id="s-nuova"></p>
+  <div class="cv"><canvas id="cnv-nuova"></canvas></div>
+  <div class="ch mini" id="mb-nuova"></div>
+  <p class="note" id="nt-nuova"></p>
+</div>
+<p class="src">Fonte: attestati energetici CENED+2 (Regione Lombardia, CC0); sagome: Database Topografico 2020 (Comune di Milano, CC BY 4.0); monumenti: Wikidata (CC0). Il quartiere è quello in cui cade il centro del riquadro.</p>
+
+<p class="leggi" id="leggi-palazzi"></p>
+<p class="leggi">Altre pagine sulle case di Milano: <a href="../palazzi/">Età dei palazzi</a> · <a href="../altezze/">Quanto è alta Milano</a> · <a href="../bombardamenti/">Agosto 1943: la Milano bombardata</a> · <a href="../case-energia/">Le case e l’energia</a></p>
+
+<!-- ============ in fondo ============ -->
+<div class="fondo">
+<details id="limiti"><summary>Limiti dei dati</summary><div class="in"><ul id="limiti-lista"></ul></div></details>
+<details id="parole"><summary>Parole usate</summary><div class="in"><dl class="par">
+<dt>Attestato energetico (APE)</dt><dd>Il documento che dice quanto consuma una casa. Serve per vendere o affittare un appartamento. Tra i dati che il tecnico scrive c’è l’anno, o la fascia di anni, in cui è stato costruito l’edificio.</dd>
+<dt>CENED+2</dt><dd>L’archivio degli attestati energetici della Regione Lombardia. Quelli di Milano dal 2016 a oggi sono circa 400.000.</dd>
+<dt>Fascia di epoca</dt><dd>Gli attestati usano sette fasce: prima del 1930, 1930-1945, 1946-1960, 1961-1976, 1977-1992, 1993-2006, dopo il 2006. Quando il tecnico scrive l’anno esatto, lo mettiamo nella sua fascia.</dd>
+<dt>Database Topografico</dt><dd>La carta digitale del Comune con la sagoma di ogni edificio vista dall’alto. Usiamo quella del 2020. Non dice quando l’edificio è stato costruito.</dd>
+<dt>Sezione di censimento</dt><dd>Il pezzo più piccolo in cui ISTAT divide la città per contare abitanti ed edifici: di solito un isolato o poco più. A Milano, nel 2011, erano circa 6.000.</dd>
+<dt>Cerchia dei Navigli</dt><dd>Il giro di vie intorno al centro dove scorreva il Naviglio interno, coperto nel 1929-1930. Segue il fossato delle mura medievali.</dd>
+<dt>Bastioni</dt><dd>Le mura costruite dal governo spagnolo a metà del Cinquecento. Oggi al loro posto c’è il giro dei viali dei Bastioni, che fa anche da confine all’Area C.</dd>
+<dt>Quartiere (NIL)</dt><dd>Gli 88 quartieri in cui il Comune divide Milano, chiamati «nuclei di identità locale».</dd>
+</dl></div></details>
+<details id="metodo"><summary>Come è fatto</summary><div class="in"><ul id="metodo-lista"></ul></div></details>
+<details id="download"><summary>File</summary><div class="in">
+<p>Valori separati da punto e virgola. Nei file della mappa c’è solo la sagoma e l’epoca di ogni edificio: nessun indirizzo e nessun dato degli attestati.</p>
+<ul>
+<li><a href="../anteprima/eta-palazzi/data/eta_quartieri.csv">Edifici per epoca in ogni quartiere</a>: edifici del Database Topografico, quanti con un’epoca, quanti per fascia</li>
+<li><a href="../anteprima/eta-palazzi/data/riepilogo.json">Tutti i numeri di questa pagina</a>, compresi anelli, passeggiate e controlli</li>
+<li>Le sagome con l’epoca, un file per municipio: <span id="file-mun"></span></li>
+<li><a href="../anteprima/eta-palazzi/data/contesto.json">Confini, mura e monumenti</a> usati sulla mappa</li>
+</ul></div></details>
+</div>
+
+<footer>
+<p><b>Fonti e licenze.</b> Attestati energetici: Regione Lombardia, «CENED+2 - Certificazione ENergetica degli EDifici», <a href="https://www.dati.lombardia.it/d/bbky-sde5">dati.lombardia.it</a>, licenza CC0, estratto di Milano del 10 novembre 2026; sul sito non c’è nessun dato dei singoli attestati. Numeri civici con coordinate: Comune di Milano, ds634, licenza CC BY, aggiornamento del 1° ottobre 2026. Sagome e uso degli edifici: Comune di Milano, Database Topografico 2020 (ds2889), licenza CC BY 4.0, scaricato il 15 novembre 2026. Censimento 2011 per sezione: ISTAT, licenza CC BY 4.0. Quartieri e municipi: Comune di Milano, dati aperti (CC BY). Confine dell’Area C: Comune di Milano (CC BY). Vie della Cerchia dei Navigli: © contributori di OpenStreetMap, licenza ODbL, estratto Geofabrik del 29 ottobre 2026. Resti delle mura romane: Ministero della Cultura, Catalogo generale dei beni culturali (ICCD), licenza CC BY-SA 4.0. Monumenti datati: Wikidata (CC0), interrogato il 1° dicembre 2026.</p>
+<p>Programmi e note: <a href="https://github.com/AndreottiVIII/milano-in-dati">github.com/AndreottiVIII/milano-in-dati</a>.</p>
+</footer>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+'use strict';
+var DATA='../anteprima/eta-palazzi/data/';
+var BC=['#440154','#443983','#31688e','#21918c','#35b779','#90d743','#fde725'];
+var BN=['prima del 1930','1930-1945','1946-1960','1961-1976','1977-1992','1993-2006','dopo il 2006'];
+var GREY='#d3d7dd',FONDO='#f4f5f7',BORD='#cfd4dc',INK='#0b0d12',RED='#E30613',MAG='#E6007E';
+var R,K,MUN={},RD=[],stima=false,mura=true,nilSel=null,selB=null;
+
+/* ---------- formattazione ---------- */
+function grp(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function f0(x){if(x==null)return '';var r=Math.round(x);return (r<0?'−':'')+grp(String(Math.abs(r)))}
+function f1(x){if(x==null)return '';var r=(Math.round(Math.abs(x)*10)/10).toFixed(1).split('.');return (x<0?'−':'')+grp(r[0])+','+r[1]}
+function f2(x){return x.toFixed(2).replace('.',',')}
+function km(m){return (m%1000===0?String(m/1000):f1(m/1000))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+function il(x){var t=f0(x);return (t.charAt(0)==='8'||t==='1'||t==='11'?'l’':'il ')+t}
+function pct(a,b){return b?100*a/b:0}
+function sum(a){return a.reduce(function(s,v){return s+v},0)}
+function pale(hex,t){var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;r=Math.round(r+(255-r)*t);g=Math.round(g+(255-g)*t);b=Math.round(b+(255-b)*t);return 'rgb('+r+','+g+','+b+')'}
+var BP=BC.map(function(c){return pale(c,.6)});
+function sw(c){return '<i style="background:'+c+'"></i>'}
+function unoSu(p){var t=[[50,'uno su due'],[33.3,'uno su tre'],[25,'uno su quattro'],[20,'uno su cinque'],[10,'uno su dieci'],[5,'uno su venti']];for(var i=0;i<t.length;i++)if(p>=t[i][0]*0.93)return t[i][1];return 'meno di uno su venti'}
+
+/* ---------- svg ---------- */
+var cvs=document.createElement('canvas').getContext('2d');
+function tw(s,size,bold){cvs.font=(bold?'700 ':'400 ')+(size||12)+'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';return cvs.measureText(String(s)).width}
+function r1(v){return Math.round(v*10)/10}
+function T(x,y,s,o){o=o||{};return '<text x="'+r1(x)+'" y="'+r1(y)+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.c?' class="'+o.c+'"':'')+(o.st?' style="'+o.st+'"':'')+'>'+s+'</text>'}
+function L(x1,y1,x2,y2,col,w,extra){return '<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" stroke="'+(col||'#e6e8ec')+'" stroke-width="'+(w||1)+'"'+(extra||'')+'/>'}
+function tip(h){return ' data-t="'+esc(h)+'"'}
+function svgOpen(W,H){return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'}
+function width(id){return Math.max(300,Math.floor($(id).clientWidth))}
+
+/* ---------- tooltip ---------- */
+var TIP=$('tip');
+function showAt(px,py,html){
+  TIP.innerHTML=html;TIP.style.display='block';
+  var w=TIP.offsetWidth,h=TIP.offsetHeight,vw=document.documentElement.clientWidth;
+  var x=px+12,y=py-h-14;
+  if(x+w>window.scrollX+vw-8)x=px-w-12;
+  if(x<window.scrollX+8)x=window.scrollX+8;
+  if(y<window.scrollY+8)y=py+18;
+  TIP.style.left=x+'px';TIP.style.top=y+'px';
+}
+document.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var el=e.target.closest&&e.target.closest('[data-t]');if(el)showAt(e.pageX,e.pageY,el.getAttribute('data-t'));else if(!e.target.closest('canvas'))TIP.style.display='none'});
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-t]');if(el)showAt(e.pageX,e.pageY,el.getAttribute('data-t'));else if(!e.target.closest('canvas'))TIP.style.display='none'});
+window.addEventListener('scroll',function(){if(TIP.style.display==='block'&&!matchMedia('(hover:hover)').matches)TIP.style.display='none'},{passive:true});
+
+/* ---------- dati ---------- */
+function getJ(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u);return r.json()})}
+Promise.all([getJ(DATA+'riepilogo.json'),getJ(DATA+'contesto.json')]).then(function(r){
+  R=r[0];K=r[1];
+  try{tutto()}catch(e){console.error(e);$('hl').innerHTML='<p>Errore nella pagina: '+esc(e.message)+'</p>'}
+}).catch(function(e){$('hl').innerHTML='<p>Dati non caricati: '+esc(e.message)+'</p>'});
+
+function tutto(){
+  prepContesto();
+  highlights();
+  testiMappa();legenda();
+  RD.push(anelli);anelli();
+  passeggiateTesti();
+  limiti();metodo();fillNil();
+  $('file-mun').innerHTML=[1,2,3,4,5,6,7,8,9].map(function(m){return '<a href="../anteprima/eta-palazzi/data/m'+m+'.json">municipio '+m+'</a>'}).join(', ');
+  $('leggi-palazzi').innerHTML='Per quartiere, con il censimento 2011 diviso in nove epoche, la quota di palazzi di ogni età e le abitazioni sono nella pagina <a href="../palazzi/">Età dei palazzi</a>. Lì il dato è più completo ma non arriva al singolo edificio; qui si vede ogni palazzo, con fasce più larghe e circa metà dei palazzi senza dato.';
+  initMappa();
+  var mm=[1,2,3,4,5,6,7,8,9],arr=0;
+  mm.forEach(function(m){getJ(DATA+'m'+m+'.json').then(function(d){MUN[m]=prepMun(d);arr++;$('stato').textContent=arr<9?'Carico gli edifici: '+arr+' municipi su 9':'';if(arr===9)$('stato').style.display='none';ridisegnaTutto()}).catch(function(e){$('stato').textContent='Edifici non caricati: '+e.message})});
+  var rt,lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rt);rt=setTimeout(function(){RD.forEach(function(f){f()});dimMappa();ridisegnaTutto()},150)});
+}
+
+/* ---------- geometria compatta ---------- */
+function decRing(d){var n=d.length/2,a=new Float32Array(d.length),x=d[0],y=d[1];a[0]=x;a[1]=y;for(var i=1;i<n;i++){x+=d[2*i];y+=d[2*i+1];a[2*i]=x;a[2*i+1]=y}return a}
+function ringPath(p,a){p.moveTo(a[0],a[1]);for(var i=2;i<a.length;i+=2)p.lineTo(a[i],a[i+1]);p.closePath()}
+function bbRings(rr){var b=[1e9,1e9,-1e9,-1e9];rr.forEach(function(a){for(var i=0;i<a.length;i+=2){if(a[i]<b[0])b[0]=a[i];if(a[i]>b[2])b[2]=a[i];if(a[i+1]<b[1])b[1]=a[i+1];if(a[i+1]>b[3])b[3]=a[i+1]}});return b}
+function inRings(rr,x,y){var c=false;rr.forEach(function(a){var n=a.length/2;for(var i=0,j=n-1;i<n;j=i++){var xi=a[2*i],yi=a[2*i+1],xj=a[2*j],yj=a[2*j+1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}});return c}
+var CODES='0123456abcdefg-';
+function prepMun(d){
+  var P={},B=[],n=d.g.length;
+  CODES.split('').forEach(function(c){P[c]=new Path2D()});
+  for(var k=0;k<n;k++){
+    var rr=d.g[k].map(decRing),c=d.e.charAt(k);
+    rr.forEach(function(a){ringPath(P[c],a)});
+    var b=bbRings(rr);B.push({b:b,r:rr,c:c,m:d.m});
+  }
+  return {P:P,B:B,m:d.m};
+}
+function prepContesto(){
+  K.munP=K.municipi.map(function(m){var p=new Path2D();m.r=m.g.map(decRing);m.r.forEach(function(a){ringPath(p,a)});return p});
+  K.nil.forEach(function(f){f.r=f.g.map(decRing);f.p=new Path2D();f.r.forEach(function(a){ringPath(f.p,a)});f.b=bbRings(f.r)});
+  var all=new Path2D();K.municipi.forEach(function(m){m.r.forEach(function(a){ringPath(all,a)})});K.allP=all;
+  K.bb=bbRings([].concat.apply([],K.municipi.map(function(m){return m.r})));
+  K.navR=decRing(K.mura.navigli);K.basR=decRing(K.mura.bastioni);
+  K.navP=new Path2D();ringPath(K.navP,K.navR);K.basP=new Path2D();ringPath(K.basP,K.basR);
+}
+function nilDi(x,y){for(var i=0;i<K.nil.length;i++){var f=K.nil[i];if(x<f.b[0]||x>f.b[2]||y<f.b[1]||y>f.b[3])continue;if(inRings(f.r,x,y))return f}return null}
+
+/* ---------- disegno su canvas (comune a mappa e passeggiate) ---------- */
+function colore(c){
+  var i='0123456'.indexOf(c);if(i>=0)return BC[i];
+  i='abcdefg'.indexOf(c);if(i>=0)return stima?BP[i]:GREY;
+  return GREY;
+}
+function disegna(cv,V,o){
+  o=o||{};
+  var dpr=window.devicePixelRatio||1,W=cv.width/dpr,H=cv.height/dpr,ctx=cv.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  var s=V.s,tx=W/2-s*V.cx,ty=H/2+s*V.cy;
+  function T0(){ctx.setTransform(dpr*s,0,0,-dpr*s,dpr*tx,dpr*ty)}
+  T0();
+  ctx.fillStyle=FONDO;ctx.fill(K.allP,'evenodd');
+  // edifici, raggruppati per colore
+  var groups={};
+  CODES.split('').forEach(function(c){var col=colore(c);(groups[col]=groups[col]||[]).push(c)});
+  Object.keys(groups).forEach(function(col){
+    ctx.fillStyle=col;
+    for(var m in MUN){groups[col].forEach(function(c){ctx.fill(MUN[m].P[c],'evenodd')})}
+  });
+  if(s<0.3){Object.keys(groups).forEach(function(col){ctx.strokeStyle=col;ctx.lineWidth=0.9/s;for(var m in MUN){groups[col].forEach(function(c){ctx.stroke(MUN[m].P[c])})}})}
+  if(s>0.9){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=0.7/s;for(var m2 in MUN){CODES.split('').forEach(function(c){ctx.stroke(MUN[m2].P[c])})}}
+  // confini
+  ctx.lineJoin='round';
+  if(o.confini!==false){
+    ctx.strokeStyle=s>0.12?'#aab1bc':BORD;ctx.lineWidth=(s>0.12?1:1)/s;
+    if(s>0.12)K.nil.forEach(function(f){ctx.stroke(f.p)});
+    else K.munP.forEach(function(p){ctx.stroke(p)});
+  }
+  if(nilSel&&o.sel!==false){ctx.strokeStyle=INK;ctx.lineWidth=2.5/s;ctx.stroke(nilSel.p)}
+  // mura e monumenti
+  if(mura){
+    ctx.setLineDash([6/s,4/s]);ctx.strokeStyle=INK;ctx.lineWidth=2/s;ctx.stroke(K.navP);ctx.setLineDash([]);
+    ctx.strokeStyle='#fff';ctx.lineWidth=5/s;ctx.stroke(K.basP);ctx.strokeStyle=RED;ctx.lineWidth=2.5/s;ctx.stroke(K.basP);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var X=function(x){return tx+s*x},Y=function(y){return ty-s*y};
+    if(s>0.06){var rm=s>0.5?5:3.5;K.monumenti.forEach(function(p){var x=X(p[0]),y=Y(p[1]);if(x<-10||x>W+10||y<-10||y>H+10)return;ctx.beginPath();ctx.arc(x,y,rm,0,6.2832);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=INK;ctx.stroke()})}
+    var rq=s>0.5?5:s>0.1?4:2.5;K.romane.forEach(function(p){var x=X(p[0]),y=Y(p[1]);ctx.fillStyle='#fff';ctx.fillRect(x-rq-1.5,y-rq-1.5,2*rq+3,2*rq+3);ctx.fillStyle=MAG;ctx.fillRect(x-rq,y-rq,2*rq,2*rq)});
+    if(o.etichette&&s>0.25){ctx.font='700 12px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';ctx.lineWidth=3.5;ctx.lineJoin='round';
+      o.etichette.forEach(function(e){var x=X(e[0]),y=Y(e[1]);if(x<0||x>W||y<0||y>H)return;var w=ctx.measureText(e[2]).width,lx=Math.min(Math.max(x+8,4),W-w-4);ctx.strokeStyle='#fff';ctx.strokeText(e[2],lx,y+4);ctx.fillStyle=INK;ctx.fillText(e[2],lx,y+4)})}
+  }
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  // Duomo
+  var dx=tx+s*K.duomo[0],dy=ty-s*K.duomo[1];
+  if(o.duomo!==false&&dx>-20&&dx<W+20&&dy>-20&&dy<H+20){ctx.beginPath();ctx.moveTo(dx,dy-7);ctx.lineTo(dx+6,dy+5);ctx.lineTo(dx-6,dy+5);ctx.closePath();ctx.fillStyle=RED;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke();
+    if(s<0.5){ctx.font='700 12px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';ctx.lineWidth=3.5;ctx.strokeStyle='#fff';ctx.strokeText('Duomo',dx+9,dy+4);ctx.fillStyle=INK;ctx.fillText('Duomo',dx+9,dy+4)}}
+  // edificio scelto
+  if(selB&&o.selB!==false){T0();ctx.strokeStyle='#fff';ctx.lineWidth=5/s;selB.r.forEach(function(a){var p=new Path2D();ringPath(p,a);ctx.stroke(p)});ctx.strokeStyle=RED;ctx.lineWidth=2.5/s;selB.r.forEach(function(a){var p=new Path2D();ringPath(p,a);ctx.stroke(p)});ctx.setTransform(dpr,0,0,dpr,0,0)}
+}
+function trovaEdificio(x,y,tol){
+  var best=null;
+  for(var m in MUN){var B=MUN[m].B;for(var k=0;k<B.length;k++){var b=B[k].b;if(x<b[0]-tol||x>b[2]+tol||y<b[1]-tol||y>b[3]+tol)continue;if(inRings(B[k].r,x,y))return B[k];if(!best)best=B[k]}}
+  return tol>0?best:null;
+}
+function testoEdificio(e){
+  var c=e.c,i='0123456'.indexOf(c),j='abcdefg'.indexOf(c),cx=(e.b[0]+e.b[2])/2,cy=(e.b[1]+e.b[3])/2,f=nilDi(cx,cy);
+  var q=f?'Quartiere '+esc(f.n)+', municipio '+f.m:'Municipio '+e.m;
+  if(i>=0)return {c:BC[i],h:'<b class="t">Costruito '+(i===0?'prima del 1930':'nel '+BN[i]).replace('nel dopo','dopo')+'</b><span>'+q+'</span><span>'+(i===0?'È la fascia più vecchia degli attestati: può essere un palazzo medievale come uno degli anni Venti.':'Secondo gli attestati energetici del palazzo: è la fascia che citano più spesso.')+'</span>'};
+  if(j>=0)return {c:stima?BP[j]:GREY,h:'<b class="t">Nessun attestato agganciato</b><span>'+q+'</span><span>Stima dal censimento 2011 della zona: per lo più <b>'+BN[j]+'</b>. È l’epoca più comune nell’isolato, non per forza quella di questo palazzo.</span>'};
+  return {c:GREY,h:'<b class="t">Nessun dato</b><span>'+q+'</span><span>Edificio senza attestati energetici agganciati: spesso non è di abitazione (uffici, scuole, capannoni) oppure nessun appartamento è stato venduto o affittato dal 2016.</span>'};
+}
+
+/* ---------- mappa principale ---------- */
+var CV,V,F;
+function dimMappa(){
+  var box=$('cv-mappa'),W=Math.floor(box.clientWidth),bw=K.bb[2]-K.bb[0],bh=K.bb[3]-K.bb[1];
+  var H=Math.round(Math.min(W*bh/bw,window.innerHeight*0.8,720));H=Math.max(H,300);
+  var dpr=window.devicePixelRatio||1;CV.width=Math.round(W*dpr);CV.height=Math.round(H*dpr);CV.style.height=H+'px';
+  var s0=Math.min((W-8)/bw,(H-8)/bh);
+  var nf={cx:(K.bb[0]+K.bb[2])/2,cy:(K.bb[1]+K.bb[3])/2,s:s0};
+  if(!V||(F&&V.s===F.s&&V.cx===F.cx&&V.cy===F.cy))V={cx:nf.cx,cy:nf.cy,s:nf.s};
+  F=nf;touchMode();
+}
+function touchMode(){CV.style.touchAction=(V.s>F.s*1.05)?'none':'pan-y'}
+var raf=0;
+function ridisegna(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;disegna(CV,V,{etichette:null})})}
+function ridisegnaTutto(){if(!CV)return;ridisegna();passeggiateDisegna()}
+function zoom(f,px,py){
+  var W=CV.width/(window.devicePixelRatio||1),H=CV.height/(window.devicePixelRatio||1);
+  if(px==null){px=W/2;py=H/2}
+  var mx=V.cx+(px-W/2)/V.s,my=V.cy-(py-H/2)/V.s;
+  var ns=Math.max(F.s,Math.min(F.s*120,V.s*f));
+  V.cx=mx-(px-W/2)/ns;V.cy=my+(py-H/2)/ns;V.s=ns;
+  if(ns===F.s){V.cx=F.cx;V.cy=F.cy}
+  touchMode();ridisegna();
+}
+function initMappa(){
+  CV=$('cnv');dimMappa();ridisegna();
+  $('z-piu').onclick=function(){zoom(2)};$('z-meno').onclick=function(){zoom(.5)};
+  $('z-tutto').onclick=function(){V={cx:F.cx,cy:F.cy,s:F.s};nilSel=null;$('in-nil').value='';$('res-nil').innerHTML='';touchMode();ridisegna()};
+  $('sw-stima').onchange=function(){stima=this.checked;legenda();ridisegnaTutto();if(selB)pan(selB)};
+  $('sw-mura').onchange=function(){mura=this.checked;legenda();ridisegnaTutto()};
+  var pts={},moved=false,start=null,pinch=null;
+  function loc(e){var r=CV.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  CV.addEventListener('pointerdown',function(e){pts[e.pointerId]=loc(e);moved=false;start={p:loc(e),cx:V.cx,cy:V.cy};var ids=Object.keys(pts);if(ids.length===2){var a=pts[ids[0]],b=pts[ids[1]];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:V.s}}try{CV.setPointerCapture(e.pointerId)}catch(_){}});
+  CV.addEventListener('pointermove',function(e){
+    if(!(e.pointerId in pts)){if(e.pointerType==='mouse')hover(e);return}
+    pts[e.pointerId]=loc(e);var ids=Object.keys(pts);
+    if(ids.length===2&&pinch){var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch.d>10){zoom(pinch.s*d/pinch.d/V.s,(a[0]+b[0])/2,(a[1]+b[1])/2)}moved=true;return}
+    if(ids.length===1&&start){var p=pts[ids[0]],dx=p[0]-start.p[0],dy=p[1]-start.p[1];if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(moved&&V.s>F.s*1.05){V.cx=start.cx-dx/V.s;V.cy=start.cy+dy/V.s;CV.style.cursor='grabbing';ridisegna()}}
+  });
+  function up(e){
+    var had=e.pointerId in pts;delete pts[e.pointerId];if(Object.keys(pts).length<2)pinch=null;CV.style.cursor='';
+    if(had&&!moved&&e.type==='pointerup'){var p=loc(e);tocca(p[0],p[1],e)}
+    if(Object.keys(pts).length===0)start=null;
+  }
+  CV.addEventListener('pointerup',up);CV.addEventListener('pointercancel',up);
+  CV.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')TIP.style.display='none'});
+  CV.addEventListener('dblclick',function(e){var p=loc(e);zoom(2,p[0],p[1])});
+  pan(null);
+}
+function aMetri(px,py){var W=CV.width/(window.devicePixelRatio||1),H=CV.height/(window.devicePixelRatio||1);return [V.cx+(px-W/2)/V.s,V.cy-(py-H/2)/V.s]}
+function tocca(px,py,e){var m=aMetri(px,py),b=trovaEdificio(m[0],m[1],0)||trovaEdificio(m[0],m[1],Math.min(25,6/V.s));if(!b){selB=null;pan(null);ridisegna();return}selB=b;pan(b);ridisegna()}
+function hover(e){var r=CV.getBoundingClientRect(),m=aMetri(e.clientX-r.left,e.clientY-r.top),b=trovaEdificio(m[0],m[1],0);if(!b){TIP.style.display='none';return}var t=testoEdificio(b);showAt(e.pageX,e.pageY,sw(t.c)+t.h.replace(/<b class="t">/,'<b>').replace(/<\/b><span>/,'</b><br>').replace(/<\/span><span>/g,'<br>').replace(/<\/?span>/g,''))}
+function pan(b){
+  var o=$('pan');
+  if(!b){o.style.setProperty('--c','#9aa1ad');o.innerHTML='<b class="t">Tocca un palazzo</b><span>Qui leggi in che epoca è stato costruito e in che quartiere si trova.</span>';return}
+  var t=testoEdificio(b);o.style.setProperty('--c',t.c);o.innerHTML=t.h;
+}
+function legenda(){
+  var E=R.edifici,s='';
+  s+=BN.map(function(n,i){return '<span><i style="background:'+BC[i]+'"></i>'+n+'</span>'}).join('');
+  s+='<span><i style="background:'+GREY+'"></i>nessun dato</span>';
+  if(stima)s+='<span><i style="background:'+BP[3]+'"></i>colore chiaro: stima dal censimento</span>';
+  if(mura)s+='<span><i class="ln" style="background:'+RED+'"></i>mura spagnole (Bastioni)</span><span><i class="lnd"></i>mura medievali (Navigli)</span><span><i class="sq"></i>resti di mura romane</span><span><i class="dot"></i>monumento datato prima del 1930</span>';
+  $('lg-mappa').innerHTML=s;
+}
+function testiMappa(){
+  var E=R.edifici;
+  $('t-mappa').textContent=f0(E.con_epoca)+' edifici su '+f0(E.totale)+' hanno un’epoca: più di metà dei palazzi di abitazione, tre quarti della loro superficie';
+  $('nt-mappa').innerHTML='Hanno un’epoca '+f0(E.residenziali_con_epoca)+' palazzi di abitazione su '+f0(E.residenziali)+' ('+il(E.quota_residenziali_con_epoca_pct)+'%), che coprono '+il(E.quota_superficie_residenziale_con_epoca_pct)+'% della loro superficie: mancano soprattutto i palazzi piccoli. Con la stima accesa, altri '+f0(E.residenziali_solo_stima)+' palazzi di abitazione prendono un colore chiaro, l’epoca più comune nella loro sezione di censimento. Restano grigi uffici, scuole, capannoni e gli edifici senza attestati. Le mura sono tracciati indicativi: vedi i limiti dei dati.';
+}
+
+/* ---------- il tuo quartiere ---------- */
+function fillNil(){$('dl-nil').innerHTML=R.quartieri_tutti.map(function(q){return '<option value="'+esc(q.n)+'">'}).join('');
+  $('in-nil').addEventListener('input',selNil);$('in-nil').addEventListener('change',selNil)}
+function selNil(){
+  var v=$('in-nil').value.trim().toLowerCase(),q=null;
+  R.quartieri_tutti.forEach(function(x){if(x.n.toLowerCase()===v)q=x});
+  var o=$('res-nil');
+  if(!q){nilSel=null;o.innerHTML=v?'Scegli un quartiere dall’elenco.':'';ridisegna();return}
+  nilSel=null;K.nil.forEach(function(f){if(f.n===q.n)nilSel=f});
+  if(nilSel){var b=nilSel.b,W=CV.width/(window.devicePixelRatio||1),H=CV.height/(window.devicePixelRatio||1);
+    V.s=Math.max(F.s,Math.min((W-30)/(b[2]-b[0]),(H-30)/(b[3]-b[1])));V.cx=(b[0]+b[2])/2;V.cy=(b[1]+b[3])/2;touchMode()}
+  var pf=q.per_fascia,top=0;pf.forEach(function(v,i){if(v>pf[top])top=i});
+  if(q.con_epoca<20){o.innerHTML='<b>'+esc(q.n)+'</b>: solo '+f0(q.con_epoca)+' edifici su '+f0(q.edifici)+' hanno un’epoca, troppo pochi per dire com’è il quartiere.'}
+  else o.innerHTML='<b>'+esc(q.n)+'</b>: '+f0(q.con_epoca)+' edifici su '+f0(q.edifici)+' hanno un’epoca. La fascia più comune è <b>'+BN[top]+'</b> ('+f0(pf[top])+' edifici, '+il(pct(pf[top],q.con_epoca))+'%)'+(top===0?'':'; prima del 1930 '+f0(pct(pf[0],q.con_epoca))+'%')+'; dopo il 2006 '+f0(pct(pf[6],q.con_epoca))+'%. Premi «Tutta Milano» per tornare indietro.';
+  ridisegna();
+}
+
+/* ---------- in alto: i numeri ---------- */
+function highlights(){
+  var E=R.edifici,M=R.mura,P={};R.passeggiate.forEach(function(p){P[p.chiave]=p});
+  var nav=M.navigli,fu=M.fuori_bastioni,bo=R.quartieri.boom;
+  var H=[
+    {c:'#E30613',h:'t-mappa',n:f0(E.con_epoca),u:'',p:'edifici di Milano con un’epoca di costruzione, su '+f0(E.totale)+'. Tra i palazzi di abitazione, '+il(E.quota_residenziali_con_epoca_pct)+'%.'},
+    {c:'#FFD500',h:'t-anelli',n:f0(E.edifici_1946_1976_pct),u:'%',p:'degli edifici con un’epoca è stato costruito tra il 1946 e il 1976, negli anni della ricostruzione e del boom.'},
+    {c:'#7B3FA0',h:'t-anelli',n:f0(nav.quota_pct[0]),u:'%',p:'degli edifici dentro la Cerchia dei Navigli è di prima del 1930. Fuori dai Bastioni, '+il(fu.quota_pct[0])+'%.'},
+    {c:'#00A651',h:'t-vecchia',n:f0(P.vecchia.quota_superficie_bande_pct),u:'%',p:'della superficie costruita è di prima del 1930 nel riquadro più antico, in '+esc(P.vecchia.quartiere)+'.'},
+    {c:'#0072BC',h:'t-boom',n:f0(bo.boom_pct),u:'%',p:'degli edifici con un’epoca di '+esc(bo.n)+' è del 1946-1976: è il quartiere più fatto negli anni del boom.'},
+    {c:'#F58220',h:'t-nuova',n:f0(E.per_fascia[6]),u:'',p:'edifici costruiti dopo il 2006, '+il(E.per_fascia_pct[6])+'% di quelli con un’epoca. Il quartiere che ne ha di più è '+esc(R.quartieri.nuovi.n)+'.'}
+  ];
+  $('hl').innerHTML=H.map(function(t){return '<a href="#'+t.h+'" style="--c:'+t.c+'"><b class="n">'+t.n+(t.u?'<small>'+t.u+'</small>':'')+'</b><p>'+t.p+'</p><span class="vai">↓ il grafico</span></a>'}).join('');
+}
+
+/* ---------- anelli ---------- */
+function anelli(){
+  var A=R.anelli.slice(),O=R.anelli_oltre,rows=A.map(function(a){return {l:km(a.da_m)+'–'+km(a.a_m)+' km',a:a}});
+  rows.push({l:'oltre '+km(O.da_m)+' km',a:O});
+  var W=Math.min(width('ch-anelli'),728),lw=W<480?70:84,gw=W<480?78:118,bw=W-lw-gw-6,rh=W<480?20:22,gap=4,top=8,H=top+rows.length*(rh+gap)+30;
+  var s=svgOpen(W,H);
+  rows.forEach(function(r,i){var y=top+i*(rh+gap),pf=r.a.per_fascia,n=r.a.con_epoca,x=lw;
+    s+=T(lw-6,y+rh/2+4,r.l,{a:'end',c:'m'});
+    pf.forEach(function(v,b){var w=bw*v/n;if(w<=0)return;
+      s+='<rect x="'+r1(x)+'" y="'+y+'" width="'+r1(w+.3)+'" height="'+rh+'" fill="'+BC[b]+'"'+tip('<b>'+r.l+' dal Duomo</b><br>'+sw(BC[b])+BN[b]+': '+f0(v)+' edifici, '+il(pct(v,n))+'%<br>edifici con un’epoca: '+f0(n)+' su '+f0(r.a.edifici))+'/>';
+      if(w>30&&b===0)s+=T(x+4,y+rh/2+4,f0(pct(v,n))+'%',{st:'fill:#fff;font-weight:700;font-size:12px'});
+      if(w>30&&b===3)s+=T(x+4,y+rh/2+4,f0(pct(v,n))+'%',{st:'fill:#fff;font-weight:700;font-size:12px'});
+      x+=w});
+  });
+  // mura: dove cadono negli anelli
+  var DM=R.distanza_mura_m;
+  function yAt(m){var i=Math.floor(m/500);if(i>=A.length)i=A.length;var f=(m-500*i)/500;return top+i*(rh+gap)+f*(rh+gap)-gap/2}
+  [[DM.navigli,'mura medievali (Navigli)',INK,'3 2'],[DM.bastioni,'mura spagnole (Bastioni)',RED,'']].forEach(function(w){var y=yAt(w[0]),x=lw+bw+3;
+    s+=L(x,y,x+12,y,w[2],2.5,w[3]?' stroke-dasharray="'+w[3]+'"':'')+'<path d="M'+r1(x)+' '+r1(y)+'l5 -4v8z" fill="'+w[2]+'"/>';
+    var parts=W<480?['mura',w[1].split('(')[1].replace(')','')]:[w[1]];
+    parts.forEach(function(p,k){s+=T(x+16,y+4+k*13-(parts.length-1)*6,p,{st:'font-size:12px;font-weight:700;fill:'+w[2]})});
+  });
+  s+=T(lw,H-8,'0%',{c:'m'})+T(lw+bw,H-8,'100%',{a:'end',c:'m'});
+  $('ch-anelli').innerHTML=s+'</svg>';
+  $('lg-anelli').innerHTML=BN.map(function(n,i){return '<span>'+sw(BC[i])+n+'</span>'}).join('');
+  var a0=A[0],p0=pct(a0.per_fascia[0],a0.con_epoca),far=A.filter(function(a){return a.da_m>=4000}),pmax=Math.max.apply(null,far.map(function(a){return pct(a.per_fascia[0],a.con_epoca)}));
+  var b3=A.map(function(a){return a.con_epoca>=300?pct(a.per_fascia[2]+a.per_fascia[3],a.con_epoca):-1}),bi=0;b3.forEach(function(v,i){if(v>b3[bi])bi=i});
+  $('t-anelli').textContent='Entro mezzo chilometro dal Duomo è di prima del 1930 quasi '+unoSu(p0)+' edifici; dai 4 chilometri in poi '+(pmax<10?'meno di uno su dieci':'al massimo '+unoSu(pmax));
+  var M=R.mura;
+  $('nt-anelli').innerHTML='Dentro la Cerchia dei Navigli, dove stavano le mura medievali, '+f0(M.navigli.quota_pct[0])+' edifici su 100 sono di prima del 1930, ma '+f0(M.navigli.quota_pct[2])+' sono del 1946-1960: è il segno della ricostruzione dopo la guerra (vedi <a href="../bombardamenti/">Agosto 1943</a>). Tra Navigli e Bastioni quelli di prima del 1930 sono '+f0(M.tra_navigli_e_bastioni.quota_pct[0])+' su 100; fuori dai Bastioni '+f0(M.fuori_bastioni.quota_pct[0])+'. Tra gli anelli con almeno 300 edifici con un’epoca, gli anni del boom pesano di più in quello di '+km(A[bi].da_m)+'–'+km(A[bi].a_m)+' km, con '+il(b3[bi])+'% di edifici del 1946-1976. I resti delle mura romane catalogati ('+R.romane_punti+' punti) stanno tutti dentro la Cerchia dei Navigli.';
+}
+
+/* ---------- passeggiate ---------- */
+var PS={};
+function passeggiateTesti(){
+  var nomi={vecchia:'Prima del 1930',boom:'Gli anni del boom',nuova:'Dopo il 2006'};
+  R.passeggiate.forEach(function(p){
+    var pf=p.per_fascia,n=p.con_epoca,k=p.chiave,bb=p.bande,nb=sum(bb.map(function(b){return pf[b]}));
+    var q=esc(p.quartiere);
+    var t={vecchia:q+': '+il(p.quota_superficie_bande_pct)+'% della superficie con un’epoca è di prima del 1930',
+           boom:q+': '+il(p.quota_superficie_bande_pct)+'% della superficie con un’epoca è del 1946-1976',
+           nuova:q+': '+f0(nb)+' edifici con un’epoca su '+f0(n)+' sono di dopo il 2006'}[k];
+    $('t-'+k).innerHTML=t;
+    $('s-'+k).textContent=nomi[k]+'. Riquadro di '+p.lato_m+' metri per lato: '+f0(n)+' edifici su '+f0(p.edifici)+' hanno un’epoca. Tocca un palazzo per leggerlo.';
+    // mini barra
+    var W=Math.min(width('mb-'+k),728),h=18,s=svgOpen(W,h+18),x=0;
+    pf.forEach(function(v,b){var w=W*v/n;if(w<=0)return;s+='<rect x="'+r1(x)+'" y="0" width="'+r1(w+.3)+'" height="'+h+'" fill="'+BC[b]+'"'+tip(sw(BC[b])+BN[b]+': '+f0(v)+' edifici su '+f0(n))+'/>';x+=w});
+    s+=T(0,h+14,'edifici con un’epoca nel riquadro, per fascia: tocca la barra',{c:'m'});
+    $('mb-'+k).innerHTML=s+'</svg>';
+    var mon=p.monumenti.map(function(m){return esc(m[1])});
+    var nt={vecchia:'Qui ci sono '+f0(pf[0])+' edifici di prima del 1930 su '+f0(n)+' con un’epoca. '+(mon.length?'Tra i monumenti che Wikidata data prima del 1930, nel riquadro ci sono: '+mon.slice(0,4).join(', ')+'. Sono i pallini bianchi: dicono il secolo che la fascia «prima del 1930» non può dire.':''),
+            boom:'Qui '+f0(pf[2])+' edifici sono del 1946-1960 e '+f0(pf[3])+' del 1961-1976; '+(pf[0]?'prima del 1930 '+f0(pf[0]):'nessuno è di prima del 1930')+'. In tutto il quartiere '+esc(R.quartieri.boom.n)+' gli anni del boom sono '+il(R.quartieri.boom.boom_pct)+'% degli edifici con un’epoca: è il valore più alto tra i quartieri con almeno 100 edifici con un’epoca.',
+            nuova:'I palazzi più recenti sono pochi e grandi: in tutta Milano quelli di dopo il 2006 sono '+f0(R.edifici.per_fascia[6])+'. Molti edifici nuovi sono uffici: senza attestati di appartamenti venduti o affittati restano spesso grigi, e un riquadro conta solo se almeno metà della superficie costruita ha un’epoca.'}[k];
+    $('nt-'+k).innerHTML=nt;
+    PS[k]={p:p,cv:$('cnv-'+k)};
+    (function(k){var cv=PS[k].cv;cv.addEventListener('click',function(e){var o=PS[k],r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,W=r.width,H=r.height,V2=o.V;if(!V2)return;
+      var x=V2.cx+(px-W/2)/V2.s,y=V2.cy-(py-H/2)/V2.s,b=trovaEdificio(x,y,0)||trovaEdificio(x,y,4);if(!b){TIP.style.display='none';return}var t=testoEdificio(b);
+      showAt(e.pageX,e.pageY,sw(t.c)+t.h.replace(/<b class="t">/,'<b>').replace(/<\/b><span>/,'</b><br>').replace(/<\/span><span>/g,'<br>').replace(/<\/?span>/g,''))})})(k);
+  });
+  RD.push(passeggiateTesti);
+}
+function passeggiateDisegna(){
+  Object.keys(PS).forEach(function(k){
+    var o=PS[k],p=o.p,cv=o.cv,W=Math.floor(cv.parentNode.clientWidth),H=Math.round(Math.min(W,520)),dpr=window.devicePixelRatio||1;
+    if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px'}
+    var lato=p.lato_m,cx=p.x-K.x0+lato/2,cy=p.y-K.y0+lato/2,s=Math.min(W,H)/lato;
+    o.V={cx:cx,cy:cy,s:s};
+    var et=p.monumenti.length?K.monumenti.filter(function(m){return Math.abs(m[0]-cx)<lato/2&&Math.abs(m[1]-cy)<lato/2}).slice(0,3).map(function(m){return [m[0],m[1],m[2].replace(/^chiesa di /,'')]}):null;
+    disegna(cv,o.V,{etichette:et,sel:false,selB:false});
+    var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+    // riquadro esatto della finestra scelta
+    var x0=W/2-s*lato/2,y0=H/2-s*lato/2;ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(x0+1,y0+1,s*lato-2,s*lato-2);
+    // scala: 100 m
+    var sb=100*s;ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(8,H-30,sb+16,24);ctx.fillStyle=INK;ctx.fillRect(16,H-14,sb,3);ctx.font='12px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';ctx.fillText('100 m',16,H-18);
+  });
+}
+
+/* ---------- testi in fondo ---------- */
+function limiti(){
+  var A=R.attestati,E=R.edifici,C=R.controlli;
+  var L=[
+   '<b>È una ricostruzione, non un registro.</b> Nessun ente pubblica l’anno di costruzione di ogni edificio di Milano. L’epoca viene dagli attestati energetici: ogni appartamento venduto o affittato dal 2016 ne ha uno, e il tecnico scrive quando è stato costruito il palazzo. Per ogni edificio prendiamo la fascia citata più spesso; a pari merito, la più vecchia.',
+   '<b>Le fasce sono larghe, e la più vecchia è «prima del 1930».</b> La città romana, quella medievale, i palazzi del Seicento e dell’Ottocento e le case degli anni Venti hanno tutti lo stesso colore. Quando il tecnico scrive un anno esatto lo mettiamo nella sua fascia: per i palazzi vecchi un «1900» scritto a occhio non è affidabile.',
+   '<b>Gli attestati di uno stesso palazzo non sempre sono d’accordo.</b> Un edificio ne ha in mediana '+f0(A.attestati_per_edificio_mediana)+'; in mediana '+il(A.accordo_mediano_pct)+'% indica la stessa fascia. Gli edifici dove almeno 8 attestati su 10 sono d’accordo sono '+f0(A.edifici_accordo_80)+'; quelli con un solo attestato '+f0(A.edifici_un_solo_attestato)+'.',
+   '<b>Circa metà degli edifici resta senza dato.</b> Hanno un’epoca '+f0(E.con_epoca)+' edifici su '+f0(E.totale)+' ('+f0(E.quota_con_epoca_pct)+'%); tra quelli di abitazione '+f0(E.residenziali_con_epoca)+' su '+f0(E.residenziali)+', '+il(E.quota_superficie_residenziale_con_epoca_pct)+'% della loro superficie. Mancano soprattutto uffici, scuole, capannoni, palazzi piccoli e palazzi dove nessuno ha venduto o affittato dal 2016. Il '+f1(100-A.quota_agganciati_pct)+'% degli attestati ('+f0(A.senza_civico)+') non si aggancia a nessun numero civico, di solito perché l’indirizzo non ha il numero o ne ha due.',
+   '<b>L’aggancio all’edificio può sbagliare.</b> Il numero civico finisce sull’edificio più vicino entro 20 metri: in un isolato con più palazzi può cadere su quello accanto. Gli edifici grandi fatti di più corpi sono una sagoma sola e prendono tutti gli attestati dei loro civici.',
+   '<b>I palazzi vecchi risultano meno di quanti sono.</b> Confrontati quartiere per quartiere con il censimento 2011, gli edifici di abitazione di prima del 1946 sono in media il '+f1(C.media_quartieri_attestati_prima_1946_pct)+'% contro il '+f1(C.media_quartieri_istat_prima_1946_pct)+'% del censimento. L’ordine dei quartieri però torna: la correlazione di rango tra le due quote è '+f2(C.spearman_prima_1946)+' su '+C.quartieri_confrontati+' quartieri (1 vorrebbe dire stesso ordine).',
+   '<b>La stima per i palazzi senza dato è grossolana.</b> Usa l’epoca più comune tra gli edifici di abitazione della sezione di censimento 2011, con le nove epoche ISTAT ripartite nelle sette fasce degli attestati. Dove ci sono sia la stima sia gli attestati, la stima indovina la stessa fascia nel '+f0(C.stima_sezione_stessa_fascia_pct)+'% dei casi e una fascia vicina nel '+f0(C.stima_sezione_fascia_vicina_pct)+'%. Per questo è spenta all’inizio e, accesa, ha un colore più chiaro.',
+   '<b>Le sagome sono quelle del 2020.</b> Gli edifici demoliti prima o costruiti dopo non ci sono. Un palazzo rifatto dietro una facciata antica prende l’epoca che scrivono i tecnici, che può essere quella della ricostruzione.',
+   '<b>Le mura sono tracciati indicativi.</b> Le mura spagnole sono disegnate sul confine dell’Area C, che segue i viali dei Bastioni ma intorno al Castello e al Parco Sempione non coincide con le mura del Cinquecento. Le mura medievali sono il giro delle vie della Cerchia dei Navigli, ricostruito dalle strade di OpenStreetMap, con i tratti mancanti uniti a mano libera dal programma. Il giro completo delle mura romane non è in un dato aperto: segniamo solo i '+R.romane_punti+' resti catalogati.',
+   '<b>I monumenti datati non sono un censimento.</b> Sono le '+f0(R.monumenti_prima_1930)+' opere con anno di costruzione prima del 1930 che Wikidata conosce a Milano; l’anno è quello scritto su Wikidata, il più antico se ce n’è più d’uno.'
+  ];
+  $('limiti-lista').innerHTML=L.map(function(x){return '<li>'+x+'</li>'}).join('');
+}
+function metodo(){
+  var A=R.attestati,E=R.edifici;
+  var L=[
+   'Abbiamo preso i '+f0(A.totale)+' attestati energetici di Milano dell’archivio CENED+2 della Regione Lombardia: hanno l’indirizzo e l’anno o la fascia di costruzione.',
+   'Ogni indirizzo è stato collegato a un numero civico del Comune, che ha le coordinate: ci riusciamo per '+f0(A.agganciati_civico)+' attestati (il '+f1(A.quota_agganciati_pct)+'%).',
+   'Ogni civico è stato collegato all’edificio più vicino, entro 20 metri, tra le '+f0(E.totale)+' sagome del Database Topografico 2020 del Comune (edifici principali; tettoie e box esclusi).',
+   'Per ogni edificio l’epoca è la fascia più citata dai suoi attestati. Per gli edifici di abitazione senza attestati, la stima è l’epoca più comune nella loro sezione di censimento 2011.',
+   'Sulla mappa ogni sagoma è semplificata a circa un metro. I file contengono solo la sagoma e il codice dell’epoca: nessun indirizzo, nessuna classe energetica, nessun conteggio di attestati.',
+   'Gli anelli contano gli edifici con un’epoca per distanza dal Duomo, misurata dal centro di ogni edificio. Le passeggiate sono i riquadri di 700 metri che hanno la quota più alta di superficie costruita nella fascia cercata, tra quelli con almeno metà della superficie con un’epoca e con abbastanza edifici (60, o 25 per i palazzi nuovi, che sono pochi e grandi).',
+   'Controllo: confronto quartiere per quartiere con il censimento 2011 (vedi i limiti dei dati). Programmi: eta-palazzi/scripts/ nel repository.'
+  ];
+  $('metodo-lista').innerHTML=L.map(function(x){return '<li>'+x+'</li>'}).join('');
+}
+})();
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;
+  e.preventDefault();el.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',location.pathname+'#'+id)},true);
+</script></body></html>
