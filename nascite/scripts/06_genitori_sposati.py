@@ -19,6 +19,13 @@ Metodo.
     e madre straniera, ITMFF madre italiana e padre straniero ("misti" = ITFFM + ITMFF).
   - La serie parte dal 2002: nel 1999-2001 ISTAT conta nella provincia di Milano anche i comuni che dal 2009 sono
     la provincia di Monza e Brianza (circa 6.700 nati l'anno in più, mentre il totale della Lombardia non cambia).
+  - Confini (controllo del 4 dicembre 2026): Monza e Brianza (IT108, copia «9terr_ITE43» di NATI2_6) c'è dal 2002.
+    Nel 2002 la provincia di Milano perde 6.750 nati e Monza ne ha 7.470: Milano + Monza 2002 = 35.765, +2,1% sul
+    2001, come la Lombardia (+1,8%). Quindi dal 2002, e anche nel 2008 e nel 2009, ITC45 ha i confini di oggi.
+    Il salto 2008-2009 della quota di nati fuori dal matrimonio (26,8 -> 21,3) non viene dai confini: i nati restano
+    quasi uguali (30.732 -> 30.390) e nel resto della Lombardia (Lombardia meno provincia) la quota sale
+    (21,0 -> 21,8). Nel 2007-2008 la provincia sta circa 6 punti sopra il resto della Lombardia, dal 2009 alla pari:
+    il cambio riguarda solo i dati della provincia di Milano e i file non dicono perché. Lo script lo controlla.
   - Non si sommano mai voci di livelli diversi: per ogni territorio si usano solo i totali (TOTAL/ALL/99) e le
     voci di una sola variabile.
 
@@ -64,6 +71,28 @@ for r in rd('25_74_DF_DCIS_NATI2_8__ITC45_ITC4_IT.csv'):
     if r['MOTHER_AGE'] == 'TOTAL' and r['FATHERS_AGE'] == 'TOTAL':
         m8[(r['RESIDENCE_TERR'], int(r['TIME_PERIOD']), r['PARENTS_CITIZENSHIP'])] = int(float(r['OBS_VALUE']))
 m2 = {(r['RESIDENCE_TERR'], int(r['TIME_PERIOD']), r['DATA_TYPE']): int(float(r['OBS_VALUE'])) for r in rd('25_74_DF_DCIS_NATI2_2__ITC45_ITC4_IT.csv')}
+
+# --- confini: Monza e Brianza (IT108) da che anno, e continuità dei nati
+mb = {}
+for r in rd('25_74_DF_DCIS_NATI2_6__9terr_ITE43.csv'):
+    if (r['RESIDENCE_TERR'] == 'IT108' and r['LIVE_BIRTHS_WITHIN_MARRIGE'] == 'ALL' and r['PARENTS_CITIZENSHIP'] == 'ALL'
+            and r['CITIZENSHIP_MOTHER'] == 'TOTAL' and r['MOTHER_AGE'] == 'TOTAL' and r['FATHERS_AGE'] == 'TOTAL'
+            and r['MARITAL_STATUS_MOTHER'] == '99'):
+        mb[int(r['TIME_PERIOD'])] = int(float(r['OBS_VALUE']))
+assert sorted(mb) == ANNI, sorted(mb)            # Monza a parte dal 2002: la serie da 2002 ha i confini di oggi
+v01, v02 = m6[('ITC45', 2001, 'ALL')], m6[('ITC45', 2002, 'ALL')] + mb[2002]
+l01, l02 = m6[('ITC4', 2001, 'ALL')], m6[('ITC4', 2002, 'ALL')]
+assert abs(v02 / v01 - l02 / l01) < 0.01, (v01, v02, l01, l02)   # Milano+Monza 2002 cresce come la Lombardia
+assert abs(m6[('ITC45', 2009, 'ALL')] / m6[('ITC45', 2008, 'ALL')] - 1) < 0.02   # nessun salto di confini 2008-2009
+
+
+def resto(y):  # quota fuori dal matrimonio nella Lombardia senza la provincia di Milano
+    f = lambda t: m6[(t, y, 'ALL')] - m6[(t, y, 'BPM')]
+    return round(100 * (f('ITC4') - f('ITC45')) / (m6[('ITC4', y, 'ALL')] - m6[('ITC45', y, 'ALL')]), 1)
+
+
+print('confini: Milano+Monza 2002 / Milano 2001 = %.3f, Lombardia %.3f; resto della Lombardia 2007-2010:' % (v02 / v01, l02 / l01),
+      [resto(y) for y in range(2007, 2011)])
 
 CIT = ['BITP', 'BFP', 'ITFFM', 'ITMFF']
 controlli = []

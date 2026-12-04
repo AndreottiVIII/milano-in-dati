@@ -27,7 +27,16 @@ CONTROLLI (il programma si ferma se uno non torna)
   - la somma delle eta' dei sei gruppi ridà i residenti e le stesse quattro voci del totale (2021 e 2023);
   - residenti uguali nel secondo file (POPRES_SERIES) per gli anni che ha;
   - partenze: fasce d'eta' = totale; uomini + donne = totale; italiani + stranieri = tutte le cittadinanze;
-  - partenze, Italia intera: lo stesso totale in _7, in _5 (cittadinanza IT) e in _6 (destinazione "tutti i paesi").
+  - partenze, Italia intera: lo stesso totale in _7, in _5 (cittadinanza IT) e in _6 (destinazione "tutti i paesi");
+  - confini della provincia (aggiunto il 4/12/2026): nei file ISTAT la provincia di Milano (ITC45) fino al 2009
+    comprende anche Monza e Brianza. Prove lette dal programma: (a) Monza e Brianza (IT108, nel file gemello
+    28_185_DF_DCIS_MIGRAZIONI_7__15terr_058091) ha dati solo dal 2010; (b) tra il 2008 e il 2010 tutte le
+    cancellazioni anagrafiche della provincia (ogni destinazione, ogni cittadinanza) calano di oltre un quarto, mentre
+    in Lombardia (ITC4, confini invariati) variano di meno del 10%; (c) provincia 2010 + Monza e Brianza 2010 ridanno
+    quasi la provincia del 2008. Il 2009 e' a meta' (la nuova provincia parte nel corso dell'anno).
+    Monza e Brianza per gli anni fino al 2009 non c'e' nei file, quindi non si puo' togliere: il grafico parte dal
+    primo anno con i confini di oggi (confini_oggi_dal = 2010). Il file JSON tiene tutti gli anni (con la nota) per
+    non rompere la pagina gia' pubblicata, che li legge.
 
 SCRIVE (file nuovi, non tocca quelli esistenti)
   docs/comunita/data/genitori_estero.json
@@ -44,6 +53,9 @@ OUT = os.path.join(R, 'docs', 'comunita', 'data')
 
 def leggi(prefisso):
     nomi = [f for f in os.listdir(RAW) if f.startswith(prefisso) and f.endswith('.csv')]
+    if len(nomi) > 1:
+        # dal 3/12 lo scarico ha aggiunto file gemelli con altre citta' (__15terr_058091): qui serve quello di Milano
+        nomi = [f for f in nomi if '__4terr_015146' in f]
     assert len(nomi) == 1, (prefisso, nomi)
     with open(os.path.join(RAW, nomi[0]), encoding='utf-8', newline='') as f:
         righe = list(csv.DictReader(f))
@@ -170,6 +182,25 @@ it6 = {int(r['TIME_PERIOD']): int(r['OBS_VALUE']) for r in leggi('28_185_DF_DCIS
        if r['CHANGE_OF_RESIDENCE'] == 'FREIGN' and r['CITIZENSHIP'] == 'IT' and r['SEX'] == '9' and r['AGE'] == 'TOTAL' and r['COUNTRY_NEXT_RESID'] == 'X1033'}
 assert it7 == it5 == it6, 'secondo file partenze'
 
+# confini della provincia: Monza e Brianza (IT108) separata solo dal 2010 (vedi CONTROLLI)
+mz = {}
+with open(os.path.join(RAW, '28_185_DF_DCIS_MIGRAZIONI_7__15terr_058091.csv'), encoding='utf-8', newline='') as f:
+    for r in csv.DictReader(f):
+        if r['REF_AREA'] == 'IT108' and r['DATA_TYPE'] == 'TDEREG' and r['SEX'] == '9' and r['AGE'] == 'TOTAL':
+            mz[(r['CHANGE_OF_RESIDENCE'], r['CITIZENSHIP'], int(r['TIME_PERIOD']))] = int(r['OBS_VALUE'])
+CONFINI = min(a for (_, _, a) in mz)
+tutte = lambda te, a: m7[(te, 'ALL', 'TOTAL', '9', 'TOTAL', a)]
+calo_prov = tutte('ITC45', 2010) / tutte('ITC45', 2008) - 1
+calo_lom = tutte('ITC4', 2010) / tutte('ITC4', 2008) - 1
+somma10 = (tutte('ITC45', 2010) + mz[('ALL', 'TOTAL', 2010)]) / tutte('ITC45', 2008) - 1
+assert CONFINI == 2010, ('primo anno di Monza e Brianza', CONFINI)
+assert calo_prov < -0.25 and abs(calo_lom) < 0.10 and abs(somma10) < 0.15, ('prova del cambio di confini', calo_prov, calo_lom, somma10)
+fr = lambda a: m7[('ITC45', 'FREIGN', 'IT', '9', 'TOTAL', a)]
+print('confini: cancellazioni totali 2008->2010 provincia %+.0f%%, Lombardia %+.0f%%; provincia+Monza 2010 vs provincia 2008 %+.0f%%'
+      % (100 * calo_prov, 100 * calo_lom, 100 * somma10))
+print('partenze per l\'estero di italiani: provincia 2008 %d, 2009 %d, 2010 %d; Monza e Brianza 2010 %d; provincia+Monza 2010 %d'
+      % (fr(2008), fr(2009), fr(2010), mz[('FREIGN', 'IT', 2010)], fr(2010) + mz[('FREIGN', 'IT', 2010)]))
+
 provvisori = [a for a in anni_p if 'p' in stato[a]]
 par = {'anni': anni_p, 'territorio': 'Provincia di Milano (codice ISTAT ITC45)', 'provvisori': provvisori,
        'totale': [m7[('ITC45', 'FREIGN', 'IT', '9', 'TOTAL', a)] for a in anni_p],
@@ -177,6 +208,11 @@ par = {'anni': anni_p, 'territorio': 'Provincia di Milano (codice ISTAT ITC45)',
        'tutte_cittadinanze': [m7[('ITC45', 'FREIGN', 'TOTAL', '9', 'TOTAL', a)] for a in anni_p]}
 for c, n in FASCE:
     par[n] = [m7[('ITC45', 'FREIGN', 'IT', '9', c, a)] for a in anni_p]
+par['confini_oggi_dal'] = CONFINI
+par['monza_brianza'] = [mz.get(('FREIGN', 'IT', a)) for a in anni_p]
+par['nota_confini'] = ('Fino al 2009 la provincia di Milano (ITC45) dei file ISTAT comprende anche Monza e Brianza; '
+                       'dal 2010 ha i confini di oggi. Monza e Brianza (IT108) ha dati solo dal 2010 ("monza_brianza"). '
+                       'Gli anni fino al 2009 non sono confrontabili con quelli dopo.')
 
 os.makedirs(OUT, exist_ok=True)
 for nome, d in [('genitori_estero.json', gen), ('partenze_estero.json', par)]:
@@ -194,6 +230,10 @@ for te in TERR:
     e = per_eta[te]['2023']
     print(te, '2023 per eta\':', ', '.join('%s %.1f' % (l, 100 * (b + u) / r) for l, b, u, r in zip(ETICHETTE, e['entrambi'], e['uno'], e['residenti'])))
 print('secondo file conferma i residenti per', confermati)
+i10 = anni_p.index(CONFINI)
+print('dal %d (confini di oggi): 2024/%d = %.2f; 18-39: %d -> %d; Italia %.2f' % (
+    CONFINI, CONFINI, par['totale'][anni_p.index(2024)] / par['totale'][i10], par['y18_39'][i10],
+    par['y18_39'][anni_p.index(2024)], par['italia'][anni_p.index(2024)] / par['italia'][i10]))
 i02, i24 = anni_p.index(2002), anni_p.index(2024)
 print('partenze provincia', dict(zip(anni_p, par['totale'])))
 print('2024/2002 = %.2f; 18-39: %d -> %d; Italia %.2f; provvisori %s' % (

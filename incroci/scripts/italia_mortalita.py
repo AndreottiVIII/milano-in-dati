@@ -17,6 +17,14 @@ Controlli:
   gia' usati nella pagina (docs/incroci/data/riepilogo.json, chiave "serie"): secondo file che conferma;
 - 100 / indice 2024 deve dare 142 (provincia: 100 / 0,70638 = 141,6) e 57 (Italia). IDEE.md scriveva 141 e,
   per il 2025, 189: erano troncati; arrotondati sono 142 e 190.
+Confini (controllo del 4 dicembre 2026):
+- la provincia di Monza e Brianza (IT108) compare negli stessi file ISTAT (copia "15terr_058091") solo dal 2010.
+  Quindi ITC45 2001-2009 e' la vecchia provincia di Milano, con i comuni che oggi sono Monza e Brianza; dal 2010
+  sono i confini di oggi. Lo script lo verifica (IT108 assente prima del 2010, presente dal 2010 al 2025);
+- i conteggi di incidenti e morti della provincia (e di Monza prima del 2010) non sono nello scarico: l'indice
+  2001-2009 non si puo' riportare ai confini di oggi. Si segna il cambio nel grafico (linea tra 2009 e 2010) e nei
+  limiti dei dati, e si salva l'indice di Monza 2010-2025 per mostrare che e' vicino a quello di Milano
+  (2010: 0,82 contro 0,77; la provincia nel 2009, ancora con Monza, era 0,79: la linea non salta).
 Non si sommano voci di livelli diversi. Esce docs/incroci/data/italia_mortalita.json (piccolo).
 Uso: python -I -X utf8 incroci/scripts/italia_mortalita.py
 """
@@ -50,6 +58,19 @@ def indice(nome, tipo):
 mort = indice('41_287_DF_DCIS_INDINCIDENT_1__4terr_015146.csv', 'KILLEDINDX')
 les = indice('41_287_DF_DCIS_INDINCIDENT_2__4terr_015146.csv', 'INJUREDINDX')
 
+# Monza e Brianza (IT108): da che anno ISTAT la conta a parte
+DAL = 2010
+monza = {}
+for nome, tipo in (('41_287_DF_DCIS_INDINCIDENT_1__15terr_058091.csv', 'KILLEDINDX'),
+                   ('41_287_DF_DCIS_INDINCIDENT_2__15terr_058091.csv', 'INJUREDINDX')):
+    m = {int(r['TIME_PERIOD']): float(r['OBS_VALUE']) for r in leggi(nome)
+         if r['REF_AREA'] == 'IT108' and r['ACCIDENT_LOCALIZATON'] == '9'}
+    assert sorted(m) == list(range(DAL, 2026)), (nome, sorted(m))
+    monza[tipo] = [round(m[y], 4) for y in range(DAL, 2026)]
+j9, j10 = ANNI.index(2009), ANNI.index(2010)
+print('confini: Monza a parte dal', DAL, '| provincia 2009 (con Monza)', mort['ITC45'][j9],
+      '2010 (senza)', mort['ITC45'][j10], '| Monza 2010', monza['KILLEDINDX'][0])
+
 c = {}
 for r in leggi('41_983_DF_DCIS_INCIDMORFER_COM_1__mi.csv'):
     assert r['REF_AREA'] == '015146'
@@ -74,7 +95,10 @@ out = {
     'nota': 'ISTAT, indici di mortalita e lesivita (41_287_DF_DCIS_INDINCIDENT_1 e _2, tutte le strade) e incidenti, '
             'morti e feriti del comune di Milano (41_983_DF_DCIS_INCIDMORFER_COM_1). Mortalita = morti ogni 100 incidenti '
             'con feriti; lesivita = feriti ogni 100 incidenti. Per il comune calcolati da morti, feriti e incidenti. '
-            'Scaricati il 2 dicembre 2026.',
+            'Provincia di Milano: fino al 2009 comprende i comuni che dal 2010 ISTAT conta nella provincia di Monza e '
+            'Brianza (indici di Monza in "monza", dal 2010). Scaricati il 2 dicembre 2026.',
+    'confini_attuali_dal': DAL,
+    'monza': {'anno_inizio': DAL, 'mortalita': monza['KILLEDINDX'], 'lesivita': monza['INJUREDINDX']},
     'anno': ANNI,
     'mortalita': {'italia': mort['IT'], 'lombardia': mort['ITC4'], 'provincia': mort['ITC45'], 'comune': com_mort},
     'lesivita': {'italia': les['IT'], 'lombardia': les['ITC4'], 'provincia': les['ITC45'], 'comune': com_les},
