@@ -154,7 +154,7 @@ ANNI = {
     'voto-reddito': (2016, None), 'antenne': (2021, 2025), 'costruzioni': (2014, 2024),
     'arrivi-partenze': (2002, 2024), 'comunita': (1999, 2025), 'eta': (1999, 2025), 'benessere': (2004, 2024),
     'incroci': (2010, 2025), 'amministratori': (1946, None), 'botteghe': (2017, 2026), 'suolo': (2006, None),
-    'pendolari': (1991, 2021), 'reati': (2004, 2024), 'permettersi': (2011, 2024), 'case-vuote': (1991, 2023),
+    'pendolari': (1991, 2021), 'reati': (2004, 2025), 'permettersi': (2011, 2024), 'case-vuote': (1991, 2023),
     'divisa': (1999, 2025), 'sfratti': (2001, 2025), 'lavoro': (1991, 2023), 'rigenerazione': (2012, 2026),
     'rifiuti': (2010, 2024), 'poverta-educativa': (2004, 2024), 'palazzi': (2011, 2024),
     'il-tuo-giorno': (1763, None), 'milano-trema': (1065, 2016), 'omicidi': (1983, 2024), 'nascite': (2003, 2025),
