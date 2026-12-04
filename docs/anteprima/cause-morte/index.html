@@ -34,7 +34,11 @@ h2{font-size:1.45rem;line-height:1.15;margin:2.2em 0 .2em;font-weight:800;paddin
 .fig{margin:1.4em 0 0}
 .fig h3{font-size:1.12rem;line-height:1.25;margin:0 0 .15em;font-weight:750}
 .fig .sub{font-size:.9rem;color:var(--mut);margin:0 0 .5em;line-height:1.3}
-.fig h4{font-size:1.02rem;line-height:1.25;margin:1.6em 0 .15em;font-weight:750;padding-top:.7em;border-top:1px solid var(--grid)}
+.seg{display:inline-flex;border:2px solid var(--ink);background:#fff;max-width:100%;margin:.1em 0 .7em}
+.seg button{font:inherit;font-weight:700;font-size:1rem;min-height:44px;padding:6px 16px;border:0;border-radius:0;background:#fff;color:var(--ink);cursor:pointer;flex:1 1 auto}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--mi);outline-offset:-5px}
 .ch{position:relative;width:100%}
 .ch svg{display:block;overflow:visible;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:13px}
 .ch svg text{fill:var(--ink)}
@@ -160,16 +164,13 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <h2 id="trentenni">Quando a Milano morivano i trentenni</h2>
 <div class="fig">
   <h3 id="t-30"></h3>
-  <p class="sub">Uomini: su 1.000 che compiono 30 anni, quanti muoiono prima di compierne 35, anno per anno. Milano è la provincia, che nei dati comincia nel 1992 e fino al 2009 comprende anche Monza e Brianza; la Lombardia e l’Italia partono dal 1974.</p>
+  <p class="sub" id="s-30">Uomini: su 1.000 che compiono 30 anni, quanti muoiono prima di compierne 35, anno per anno. Milano è la provincia, che nei dati comincia nel 1992 e fino al 2009 comprende anche Monza e Brianza; la Lombardia e l’Italia partono dal 1974.</p>
+  <div class="seg" id="seg-30" role="group" aria-label="Scegli cosa vedere"><button type="button" data-v="mi" aria-pressed="true">I trentenni a Milano</button><button type="button" data-v="lo" aria-pressed="false">Le cause in Lombardia</button></div>
   <div class="lg" id="lg-30"></div>
   <div class="ch" id="ch-30" role="img" aria-label="Linee 1974-2025: uomini morti tra 30 e 34 anni ogni 1.000 trentenni, provincia di Milano, Lombardia, Italia e altre sei grandi province"></div>
   <table class="kt" id="tab-30"></table>
   <p class="note" id="nt-30a"></p>
   <p class="note" id="nt-30b"></p>
-  <h4 id="t-30b"></h4>
-  <p class="sub">Lombardia, uomini fra 25 e 34 anni: morti in un anno ogni 100.000, per tutte le cause e per Aids. Le cause di morte ISTAT per regione cominciano nel 1990, quelle per provincia solo nel 2003. Gli anni sono allineati al grafico sopra.</p>
-  <div class="lg" id="lg-30b"></div>
-  <div class="ch" id="ch-30b" role="img" aria-label="Linee 1990-2023: uomini lombardi di 25-34 anni morti ogni 100.000 in un anno, per tutte le cause e per Aids"></div>
   <p class="note" id="nt-30c"></p>
   <p class="note" id="nt-30e"></p>
   <p class="note" id="nt-30f"></p>
@@ -279,7 +280,7 @@ function tutto(){
   // a che livello esistono i tassi per causa: Milano se ISTAT li dà, altrimenti Lombardia
   X0=D.mi.st.tum?'mi':'lo';
   highlights();
-  draw(top);draw(eta);draw(lin);draw(trend);draw(sesso);draw(confronto);draw(covid);draw(esterne);draw(trentenni);draw(aids30);
+  draw(top);draw(eta);draw(lin);draw(trend);draw(sesso);draw(confronto);draw(covid);draw(esterne);note30();seg30();draw(trentenni);
   limiti();metodo();file();
   var rt,lw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rt);rt=setTimeout(function(){RD.forEach(function(f){f()})},150)});
 }
@@ -514,8 +515,20 @@ function esterne(){
 }
 
 /* ---------- 8. i trentenni negli anni Novanta: linee lunghe ---------- */
-var PR30=['Torino','Genova','Bologna','Firenze','Roma','Napoli'];
+var PR30=['Torino','Genova','Bologna','Firenze','Roma','Napoli'],V30='mi';
+var SUB30={mi:'Uomini: su 1.000 che compiono 30 anni, quanti muoiono prima di compierne 35, anno per anno. Milano è la provincia, che nei dati comincia nel 1992 e fino al 2009 comprende anche Monza e Brianza; la Lombardia e l’Italia partono dal 1974.',
+  lo:'Lombardia, uomini fra 25 e 34 anni: morti in un anno ogni 100.000, per tutte le cause e per Aids. Le cause di morte ISTAT per regione cominciano nel 1990, quelle per provincia solo nel 2003. Gli anni sono allineati all’altra vista: la linea del 1996 è nello stesso punto.'};
+var CODA30=' Casi di Aids: Istituto superiore di sanità; terapie: Organizzazione mondiale della sanità; overdose: Direzione centrale per i servizi antidroga e Relazione al Parlamento 1999 (fonti in fondo).';
+function seg30(){
+  var bb=[].slice.call(document.querySelectorAll('#seg-30 button'));
+  bb.forEach(function(b){b.addEventListener('click',function(){
+    if(V30===b.getAttribute('data-v'))return;
+    V30=b.getAttribute('data-v');bb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});trentenni();
+  })});
+}
 function trentenni(){
+  $('s-30').textContent=SUB30[V30];
+  if(V30==='lo'){aids30();return}
   var S=TR.serie,N=TR.n,I=TR.iss,M=I.morti_aids_italia,yrs=TR.anni,n=yrs.length,box=$('ch-30'),W=width('ch-30'),H=330,m={l:30,r:40,t:40,b:24};
   var pw=W-m.l-m.r,ph=H-m.t-m.b,hi=14,Xf=function(i){return m.l+i*pw/(n-1)},Y=function(v){return m.t+ph-v/hi*ph},ai=function(y){return yrs.indexOf(y)};
   $('lg-30').innerHTML='<span><i class="ln" style="background:'+C.mi+'"></i>Provincia di Milano</span><span><i class="ln" style="background:'+C.m2+'"></i>Lombardia</span><span><i class="ln" style="background:'+C.it+'"></i>Italia</span><span><i class="ln" style="background:'+C.light+'"></i>Altre sei grandi province</span>';
@@ -546,31 +559,29 @@ function trentenni(){
     s+='<rect x="'+r1(Xf(i)-pw/(n-1)/2)+'" y="'+m.t+'" width="'+r1(pw/(n-1))+'" height="'+ph+'" fill="transparent"'+tip(h)+'/>';
   }
   box.innerHTML=s+'</svg>';
+  box.setAttribute('aria-label','Linee 1974-2025: uomini morti tra 30 e 34 anni ogni 1.000 trentenni, provincia di Milano, Lombardia, Italia e altre sei grandi province');
   // tabella
   var TY=[1992,1996,1999,2025],t='<thead><tr><th>Uomini, morti prima dei 35 anni ogni 1.000 trentenni</th>'+TY.map(function(y){return '<th>'+y+'</th>'}).join('')+'</tr></thead><tbody>';
   [['Milano','Provincia di Milano',C.mi],['Lombardia','Lombardia',C.m2],['Italia','Italia',C.it]].forEach(function(r){t+='<tr><td>'+sw(r[2])+r[1]+'</td>'+TY.map(function(y){return '<td>'+f1(S[r[0]][ai(y)])+'</td>'}).join('')+'</tr>'});
   $('tab-30').innerHTML=t+'</tbody>';
   // testi
   $('t-30').textContent='Nei primi anni Novanta un trentenne milanese aveva '+f1(N.mi_m9296/N.mi_m2125)+' volte il rischio di oggi di morire prima dei 35 anni';
-  $('nt-30a').innerHTML='Nel 1992 morivano prima dei 35 anni '+f1(N.mi_1992)+' trentenni milanesi su 1.000, in Italia '+f1(N.it_1992)+': a Milano il '+f0((N.mi_1992/N.it_1992-1)*100)+'% in più. Nel 2025 sono '+f1(N.mi_2025)+', in Italia '+f1(N.it_2025)+': a Milano il '+f0((1-N.mi_2025/N.it_2025)*100)+'% in meno, e dal '+N.mi_sotto_it_dal+' Milano è sempre sotto l’Italia. La caduta più forte è fra il 1996 e il 1999, quando in tre anni il valore quasi si dimezza: a Milano da '+f1(N.mi_1996)+' a '+f1(N.mi_1999)+' ('+vp(N.mi_1996,N.mi_1999)+'). La Lombardia, che ha sempre gli stessi confini, mostra anche la salita di prima: da '+f1(N.lo_1987)+' nel 1987 a '+f1(N.lo_picco)+' nel '+N.lo_picco_anno+'.';
-  $('nt-30b').innerHTML='Per le donne i numeri sono più piccoli ma la storia è simile: nel 1992-96 morivano prima dei 35 anni '+f1(N.miF_m9296)+' trentenni milanesi su 1.000 (Italia '+f1(N.itF_m9296)+'), nel 2021-25 '+f1(N.miF_m2125)+' (Italia '+f1(N.itF_m2125)+'). Per gli uomini, contando tutti gli anni dai 25 ai 39, nel 1992 moriva un giovane milanese su '+f0(1000/N.cum_mi_1992)+', nel 2025 uno su '+f0(1000/N.cum_mi_2025)+'.';
-  $('nt-30d').innerHTML='<b>Altre spiegazioni.</b> Una parte del calo è di tutta Italia: nello stesso triennio '+vp(N.it_1996,N.it_1999)+'. E una parte del vantaggio di oggi può dipendere da chi vive a Milano: molti giovani arrivano da fuori per studiare e lavorare, spesso laureati e in buona salute, e abbassano la media.';
   var P=N.prov_m9296_su_it,pg=PR30.filter(function(p){return P[p]>P.Milano});
-  $('src-30').innerHTML='Fonte: primo grafico, ISTAT, Tavole di mortalità (CC BY 4.0), scaricate il 2 dicembre 2026; secondo grafico, ISTAT, Health for All - Italia, versione di giugno 2026 (cause di morte), scaricato il 4 dicembre 2026. In grigio le province di Torino, Genova, Bologna, Firenze, Roma e Napoli: nel 1992-96 '+(pg.length?(pg.length===1?'solo '+pg[0]+' stava':pg.join(', ')+' stavano')+' peggio di Milano':'nessuna stava peggio di Milano')+'. Casi di Aids: Istituto superiore di sanità; terapie: Organizzazione mondiale della sanità; overdose: Direzione centrale per i servizi antidroga e Relazione al Parlamento 1999 (fonti in fondo).';
+  $('src-30').innerHTML='Fonte: ISTAT, Tavole di mortalità (CC BY 4.0), scaricate il 2 dicembre 2026. In grigio le province di Torino, Genova, Bologna, Firenze, Roma e Napoli: nel 1992-96 '+(pg.length?(pg.length===1?'solo '+pg[0]+' stava':pg.join(', ')+' stavano')+' peggio di Milano':'nessuna stava peggio di Milano')+'.'+CODA30;
 }
-/* ---------- 8b. i giovani lombardi: quanto pesava l'Aids ---------- */
+/* ---------- 8b. vista «Le cause in Lombardia»: quanto pesava l'Aids ---------- */
 function art(x){var s=String(x);return (s==='1'||s==='11'||s.charAt(0)==='8')?'l’':'il '}
 function aids30(){
-  var A=AG,N=A.n,I=TR.iss,lo=A.lombardia,ya=A.anni,yrs=TR.anni,n=yrs.length,box=$('ch-30b'),W=width('ch-30b'),H=250,m={l:30,r:40,t:40,b:24};
+  var A=AG,N=A.n,I=TR.iss,lo=A.lombardia,ya=A.anni,yrs=TR.anni,n=yrs.length,box=$('ch-30'),W=width('ch-30'),H=330,m={l:30,r:40,t:40,b:24};
   var pw=W-m.l-m.r,ph=H-m.t-m.b,hi=200,Xf=function(y){return m.l+(y-yrs[0])*pw/(n-1)},Y=function(v){return m.t+ph-v/hi*ph};
   var AF='rgba(0,166,81,.32)';
-  $('lg-30b').innerHTML='<span><i class="ln" style="background:'+C.m2+'"></i>Tutte le cause</span><span><i style="background:'+AF+';border-top:2px solid '+C.m2+'"></i>di cui Aids</span>';
+  $('lg-30').innerHTML='<span><i class="ln" style="background:'+C.m2+'"></i>Tutte le cause</span><span><i style="background:'+AF+';border-top:2px solid '+C.m2+'"></i>di cui Aids</span>';
   var s=svgOpen(W,H);
   [0,50,100,150,200].forEach(function(v){s+=L(m.l,Y(v),W-m.r,Y(v),v?C.grid:C.axis)+T(m.l-6,Y(v)+4,v,{a:'end',c:'m'})});
-  s+=T(0,m.t-26,'ogni 100.000',{c:'m'});
+  s+=T(0,m.t-26,'su 100.000',{c:'m'});
   (W<560?[1990,2010,2023]:[1990,2000,2010,2023]).forEach(function(y){s+=T(Xf(y),m.t+ph+16,y,{a:'middle',c:'m'})});
   var x96=Xf(1996);
-  s+=L(x96,m.t-12,x96,m.t+ph,C.ink2,1,' stroke-dasharray="3 3"')+T(x96+5,m.t-12,'1996',{c:'b'});
+  s+=L(x96,m.t-12,x96,m.t+ph,C.ink2,1,' stroke-dasharray="3 3"')+T(x96+5,m.t-26,'1996',{c:'b'})+T(x96+5,m.t-12,'terapie efficaci contro l’Aids',{c:'m'});
   function pts(v){return v.map(function(a,i){return r1(Xf(ya[i]))+' '+r1(Y(a))})}
   var pa=pts(lo.aids);
   s+='<path d="M'+r1(Xf(ya[0]))+' '+r1(Y(0))+'L'+pa.join('L')+'L'+r1(Xf(last(ya)))+' '+r1(Y(0))+'Z" fill="'+AF+'"/>';
@@ -599,12 +610,28 @@ function aids30(){
   });
   box.innerHTML=s+'</svg>';
   // testi
-  $('t-30b').textContent='Nel '+N.lo_aids_picco_anno+' l’Aids era la causa di '+(N.lo_quota_1995>=45&&N.lo_quota_1995<50?'quasi metà':N.lo_quota_1995+' su 100')+' delle morti dei giovani uomini lombardi';
-  $('nt-30c').innerHTML='<b>Perché? Per la Lombardia una risposta c’è.</b> Le tavole del primo grafico dicono quanti morivano, non di che cosa, e per la provincia le cause di morte ISTAT cominciano solo nel 2003. Per la regione invece ci sono dal 1990 (secondo grafico). Nel 1995 morivano '+f1(N.lo_tot_1995)+' lombardi fra 25 e 34 anni ogni 100.000, e '+f1(N.lo_aids_1995)+' di loro di Aids: '+N.lo_quota_1995+' su 100. Nel 1999 erano '+f1(N.lo_tot_1999)+' ogni 100.000, quelli per Aids '+f1(N.lo_aids_1999)+'. Dei '+f1(N.lo_calo_tot_95_99)+' morti in meno ogni 100.000, '+f1(N.lo_calo_aids_95_99)+' ('+art(N.lo_quota_calo_95_99)+N.lo_quota_calo_95_99+'%) sono morti per Aids in meno; tutte le altre cause insieme scendono poco, da '+f1(N.lo_altre_1995)+' a '+f1(N.lo_altre_1999)+'. In Italia l’Aids pesava meno ('+N.it_quota_1995+' morti su 100 a quell’età nel 1995), ma spiega lo stesso '+art(N.it_quota_calo_95_99)+N.it_quota_calo_95_99+'% del calo. Nel 1996 arrivano le terapie antiretrovirali combinate, che secondo l’Organizzazione mondiale della sanità negli Stati Uniti hanno ridotto del 70% i morti per Aids. E prima del 1996 '+art(f0(I.quota_droghe_iniettive_prima_1996))+f0(I.quota_droghe_iniettive_prima_1996)+'% dei casi di Aids negli adulti italiani era legato alle droghe iniettate (Istituto superiore di sanità).';
-  $('nt-30e').innerHTML='<b>E le overdose?</b> Stanno dentro «tutte le cause» e da sole non si vedono. Le conta la Direzione centrale per i servizi antidroga, cioè le forze di polizia, ma nei rapporti che si trovano online il dato per regione comincia nel 2005: per gli anni Novanta c’è solo il totale italiano, '+f0(N.dcsa_it_1998)+' morti nel 1998 e '+f0(N.dcsa_it_1999)+' nel 1999, contro '+f0(N.dcsa_it_2024)+' nel 2024 ('+f0(N.dcsa_lo_2024)+' in Lombardia). Sono solo i casi passati dalla polizia, con regole cambiate nel tempo: non si possono mettere sulla stessa linea dei dati ISTAT. Nelle schede di morte ISTAT la «dipendenza da droghe» ha una voce sua dal 2003, ma nel 2007 in Italia scende da '+f0(N.it_drog_2006)+' a '+f0(N.it_drog_2007)+' morti mentre gli «avvelenamenti accidentali» salgono da '+f0(N.it_avv_2006)+' a '+f0(N.it_avv_2007)+': quasi certamente un cambio nel modo di classificare. Anche quella serie non regge un confronto lungo.';
-  $('nt-30f').innerHTML='<b>E Milano?</b> Nella provincia di Milano c’era circa metà dei casi di Aids della Lombardia: '+f0(N.iss_casi_mi_2007)+' su '+f0(N.iss_casi_lo_2007)+' dall’inizio dell’epidemia al 2007, secondo l’Istituto superiore di sanità. Quando arrivano le cause di morte per provincia, nel 2003, il peggio è passato: i morti per Aids della provincia (fino al 2009 con Monza e Brianza) scendono da '+f0(N.mi_aids_2003)+' nel 2003 a '+f0(N.mi_aids_2023)+' nel 2023, e fra gli uomini di 25-44 anni da '+f0(N.mi_aids_m2544_2003)+' a '+f0(N.mi_aids_m2544_2023)+'. È probabile che a Milano sia andata come in Lombardia, ma per gli anni Novanta non si può misurare: per la provincia resta un’ipotesi. E che i morti per Aids crollino proprio quando arrivano le terapie rende le terapie la spiegazione più probabile, non una spiegazione dimostrata da questi dati.';
+  box.setAttribute('aria-label','Linee 1990-2023: uomini lombardi di 25-34 anni morti ogni 100.000 in un anno, per tutte le cause e per Aids');
+  var TY=[1990,1995,1999,2023],t='<thead><tr><th>Lombardia, uomini di 25-34 anni, morti ogni 100.000</th>'+TY.map(function(y){return '<th>'+y+'</th>'}).join('')+'</tr></thead><tbody>';
+  [['Tutte le cause',lo.tutte],['Aids',lo.aids]].forEach(function(r){t+='<tr><td>'+r[0]+'</td>'+TY.map(function(y){return '<td>'+f1(r[1][ya.indexOf(y)])+'</td>'}).join('')+'</tr>'});
+  t+='<tr><td>Aids su 100 morti</td>'+TY.map(function(y){var i=ya.indexOf(y);return '<td>'+f0(lo.aids[i]/lo.tutte[i]*100)+'</td>'}).join('')+'</tr>';
+  $('tab-30').innerHTML=t+'</tbody>';
+  $('src-30').innerHTML='Fonte: ISTAT, Health for All - Italia, versione di giugno 2026 (indagine sulle cause di morte, CC BY 4.0), scaricato il 4 dicembre 2026. Aids = codice 279.1 della classificazione ICD-9 fino al 2002, B20-B24 della ICD-10 dal 2003.'+CODA30;
+  $('t-30').textContent='Nel '+N.lo_aids_picco_anno+' l’Aids era la causa di '+(N.lo_quota_1995>=45&&N.lo_quota_1995<50?'quasi metà':N.lo_quota_1995+' su 100')+' delle morti dei giovani uomini lombardi';
 }
 
+
+/* note del capitolo dei trentenni: uguali nelle due viste */
+function note30(){
+  var N=TR.n,I=TR.iss;
+  $('nt-30a').innerHTML='Nel 1992 morivano prima dei 35 anni '+f1(N.mi_1992)+' trentenni milanesi su 1.000, in Italia '+f1(N.it_1992)+': a Milano il '+f0((N.mi_1992/N.it_1992-1)*100)+'% in più. Nel 2025 sono '+f1(N.mi_2025)+', in Italia '+f1(N.it_2025)+': a Milano il '+f0((1-N.mi_2025/N.it_2025)*100)+'% in meno, e dal '+N.mi_sotto_it_dal+' Milano è sempre sotto l’Italia. La caduta più forte è fra il 1996 e il 1999, quando in tre anni il valore quasi si dimezza: a Milano da '+f1(N.mi_1996)+' a '+f1(N.mi_1999)+' ('+vp(N.mi_1996,N.mi_1999)+'). La Lombardia, che ha sempre gli stessi confini, mostra anche la salita di prima: da '+f1(N.lo_1987)+' nel 1987 a '+f1(N.lo_picco)+' nel '+N.lo_picco_anno+'.';
+  $('nt-30b').innerHTML='Per le donne i numeri sono più piccoli ma la storia è simile: nel 1992-96 morivano prima dei 35 anni '+f1(N.miF_m9296)+' trentenni milanesi su 1.000 (Italia '+f1(N.itF_m9296)+'), nel 2021-25 '+f1(N.miF_m2125)+' (Italia '+f1(N.itF_m2125)+'). Per gli uomini, contando tutti gli anni dai 25 ai 39, nel 1992 moriva un giovane milanese su '+f0(1000/N.cum_mi_1992)+', nel 2025 uno su '+f0(1000/N.cum_mi_2025)+'.';
+  N=AG.n;
+  $('nt-30c').innerHTML='<b>Perché? Per la Lombardia una risposta c’è.</b> Le tavole della vista «I trentenni a Milano» dicono quanti morivano, non di che cosa, e per la provincia le cause di morte ISTAT cominciano solo nel 2003. Per la regione invece ci sono dal 1990 (vista «Le cause in Lombardia»). Nel 1995 morivano '+f1(N.lo_tot_1995)+' lombardi fra 25 e 34 anni ogni 100.000, e '+f1(N.lo_aids_1995)+' di loro di Aids: '+N.lo_quota_1995+' su 100. Nel 1999 erano '+f1(N.lo_tot_1999)+' ogni 100.000, quelli per Aids '+f1(N.lo_aids_1999)+'. Dei '+f1(N.lo_calo_tot_95_99)+' morti in meno ogni 100.000, '+f1(N.lo_calo_aids_95_99)+' ('+art(N.lo_quota_calo_95_99)+N.lo_quota_calo_95_99+'%) sono morti per Aids in meno; tutte le altre cause insieme scendono poco, da '+f1(N.lo_altre_1995)+' a '+f1(N.lo_altre_1999)+'. In Italia l’Aids pesava meno ('+N.it_quota_1995+' morti su 100 a quell’età nel 1995), ma spiega lo stesso '+art(N.it_quota_calo_95_99)+N.it_quota_calo_95_99+'% del calo. Nel 1996 arrivano le terapie antiretrovirali combinate, che secondo l’Organizzazione mondiale della sanità negli Stati Uniti hanno ridotto del 70% i morti per Aids. E prima del 1996 '+art(f0(I.quota_droghe_iniettive_prima_1996))+f0(I.quota_droghe_iniettive_prima_1996)+'% dei casi di Aids negli adulti italiani era legato alle droghe iniettate (Istituto superiore di sanità).';
+  $('nt-30e').innerHTML='<b>E le overdose?</b> Stanno dentro «tutte le cause» e da sole non si vedono. Le conta la Direzione centrale per i servizi antidroga, cioè le forze di polizia, ma nei rapporti che si trovano online il dato per regione comincia nel 2005: per gli anni Novanta c’è solo il totale italiano, '+f0(N.dcsa_it_1998)+' morti nel 1998 e '+f0(N.dcsa_it_1999)+' nel 1999, contro '+f0(N.dcsa_it_2024)+' nel 2024 ('+f0(N.dcsa_lo_2024)+' in Lombardia). Sono solo i casi passati dalla polizia, con regole cambiate nel tempo: non si possono mettere sulla stessa linea dei dati ISTAT. Nelle schede di morte ISTAT la «dipendenza da droghe» ha una voce sua dal 2003, ma nel 2007 in Italia scende da '+f0(N.it_drog_2006)+' a '+f0(N.it_drog_2007)+' morti mentre gli «avvelenamenti accidentali» salgono da '+f0(N.it_avv_2006)+' a '+f0(N.it_avv_2007)+': quasi certamente un cambio nel modo di classificare. Anche quella serie non regge un confronto lungo.';
+  $('nt-30f').innerHTML='<b>E Milano?</b> Nella provincia di Milano c’era circa metà dei casi di Aids della Lombardia: '+f0(N.iss_casi_mi_2007)+' su '+f0(N.iss_casi_lo_2007)+' dall’inizio dell’epidemia al 2007, secondo l’Istituto superiore di sanità. Quando arrivano le cause di morte per provincia, nel 2003, il peggio è passato: i morti per Aids della provincia (fino al 2009 con Monza e Brianza) scendono da '+f0(N.mi_aids_2003)+' nel 2003 a '+f0(N.mi_aids_2023)+' nel 2023, e fra gli uomini di 25-44 anni da '+f0(N.mi_aids_m2544_2003)+' a '+f0(N.mi_aids_m2544_2023)+'. È probabile che a Milano sia andata come in Lombardia, ma per gli anni Novanta non si può misurare: per la provincia resta un’ipotesi. E che i morti per Aids crollino proprio quando arrivano le terapie rende le terapie la spiegazione più probabile, non una spiegazione dimostrata da questi dati.';
+  N=TR.n;
+  $('nt-30d').innerHTML='<b>Altre spiegazioni.</b> Una parte del calo è di tutta Italia: nello stesso triennio '+vp(N.it_1996,N.it_1999)+'. E una parte del vantaggio di oggi può dipendere da chi vive a Milano: molti giovani arrivano da fuori per studiare e lavorare, spesso laureati e in buona salute, e abbassano la media.';
+}
 
 /* ---------- in fondo ---------- */
 function limiti(){
@@ -621,11 +648,11 @@ function limiti(){
   L.push('<b>Gli anni 2020-2022 sono eccezionali</b> e spostano le medie: i confronti più utili sono tra il 2010-2019 e il 2023.');
   var N=TR.n;
   var AN=AG.n,AC=AG.controlli;
-  L.push('<b>Per i trentenni i dati dicono quanti, non perché.</b> Il primo grafico sui trentenni usa le tavole di mortalità ISTAT, che dicono quanti muoiono a ogni età ma non di che cosa. Le cause di morte per provincia cominciano nel 2003: per gli anni Novanta il peso dell’Aids si misura solo per la Lombardia, non per Milano.');
-  L.push('<b>I due grafici sui trentenni non misurano la stessa cosa.</b> Il primo è una probabilità (su 1.000 uomini che compiono 30 anni, quanti muoiono prima dei 35); il secondo è un tasso (morti in un anno ogni 100.000 uomini di 25-34 anni), perché le cause ISTAT per regione usano classi di dieci anni. Si possono confrontare gli andamenti e le date, non i numeri.');
-  L.push('<b>La Lombardia non è la provincia di Milano.</b> Nel secondo grafico la provincia pesa molto (circa metà dei casi di Aids della regione) ma non da sola: la regione ha circa 9-10 milioni di abitanti.');
+  L.push('<b>Per i trentenni i dati dicono quanti, non perché.</b> La vista «I trentenni a Milano» usa le tavole di mortalità ISTAT, che dicono quanti muoiono a ogni età ma non di che cosa. Le cause di morte per provincia cominciano nel 2003: per gli anni Novanta il peso dell’Aids si misura solo per la Lombardia, non per Milano.');
+  L.push('<b>Le due viste sui trentenni non misurano la stessa cosa.</b> «I trentenni a Milano» è una probabilità (su 1.000 uomini che compiono 30 anni, quanti muoiono prima dei 35); «Le cause in Lombardia» è un tasso (morti in un anno ogni 100.000 uomini di 25-34 anni), perché le cause ISTAT per regione usano classi di dieci anni. Si possono confrontare gli andamenti e le date, non i numeri.');
+  L.push('<b>La Lombardia non è la provincia di Milano.</b> Nella vista «Le cause in Lombardia» la provincia pesa molto (circa metà dei casi di Aids della regione) ma non da sola: la regione ha circa 9-10 milioni di abitanti.');
   L.push('<b>Nel 2003 cambia la classificazione delle cause.</b> Fino al 2002 ISTAT usa l’ICD-9 (Aids = codice 279.1), dal 2003 l’ICD-10 (B20-B24); dal 1992 la codifica è automatica. Sono piccoli scalini nella serie, non cambiano la forma del crollo.');
-  L.push('<b>Due versioni degli stessi dati ISTAT.</b> I tassi del secondo grafico vengono dalla banca dati Health for All, che ISTAT aggiorna anche all’indietro; per i morti per Aids degli uomini 2003-2023 differisce dalle tavole delle cause di morte usate nel resto della pagina fino al '+f1(Math.max(AC.scarto_hfa_cmorte_pct.ITC4,AC.scarto_hfa_cmorte_pct.IT))+'% in un anno.');
+  L.push('<b>Due versioni degli stessi dati ISTAT.</b> I tassi della vista «Le cause in Lombardia» vengono dalla banca dati Health for All, che ISTAT aggiorna anche all’indietro; per i morti per Aids degli uomini 2003-2023 differisce dalle tavole delle cause di morte usate nel resto della pagina fino al '+f1(Math.max(AC.scarto_hfa_cmorte_pct.ITC4,AC.scarto_hfa_cmorte_pct.IT))+'% in un anno.');
   L.push('<b>Le overdose della polizia non sono dati sanitari.</b> La Direzione centrale per i servizi antidroga conta solo le morti attribuite direttamente a una droga e passate dalle forze di polizia; dal 1997 i casi sono incrociati con i tossicologi forensi e le regole sono cambiate più volte. I suoi numeri non si sommano e non si confrontano con quelli ISTAT, e per regione negli anni Novanta non li abbiamo trovati.');
   L.push('<b>Nelle tavole di mortalità, fino al 2009 la provincia comprende Monza e Brianza.</b> La «provincia di Milano» del '+TR.anni[TR.serie.Milano.findIndex(function(v){return v!=null})]+'-2009 è più grande di quella di oggi. Per controllo c’è la Lombardia, che ha sempre gli stessi confini e mostra la stessa salita e lo stesso crollo. Quando Monza esce la linea di Milano non fa salti: il suo rapporto con la Lombardia passa da '+f2(N.monza.rapporto_2005_2008)+' (media 2005-2008) a '+f2(N.monza.rapporto_2010_2013)+' (2010-2013), e da un anno all’altro si muove in media di '+f2(N.monza.sbalzo_annuo_medio)+'.');
   L.push('<b>I primi anni della provincia sono molto regolari.</b> Fra il 1992 e il 1996 il valore di Milano cambia in media del '+f1(N.var_annua_mi_1992_1996)+'% l’anno, quello della Lombardia del '+f1(N.var_annua_lo_1992_1996)+'%: forse quei valori sono calcolati su più anni insieme. Il livello degli anni Novanta è solido, il singolo anno meno.');
