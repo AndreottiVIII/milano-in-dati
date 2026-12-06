@@ -137,6 +137,7 @@
     { path: 'bici/', label: 'BikeMi e bici' },
     { path: 'medici-farmacie/', label: 'Medici e farmacie' },
     { path: 'consiglio/', label: 'Consiglio comunale' },
+    { path: 'aula/', label: "Chi c'è in aula a Palazzo Marino" },
     { path: 'verde/', label: 'Parchi e verde' },
     { path: 'sport/', label: 'Impianti sportivi' },
     { path: 'violenza-donne/', label: 'Violenza contro le donne' },

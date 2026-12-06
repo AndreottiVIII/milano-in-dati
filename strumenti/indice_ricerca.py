@@ -227,7 +227,86 @@ def parole_chiave(testo_titoli, testo_corpo, termini, escluse):
     return out
 
 
-def pagina(p, temi):
+# ---- Parole del testo (aggiunte il 4/12/2026, revisione: "cocaina", "falda", "mutuo", "smog" non trovavano niente).
+# Oltre a titoli, sigle e nomi propri, ogni capitolo prende le parole "da cercare" del suo testo: quelle che tornano
+# spesso nel capitolo o che compaiono in poche pagine del sito (cosi' "cocaina" porta alle fogne, "mese" no).
+# Molto testo delle pagine sta nel JavaScript (note, sottotitoli, numeri in alto): le frasi scritte nel codice
+# (stringhe con almeno quattro parole e una parolina italiana) danno le parole della pagina, non dei capitoli.
+COMUNI = set('''
+ essere avere fare dire potere dovere volere andare stare venire dare sapere vedere trovare passare restare rimanere
+ diventare arrivare usare contare mettere prendere tenere lasciare portare chiedere sembrare leggere scegliere
+ siamo siete fosse furono sara saranno sarebbe sarebbero abbiamo avevano avuto fatto fatta fatti fatte puo possono
+ potrebbe deve devono dice dicono vuol vuole serve servono resta restano conta contano vale valgono
+ molta poca poche tanta troppo troppi quasi spesso soltanto proprio pure ovvero oppure inoltre quindi dunque percio
+ tuttavia primo primi prime secondo seconda ultimo ultima ultimi ultime nuovo nuova nuovi nuove grande grandi
+ piccolo piccola piccoli piccole alto alta alti alte basso bassa bassi basse lungo lunga lunghi stesse altrove
+ ciascuno ciascuna nessuno nessuna qualche alcuni alcune certo certi certa diversi diverse vari varie intero intera
+ mese mesi giorno giorni settimana settimane ora ore domani anno anni decennio periodo inizio fine metà
+ dato grafici mappe pagine parti tipo tipi caso casi modo modi livello livelli elenco riga righe
+ milanesi citta comuni italia italiana italiano italiani europa
+ euro percento mila milioni milione miliardi miliardo media mediana mediano totale quota quote rispetto confronto
+ aumento calo crescita differenza misura misure indicatore indicatori stima stime circa durante fino
+ colore colori rosso rossa verde blu grigio grigia nero nera chiaro scuro scala sinistra destra alto basso
+ nota note vedi sopra sotto qui sito link apri scarica csv json
+ ogni cui loro suo sua suoi sue nostro nostra quel quei ecc
+ allora appena soprattutto passata passato passati passate mezzo mezza seconde secondi terzo quarta quinto prova scelta
+ basta vale sale guarda entra trovato pensare decisa cambiato cambiata cambia restava messa messe solite solito precisi
+ capitolo capitoli dimostra sappiamo abbiamo mancano manca lettera immagine disegno tabella confrontato confrontando
+ contano peggio meglio sufficiente nessuno nessuna stesso quarto
+'''.split())
+# forme di verbo (gerundi, prime persone plurali, imperfetti, passati remoti): non sono cose da cercare
+RX_VERBO = re.compile(r'(ando|endo|iamo|avano|evano|ivano|ebbe|ebbero|arono|irono|isce|iscono|assero|essero)$')
+RX_PAROLA = re.compile(r'^[a-z][a-z]*$')
+RX_STRINGA = re.compile(r"'((?:[^'\\\n]|\\.){20,})'|\"((?:[^\"\\\n]|\\.){20,})\"|`([^`]{20,})`")
+PAROLINE_IT = {'di', 'il', 'la', 'che', 'per', 'del', 'della', 'dei', 'delle', 'non', 'nel', 'nella', 'sono', 'con', 'una', 'gli', 'le'}
+PER_CAPITOLO, PER_PAGINA = 12, 30  # parole del testo al massimo, per capitolo e per pagina
+SINONIMI = sito.STRUMENTI / 'sinonimi_ricerca.json'
+
+
+def candidate(testo):
+    """Parole del testo che si possono cercare: lettere sole, da 4 in su, non vuote, non avverbi in -mente."""
+    out = []
+    for w in parole(testo):
+        if len(w) < 4 or not RX_PAROLA.match(w) or w in VUOTE or w in COMUNI or w.endswith('mente') or RX_VERBO.search(w):
+            continue
+        out.append(w)
+    return out
+
+
+def frasi_script(soup):
+    """Le frasi scritte dentro gli <script> della pagina (testo per chi legge, non codice)."""
+    out = []
+    for sc in soup.find_all('script'):
+        if sc.get('type') in ('application/ld+json',):
+            continue
+        for m in RX_STRINGA.finditer(sc.string or ''):
+            t = next(g for g in m.groups() if g is not None)
+            t = re.sub(r'<[^>]+>|\$\{[^}]*\}|\\[nt]', ' ', t)
+            ws = t.split()
+            if len(ws) >= 4 and PAROLINE_IT & {w.lower() for w in ws} and not re.search(r'[{};=]|function|return|var ', t):
+                out.append(t)
+    return ' '.join(out)
+
+
+def scegli(conteggio, df, n_pagine, gia, quante, in_titoli=(), minimo=1):
+    """Le parole migliori di un testo: frequenti qui e rare nel sito. Una parola in piu' di un terzo delle pagine
+    non distingue niente e resta fuori; una in 4 pagine o meno entra anche se compare una volta sola."""
+    righe = []
+    for w, tf in conteggio.items():
+        if w in gia:
+            continue
+        d = df.get(w, 1)
+        if d > n_pagine / 3:
+            continue
+        if tf < minimo or (tf < 2 and d > 4 and w not in in_titoli):
+            continue
+        righe.append((-(tf * (1 + __import__('math').log(n_pagine / d))), w))
+    righe.sort()
+    return [w for _, w in righe[:quante]]
+
+
+def leggi_pagina(p, temi):
+    """Prima passata: tutto quello che serve di una pagina, senza ancora scegliere le parole del testo."""
     s = sito.leggi(sito.file_pagina(p))
     soup = BeautifulSoup(s, 'lxml')
     info = temi.get(p + '/', {})
@@ -235,7 +314,6 @@ def pagina(p, temi):
     titolo = info.get('label') or (testo_di(h1) if h1 else p)
     desc = info.get('descrizione') or ''
     titoli, numeri = titoli_statici(soup)
-
     # "Parole usate": i termini (<dt>), anche come "TSO" o "Ricovero ordinario"
     termini = []
     par = soup.find('details', id='parole')
@@ -244,36 +322,52 @@ def pagina(p, temi):
             t = testo_di(dt)
             if t and len(t) <= 80:
                 termini.append(t)
+    caps = [] if p in SOLO_TITOLO else capitoli(soup, titoli, numeri)
+    lead = soup.select_one('.lead')
+    testo_alto = (testo_di(lead) if lead else '') + ' ' + ' '.join(titoli.values()) + ' ' + ' '.join(numeri.values())
+    script = '' if p in SOLO_TITOLO else frasi_script(soup)
+    # tutto il testo, per le prove dei sinonimi (la pagina parla davvero di quella cosa?)
+    tutto = norm(soup.get_text(' ') + ' ' + script)
+    return {'p': p, 'info': info, 'titolo': titolo, 'desc': desc, 'titoli': titoli, 'termini': termini, 'caps': caps,
+            'testo_alto': testo_alto, 'script': script, 'tutto': ' '.join(parole(tutto))}
 
+
+def costruisci(r, df, n_pagine, sinonimi):
+    """Seconda passata: la voce dell'indice di una pagina."""
+    from collections import Counter
+    titolo, desc, termini, titoli = r['titolo'], r['desc'], r['termini'], r['titoli']
     tit_pagina = set(utili(titolo + ' ' + desc))
-    out = {'p': p + '/', 't': titolo}
+    out = {'p': r['p'] + '/', 't': titolo}
     if desc:
         out['d'] = desc
-    if info.get('tema'):
-        out['m'] = info['tema']
-
-    caps = [] if p in SOLO_TITOLO else capitoli(soup, titoli, numeri)
-    vc = []
-    tutte_cap = set()
-    for c in caps:
+    if r['info'].get('tema'):
+        out['m'] = r['info']['tema']
+    vc, tutte_cap = [], set()
+    for c in r['caps']:
         ancora = c['id'] or next((a for a in c['ancore'] if a in titoli), '') or (c['ancore'][0] if c['ancore'] else '')
         escl = set(utili(c['titolo'], tieni_vuote=False)) | tit_pagina
         kw = parole_chiave(' '.join(c['titoli']), ' '.join(c['corpo']), termini, escl)
+        conto = Counter(candidate(' '.join(c['corpo']) + ' ' + ' '.join(c['titoli'])))
+        kw += scegli(conto, df, n_pagine, set(kw) | escl, PER_CAPITOLO, in_titoli=set(candidate(' '.join(c['titoli']))))
+        kw += sinonimi.get((r['p'], ancora), [])
         tutte_cap |= set(kw) | set(utili(c['titolo']))
         voce = [ancora, c['titolo']]
         if kw:
-            voce.append(' '.join(kw))
+            voce.append(' '.join(dict.fromkeys(kw)))
         vc.append(voce)
-
-    # parole della pagina: termini di "Parole usate", sigle e nomi propri della frase d'apertura
-    # e del blocco statico, che non stanno gia' in un capitolo
-    lead = soup.select_one('.lead')
-    testo_alto = (testo_di(lead) if lead else '') + ' ' + ' '.join(titoli.values()) + ' ' + ' '.join(numeri.values())
-    kwp = []
-    visto = tit_pagina | tutte_cap
-    for w in utili(' '.join(termini)) + utili(' '.join(sorted(sigle(testo_alto)))) + utili(' '.join(sorted(nomi_propri(testo_alto)))):
-        if w not in visto:
+    # parole della pagina: termini di "Parole usate", sigle e nomi propri della frase d'apertura e del blocco statico,
+    # poi le parole delle frasi scritte nel JavaScript; niente di quello che sta gia' in un capitolo
+    kwp, visto = [], tit_pagina | tutte_cap
+    # nel codice le maiuscole d'inizio frase sono troppe ("Abbiamo", "Contano"): dal codice solo le sigle
+    testo_alto = r['testo_alto']
+    for w in (utili(' '.join(termini)) + utili(' '.join(sorted(sigle(testo_alto + ' ' + r['script']))))
+              + utili(' '.join(sorted(nomi_propri(testo_alto))))):
+        if w not in visto and len(w) > 1:
             visto.add(w)
+            kwp.append(w)
+    kwp += scegli(Counter(candidate(r['script'])), df, n_pagine, visto, PER_PAGINA, minimo=2)
+    for w in sinonimi.get((r['p'], ''), []):
+        if w not in kwp and w not in visto:
             kwp.append(w)
     if kwp:
         out['k'] = ' '.join(kwp)
@@ -282,16 +376,54 @@ def pagina(p, temi):
     return out
 
 
+def leggi_sinonimi(lette):
+    """strumenti/sinonimi_ricerca.json: parole che le pagine non usano ma che la gente cerca ("smog" per Aria).
+    Ogni voce entra SOLO se la pagina contiene la sua "prova" (una parola o frase che dimostra che ne parla):
+    altrimenti si scarta, con un avviso. Restituisce {(pagina, ancora del capitolo o ''): [parole]}."""
+    if not SINONIMI.exists():
+        return {}
+    dati = json.loads(SINONIMI.read_text(encoding='utf-8'))
+    per = {x['p']: x for x in lette}
+    out, scartate = {}, []
+    for v in dati.get('voci', []):
+        p = v['pagina'].strip('/')
+        ancora = v.get('capitolo', '')
+        r = per.get(p)
+        prova = ' '.join(parole(v['prova']))
+        if not r:
+            scartate.append('%s: la pagina %s non esiste' % (v['parole'], p))
+            continue
+        if ancora and not any(c['id'] == ancora or ancora in c['ancore'] for c in r['caps']):
+            scartate.append('%s: in %s non c\'e\' il capitolo #%s' % (v['parole'], p, ancora))
+            continue
+        if ' %s ' % prova not in ' %s ' % r['tutto'] and not re.search(r'\b' + re.escape(prova), r['tutto']):
+            scartate.append('%s: in %s non trovo "%s"' % (v['parole'], p, v['prova']))
+            continue
+        out.setdefault((p, ancora), []).extend(w for w in parole(v['parole']) if w not in VUOTE)
+    for x in scartate:
+        print('sinonimo scartato:', x)
+    return out
+
+
 def main():
     prova = '--prova' in sys.argv
+    uscita = pathlib.Path(sys.argv[sys.argv.index('--uscita') + 1]) if '--uscita' in sys.argv else USCITA
     temi = leggi_temi()
     ordine = {path: i for i, path in enumerate(temi)}
-    voci = []
+    lette = []
     for p in sito.pagine(con_home=False):
         try:
-            voci.append(pagina(p, temi))
+            lette.append(leggi_pagina(p, temi))
         except Exception as e:  # una pagina rotta non ferma l'indice
             print('pagina saltata:', p, e)
+    # in quante pagine compare ogni parola (testo dei capitoli e frasi del codice)
+    df = {}
+    for r in lette:
+        ws = set(candidate(' '.join(' '.join(c['corpo'] + c['titoli']) for c in r['caps']) + ' ' + r['script']))
+        for w in ws:
+            df[w] = df.get(w, 0) + 1
+    sinonimi = leggi_sinonimi(lette)
+    voci = [costruisci(r, df, len(lette), sinonimi) for r in lette]
     voci.sort(key=lambda v: (ordine.get(v['p'], 10_000), v['p']))
     dati = {'v': 1, 'pagine': voci}
     testo = json.dumps(dati, ensure_ascii=False, separators=(',', ':'))
@@ -300,16 +432,17 @@ def main():
     print('indice_ricerca: %d pagine, %d capitoli, %.0f KB' % (len(voci), ncap, peso / 1024))
     if prova:
         for v in voci:
-            if v['p'] in ('ospedali/', 'comunita/'):
+            if v['p'] in ('ospedali/', 'fogne/'):
                 print(json.dumps(v, ensure_ascii=False, indent=1))
         return 0
     if peso > MASSIMO:
         print('ERRORE: l\'indice supera i 2 MB, non lo scrivo.')
         return 1
     if peso > AVVISO:
-        print('Attenzione: l\'indice supera i 300 KB (resta sotto i 2 MB).')
-    if sito.scrivi(USCITA, testo + '\n'):
-        print('scritto', USCITA.relative_to(sito.R))
+        print('ERRORE: l\'indice supera i 300 KB: abbassare PER_CAPITOLO o PER_PAGINA. Non lo scrivo.')
+        return 1
+    if sito.scrivi(uscita, testo + '\n'):
+        print('scritto', uscita)
     else:
         print('invariato')
     return 0
