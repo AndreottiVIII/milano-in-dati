@@ -174,13 +174,16 @@ for r in div:
 dstr = {k: (num(r['quota_stranieri_pct']), None, None) for k, r in div_ids.items()}
 for k in MASTER:
     dstr.setdefault(k, (None, None, 'la pagina non lo mostra: meno di 3.000 residenti o di 500 stranieri'))
-tot_res = sum(num(r['residenti']) for r in div_ids.values())
-tot_str = sum(num(r['stranieri']) for r in div_ids.values())
+# quota della città: la stessa della pagina Le comunità (anagrafe, tutta Milano, ultimo anno), non la somma dei soli quartieri
+# mostrati (che lascia fuori i quartieri piccoli e dava 21,0 invece di 21,1)
+_cit = json.load(open(os.path.join(DOCS, 'comunita', 'data', 'cittadinanze.json'), encoding='utf-8'))
+assert _cit['anni'][-1] == 2025, _cit['anni'][-1]
+q_str_citta = round(100 * _cit['citta']['stranieri'][-1] / _cit['citta']['totale'][-1], 1)
 add('stranieri', 'Chi ci abita', 'Residenti con cittadinanza non italiana', 'comunita', 'comunita/data/diversita_nil.csv', 'quota_stranieri_pct', 2025,
-    '%', 'pct', round(100 * tot_str / tot_res, 1), dstr,
+    '%', 'pct', q_str_citta, dstr,
     alto='più residenti con cittadinanza non italiana', basso='meno residenti con cittadinanza non italiana', evid=True,
     nota='Cittadinanza, non origine: chi ha preso la cittadinanza italiana conta come italiano. Registro del Comune.',
-    origine_citta='calcolato: somma dei campi stranieri / somma dei campi residenti dei quartieri presenti in comunita/data/diversita_nil.csv (anno 2025)')
+    origine_citta='comunita/data/cittadinanze.json, citta.stranieri / citta.totale, anno 2025 (lo stesso numero della pagina Le comunità)')
 prima = {}
 for k, r in div_ids.items():
     prima[k] = (r['prima_cittadinanza'], None, None, {'s': num(r['quota_prima_su_stranieri_pct'])})
