@@ -2,9 +2,10 @@
    e l'elenco di tutte le sezioni. Nessuna dipendenza.
    Ogni pagina lo carica con:  <script src="../menu.js" defer></script>  (sulla home: menu.js).
 
-   >>> QUANDO SI AGGIUNGE (O SI RINOMINA) UNA SEZIONE: aggiornare l'elenco SEZIONI qui sotto,
-   >>> nello stesso ordine e con le stesse etichette dell'elenco numerato di docs/index.html.
-   >>> Vedi strumenti/MENU_README.md. */
+   >>> QUANDO SI AGGIUNGE (O SI RINOMINA) UNA PAGINA: si scrive solo in docs/temi.json, poi si lancia
+   >>> python -I -X utf8 strumenti/pagine.py, che riscrive TEMI e SEZIONI qui sotto e l'elenco di tutte le pagine.
+   >>> Vedi strumenti/MENU_README.md.
+   Versione di prova: se questo file si chiama menu-v3.js (o menu-vN.js), legge indice_ricerca-v3.json se c'è. */
 (function () {
   'use strict';
 
@@ -37,150 +38,166 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avviaArticoli); else avviaArticoli();
 
-  // path = cartella della sezione, relativa a docs/ (con la barra finale)
-  var SEZIONI = [
-    { path: 'temperature/',       label: 'Temperature' },
-    { path: 'vie/',               label: 'Donne nelle vie' },
-    { path: 'beni-culturali/',    label: 'Beni culturali' },
-    { path: 'elezioni/',          label: 'Elezioni' },
-    { path: 'aria/',              label: 'Aria' },
-    { path: 'area-c/',            label: 'Area C' },
-    { path: 'bici-auto-mezzi/',   label: 'Bici, auto o mezzi' },
-    { path: 'scala/',             label: 'La Scala' },
-    { path: 'citta-15-minuti/',   label: 'La città dei 15 minuti' },
-    { path: 'violenza-politica/', label: 'Violenza politica' },
-    { path: 'milano-raccontata/', label: 'Milano raccontata' },
-    { path: 'neve-e-nebbia/',     label: 'Neve e nebbia' },
-    { path: 'derby/',             label: 'Il derby' },
-    { path: 'nomi-fermate/',      label: 'Nomi delle fermate' },
-    { path: 'cinema-spariti/',    label: 'Cinema spariti' },
-    { path: 'acqua-del-sindaco/', label: 'Acqua del sindaco' },
-    { path: 'fogne/', label: 'Acqua e fogne' },
-    { path: 'censimenti/',       label: 'Censimenti' },
-    { path: 'prezzi-case/',      label: 'Prezzi delle case' },
-    { path: 'bilancio-comune/',  label: 'Bilancio del Comune' },
-    { path: 'spesa-sociale/', label: 'La spesa sociale del Comune' },
-    { path: 'appalti/',          label: 'Appalti pubblici' },
-    { path: 'affitti-brevi/',    label: 'Affitti brevi' },
-    { path: 'case-servizi-reddito/', label: 'Servizi e prezzi delle case' },
-    { path: 'alberi/',           label: 'Alberi della città' },
-    { path: 'cani/',             label: 'Cani di Milano' },
-    { path: 'morti/',            label: 'Morti giorno per giorno' },
-    { path: 'matrimoni/',        label: 'Matrimoni e separazioni' },
-    { path: 'biblioteche/',      label: 'Biblioteche' },
-    { path: 'redditi/',          label: 'Redditi dal 2000' },
-    { path: 'scuole/',           label: 'Scuole' },
-    { path: 'pioggia/',          label: 'Quanto piove' },
-    { path: 'caldo/',            label: 'Isola di calore' },
-    { path: 'costo-vita/',       label: 'Quanto costa vivere' },
-    { path: 'metro/',            label: 'Il metrò' },
-    { path: 'ristoranti/',       label: 'Cosa si mangia' },
-    { path: 'turisti/',          label: 'Turisti' },
-    { path: 'pietre-inciampo/',  label: "Pietre d'inciampo" },
-    { path: 'luoghi-cercati/',   label: 'Luoghi più cercati' },
-    { path: 'scuole-domani/', label: 'Scuole di domani' },
-    { path: 'quartieri-che-cambiano/', label: 'Quartieri che cambiano' },
-    { path: 'pollini/', label: 'Pollini' },
-    { path: 'case-popolari/', label: 'Case popolari vuote' },
-    { path: 'beni-confiscati/', label: 'Beni confiscati' },
-    { path: 'voto-reddito/', label: 'Voto e reddito' },
-    { path: 'antenne/', label: 'Antenne dei cellulari' },
-    { path: 'costruzioni/', label: 'Dove si costruisce' },
-    { path: 'arrivi-partenze/', label: 'Chi arriva e chi lascia' },
-    { path: 'comunita/', label: 'Le comunità' },
-    { path: 'eta/', label: 'Età e centenari' },
-    { path: 'benessere/', label: 'Benessere ISTAT' },
-    { path: 'come-stanno/', label: 'Come stanno i milanesi' },
-    { path: 'statue/', label: 'Statue e monumenti' },
-    { path: 'incroci/', label: 'Incroci e incidenti' },
-    { path: 'amministratori/', label: 'Chi governa Milano' },
-    { path: 'botteghe/', label: 'Botteghe storiche' },
-    { path: 'suolo/', label: 'Quanto suolo si consuma' },
-    { path: 'pendolari/', label: 'Pendolari' },
-    { path: 'reati/', label: 'Reati denunciati' },
-    { path: 'dati-importanti/', label: 'Milano nei dati più importanti' },
-    { path: 'il-sito/', label: 'Il sito: numeri e autore' },
-    { path: 'quartiere/', label: 'Il tuo quartiere' },
-    { path: 'permettersi/', label: 'Chi può permettersi dove' },
-    { path: 'viaggio-linea/', label: 'Un viaggio in tram' },
-    { path: 'speranza-vita/', label: 'Quanto si vive' },
-    { path: 'case-vuote/', label: 'Case senza residenti' },
-    { path: 'fondi-quartieri/', label: 'Soldi per i quartieri popolari' },
-    { path: 'quartiere-ideale/', label: 'Il mio quartiere ideale' },
-    { path: 'divisa/', label: 'Quanto è divisa Milano' },
-    { path: 'sfratti/', label: 'Gli sfratti' },
-    { path: 'lavoro/', label: 'Il lavoro per quartiere' },
-    { path: 'rigenerazione/', label: 'Progetti di rigenerazione' },
-    { path: 'rifiuti/', label: 'Rifiuti e differenziata' },
-    { path: 'poverta-educativa/', label: 'Povertà educativa' },
-    { path: 'parcheggi/', label: 'Parcheggi' },
-    { path: 'targhe/', label: 'Lapidi e targhe' },
-    { path: 'palazzi/', label: 'Età dei palazzi' },
-    { path: 'eta-palazzi/', label: "L'età di ogni palazzo" },
-    { path: 'reati-citta/', label: 'Reati e sicurezza in città' },
-    { path: 'omicidi/', label: 'Gli omicidi' },
-    { path: 'il-tuo-giorno/', label: 'Il tuo giorno a Milano' },
-    { path: 'milano-trema/', label: 'Quante volte Milano ha tremato' },
-    { path: 'indovina-quartiere/', label: 'Indovina il quartiere' },
-    { path: 'attesa-fermata/', label: 'Quanto aspetti alla fermata' },
-    { path: 'chilometri-duomo/', label: 'Milano per chilometri dal Duomo' },
-    { path: 'storia-centro/', label: 'Il centro cambia' },
-    { path: 'storia-case/', label: 'Le case vuote' },
-    { path: 'anno-covid/', label: 'L’anno del Covid' },
-    { path: 'nascite/', label: 'Nascite e mamme' },
-    { path: 'tribunale/', label: 'Il tribunale di Milano' },
-    { path: 'auto/', label: 'Le auto dei milanesi' },
-    { path: 'taxi/', label: 'Taxi e NCC' },
-    { path: 'carceri/', label: 'Le carceri di Milano' },
-    { path: 'musei/', label: 'Musei' },
-    { path: 'aeroporti/', label: 'Aeroporti' },
-    { path: 'bici/', label: 'BikeMi e bici' },
-    { path: 'medici-farmacie/', label: 'Medici e farmacie' },
-    { path: 'consiglio/', label: 'Consiglio comunale' },
-    { path: 'aula/', label: "Chi c'è in aula a Palazzo Marino" },
-    { path: 'verde/', label: 'Parchi e verde' },
-    { path: 'sport/', label: 'Impianti sportivi' },
-    { path: 'violenza-donne/', label: 'Violenza contro le donne' },
-    { path: 'terzo-settore/', label: 'Associazioni e terzo settore' },
-    { path: 'cinque-per-mille/', label: 'Dove va il 5 per mille' },
-    { path: 'imprese/', label: 'Imprese che nascono e muoiono' },
-    { path: 'elenco/', label: 'Elenco di tutte le pagine' },
-    { path: 'fonti/', label: 'Fonti e metodo' },
-    { path: 'oltre-il-reddito/', label: 'Oltre il reddito' },
-    { path: 'hinterland/', label: 'Hinterland' },
-    { path: 'telefoni-pubblici/', label: 'Telefoni pubblici' },
-    { path: 'tasse/', label: 'Tasse' },
-    { path: 'vibrazioni/', label: 'Il respiro di Milano' },
-    { path: 'consumi/', label: 'Quanta corrente, quanta acqua' },
-    { path: 'universita/', label: 'Università' },
-    { path: 'fuori-sede/', label: 'Fuori sede' },
-    { path: 'ospedali/', label: 'Ospedali' },
-    { path: 'ivg/', label: 'Interruzioni di gravidanza' },
-    { path: 'catasto/', label: 'Il catasto' },
-    { path: 'il-tuo-anno/', label: 'Il tuo anno' },
-    { path: 'proverbi/', label: 'I proverbi alla prova' },
-    { path: 'economia/', label: 'Milano in Italia e in Europa' },
-    { path: 'occupazione/', label: 'Il lavoro che c’è' },
-    { path: 'olimpiadi/', label: 'Le Olimpiadi, a cose fatte' },
-    { path: 'case-energia/', label: 'Quanto consumano le case' },
-    { path: 'negozi/', label: 'I negozi di Milano' },
-    { path: 'voli/', label: 'Dove si vola da Milano' },
-    { path: 'altezze/', label: 'Quanto è alta Milano' },
-    { path: 'velocita/', label: 'Quanto vanno veloci tram e bus' },
-    { path: 'sharing/', label: 'Monopattini, scooter e auto in condivisione' },
-    { path: 'senza-dimora/', label: 'Senza dimora' },
-    { path: 'anziani/', label: 'Chi si prende cura degli anziani' },
-    { path: 'quiz/', label: 'Quante ne sai di Milano?' },
-    { path: 'milanese/', label: 'Il milanese' },
-    { path: 'peste/', label: 'La peste del 1630' },
-    { path: 'stazioni/', label: 'I treni e le stazioni' },
-    { path: 'bombardamenti/', label: 'Agosto 1943: la Milano bombardata' },
-    { path: 'ambrogini/', label: 'Tutti gli Ambrogini' },
-    { path: 'rumore/', label: 'Il rumore di Milano' },
-    { path: 'cause-morte/', label: 'Di cosa si muore a Milano' },
-    { path: 'infortuni/', label: 'Chi si fa male al lavoro' },
-    { path: 'dopo-il-2019/', label: 'Milano dopo il 2019' }
+  /*pagine*/
+  // GENERATO da strumenti/pagine.py a partire da docs/temi.json: non modificare a mano (si riscrive da solo).
+  // path = cartella della pagina, relativa a docs/ (con la barra finale); tema = id in TEMI; d = descrizione
+  var TEMI = [
+    { id: 'clima', nome: 'Clima e ambiente', colore: '#E30613', testo: '#fff' },
+    { id: 'casa', nome: 'Casa', colore: '#F58220', testo: '#000' },
+    { id: 'persone', nome: 'Persone', colore: '#00A651', testo: '#fff' },
+    { id: 'soldi', nome: 'Soldi e lavoro', colore: '#00A19A', testo: '#fff' },
+    { id: 'muoversi', nome: 'Muoversi', colore: '#FFD500', testo: '#000' },
+    { id: 'servizi', nome: 'Servizi', colore: '#0072BC', testo: '#fff' },
+    { id: 'sicurezza', nome: 'Sicurezza e giustizia', colore: '#E6007E', testo: '#fff' },
+    { id: 'cultura', nome: 'Cultura e memoria', colore: '#7B3FA0', testo: '#fff' },
+    { id: 'politica', nome: 'Politica', colore: '#8C5A32', testo: '#fff' },
+    { id: 'strumenti', nome: 'Strumenti', colore: '#000000', testo: '#fff' },
+    { id: 'guide', nome: 'Riepiloghi e guide', colore: '#5f6673', testo: '#fff', fuori: true }
   ];
+  var SEZIONI = [
+    { path: 'acqua-del-sindaco/', label: 'Acqua del sindaco', tema: 'clima', d: 'com\'è l\'acqua del rubinetto nella tua zona' },
+    { path: 'fogne/', label: 'Acqua e fogne', tema: 'clima', d: 'dove va l’acqua che scarichi: depuratori, fiumi, piene del Seveso e quanto si paga' },
+    { path: 'alberi/', label: 'Alberi della città', tema: 'clima', d: 'gli alberi del Comune quartiere per quartiere' },
+    { path: 'aria/', label: 'Aria', tema: 'clima', d: 'le centraline di Milano, inquinante per inquinante' },
+    { path: 'neve-e-nebbia/', label: 'Neve e nebbia', tema: 'clima', d: 'quanti giorni di neve e di nebbia dagli anni Cinquanta' },
+    { path: 'verde/', label: 'Parchi e verde', tema: 'clima', d: 'quanto verde pubblico ha ogni quartiere e quanto è lontano' },
+    { path: 'pollini/', label: 'Pollini', tema: 'clima', d: 'le stagioni delle allergie nella pianura attorno a Milano' },
+    { path: 'proverbi/', label: 'I proverbi alla prova', tema: 'clima', d: 'merla, San Martino, Natale e Pasqua contro 263 anni di temperature' },
+    { path: 'consumi/', label: 'Quanta corrente, quanta acqua', tema: 'clima', d: 'la corrente di Milano giorno per giorno, il caldo e l’acqua' },
+    { path: 'milano-trema/', label: 'Quante volte Milano ha tremato', tema: 'clima', d: 'i terremoti sentiti in città dal 1065 al 2016' },
+    { path: 'pioggia/', label: 'Quanto piove', tema: 'clima', d: 'la pioggia a Milano dal 1858, i giorni record e i pluviometri che sbagliano' },
+    { path: 'suolo/', label: 'Quanto suolo si consuma', tema: 'clima', d: 'il suolo cementato dal 2006, quartiere per quartiere e nella Città metropolitana' },
+    { path: 'vibrazioni/', label: 'Il respiro di Milano', tema: 'clima', d: 'il sismografo sente il ritmo della città: la notte, il mattino, Ferragosto e il lockdown' },
+    { path: 'rifiuti/', label: 'Rifiuti e differenziata', tema: 'clima', d: 'quanti rifiuti fa Milano, quanto ricicla e quanto costa, dal 2010' },
+    { path: 'rumore/', label: 'Il rumore di Milano', tema: 'clima', d: 'quanti vivono con troppo rumore, di giorno e di notte, e da dove viene' },
+    { path: 'caldo/', label: 'Isola di calore', tema: 'clima', d: 'di notte la città è più calda della campagna, e non tutta allo stesso modo' },
+    { path: 'temperature/', label: 'Temperature', tema: 'clima', d: 'Milano Brera dal 1763 a oggi' },
+    { path: 'affitti-brevi/', label: 'Affitti brevi', tema: 'casa', d: 'quante case vanno ai turisti, dove, e chi le gestisce' },
+    { path: 'case-popolari/', label: 'Case popolari vuote', tema: 'casa', d: 'quante sono, quante sono vuote e perché' },
+    { path: 'case-vuote/', label: 'Case senza residenti', tema: 'casa', d: 'quante case non sono abitate da residenti, e dove' },
+    { path: 'storia-case/', label: 'Le case vuote', tema: 'casa', d: 'una storia in otto passi: case senza residenti, case popolari vuote, affitti brevi, sfratti, case nuove' },
+    { path: 'catasto/', label: 'Il catasto', tema: 'casa', d: 'case signorili, popolari, negozi, uffici e box, e quanto valgono per il catasto' },
+    { path: 'storia-centro/', label: 'Il centro cambia', tema: 'casa', d: 'una storia in nove passi: case senza residenti, affitti brevi, residenti, prezzi, scuole nei primi 2 km dal Duomo' },
+    { path: 'permettersi/', label: 'Chi può permettersi dove', tema: 'casa', d: 'l\'affitto pesa più del 30% dello stipendio netto? Quartiere per quartiere, da soli o in coppia' },
+    { path: 'costruzioni/', label: 'Dove si costruisce', tema: 'casa', d: 'nuovi edifici e abitazioni dal 2014, quartiere per quartiere' },
+    { path: 'palazzi/', label: 'Età dei palazzi', tema: 'casa', d: 'quando sono state costruite le case, quartiere per quartiere' },
+    { path: 'eta-palazzi/', label: 'L’età di ogni palazzo', tema: 'casa', d: 'la mappa di Milano edificio per edificio, colorata per epoca di costruzione' },
+    { path: 'prezzi-case/', label: 'Prezzi delle case', tema: 'casa', d: 'quanto costa comprare e affittare in ogni zona, dal 2006 a oggi' },
+    { path: 'rigenerazione/', label: 'Progetti di rigenerazione', tema: 'casa', d: 'le aree in trasformazione del piano urbanistico, il suolo e i prezzi' },
+    { path: 'case-energia/', label: 'Quanto consumano le case', tema: 'casa', d: 'classi energetiche delle case per epoca e quartiere' },
+    { path: 'altezze/', label: 'Quanto è alta Milano', tema: 'casa', d: 'quanto sono alti i palazzi, quartiere per quartiere, e dove la città è cresciuta in altezza' },
+    { path: 'sfratti/', label: 'Gli sfratti', tema: 'casa', d: 'ordini di sfratto dal 2001, Milano contro le altre città' },
+    { path: 'fondi-quartieri/', label: 'Soldi per i quartieri popolari', tema: 'casa', d: 'PNRR e fondi europei per le case popolari e i quartieri: quanto, dove, a che punto' },
+    { path: 'anno-covid/', label: 'L’anno del Covid', tema: 'persone', d: 'cosa ha fatto il 2020 a Milano, dai morti al metrò, e quanto ci ha messo a tornare' },
+    { path: 'benessere/', label: 'Benessere ISTAT', tema: 'persone', d: 'dove la Città metropolitana va meglio e peggio, 67 indicatori' },
+    { path: 'censimenti/', label: 'Censimenti', tema: 'persone', d: 'come è cambiata Milano dal 1861, quartiere per quartiere dal 1991' },
+    { path: 'arrivi-partenze/', label: 'Chi arriva e chi lascia', tema: 'persone', d: 'trasferimenti di residenza dal 2002: chi entra e chi esce da Milano' },
+    { path: 'come-stanno/', label: 'Come stanno i milanesi', tema: 'persone', d: 'su chi possono contare, che voto danno alla propria vita e quanti vivono da soli, contro Lombardia e Italia' },
+    { path: 'comunita/', label: 'Le comunità', tema: 'persone', d: 'le cittadinanze straniere quartiere per quartiere dal 1999' },
+    { path: 'cause-morte/', label: 'Di cosa si muore a Milano', tema: 'persone', d: 'le cause di morte dal 2010, a parità di età' },
+    { path: 'eta/', label: 'Età e centenari', tema: 'persone', d: 'i quartieri più vecchi e più giovani, e i centenari' },
+    { path: 'hinterland/', label: 'Hinterland', tema: 'persone', d: 'i 187 comuni intorno a Milano: abitanti, stranieri, pendolari, età, redditi, voto e metropolitana' },
+    { path: 'matrimoni/', label: 'Matrimoni e separazioni', tema: 'persone', d: 'in chiesa o in Comune dal 1948, unioni civili, divorzi' },
+    { path: 'dopo-il-2019/', label: 'Milano dopo il 2019', tema: 'persone', d: '32 misure messe in fila con 2019 = 100: accostamenti, non cause' },
+    { path: 'chilometri-duomo/', label: 'Milano per chilometri dal Duomo', tema: 'persone', d: 'i numeri dei quartieri letti per distanza dal Duomo' },
+    { path: 'morti/', label: 'Morti giorno per giorno', tema: 'persone', d: 'dal 2011, il Covid, le ondate di caldo' },
+    { path: 'nascite/', label: 'Nascite e mamme', tema: 'persone', d: 'dove nascono più bambini, quartiere per quartiere, dal 2003' },
+    { path: 'oltre-il-reddito/', label: 'Oltre il reddito', tema: 'persone', d: 'Dove si vota meno si muore di più, anche a parità di reddito: cosa il reddito per CAP non vede.' },
+    { path: 'divisa/', label: 'Quanto è divisa Milano', tema: 'persone', d: 'ricchi e poveri, italiani e stranieri, vecchi e giovani: quanto vivono separati, dal 1999' },
+    { path: 'speranza-vita/', label: 'Quanto si vive', tema: 'persone', d: 'la speranza di vita quartiere per quartiere, stimata dai decessi' },
+    { path: 'senza-dimora/', label: 'Senza dimora', tema: 'persone', d: 'quante persone sono iscritte all’anagrafe senza dimora, chi sono e come va nelle altre città' },
+    { path: 'appalti/', label: 'Appalti pubblici', tema: 'soldi', d: 'cinque cose da guardare negli appalti degli enti milanesi, 2019-2025' },
+    { path: 'bilancio-comune/', label: 'Bilancio del Comune', tema: 'soldi', d: 'dove vanno i soldi del Comune e da dove arrivano, dal 2015 a oggi' },
+    { path: 'infortuni/', label: 'Chi si fa male al lavoro', tema: 'soldi', d: 'infortuni sul lavoro in provincia di Milano dal 2010' },
+    { path: 'cinque-per-mille/', label: 'Dove va il 5 per mille', tema: 'soldi', d: 'quanto del 5 per mille va agli enti con sede a Milano, chi lo prende e come è cambiato dal 2019 al 2025' },
+    { path: 'occupazione/', label: 'Il lavoro che c’è', tema: 'soldi', d: 'chi lavora, quanto durano i contratti, donne e uomini, giovani' },
+    { path: 'lavoro/', label: 'Il lavoro per quartiere', tema: 'soldi', d: 'occupati, disoccupati, pensionati e casalinghe dal 1991, quartiere per quartiere' },
+    { path: 'economia/', label: 'Milano in Italia e in Europa', tema: 'soldi', d: 'quanto pesa l’economia di Milano sull’Italia e in Europa' },
+    { path: 'imprese/', label: 'Imprese che nascono e muoiono', tema: 'soldi', d: 'iscrizioni e chiusure di imprese per settore dal 2000' },
+    { path: 'negozi/', label: 'I negozi di Milano', tema: 'soldi', d: 'quanti negozi ci sono, dove e di che tipo, e i mercati' },
+    { path: 'olimpiadi/', label: 'Le Olimpiadi, a cose fatte', tema: 'soldi', d: 'le 98 opere dei Giochi: quante sono finite, dove sono, quanto costano' },
+    { path: 'costo-vita/', label: 'Quanto costa vivere', tema: 'soldi', d: 'caffè, biglietto, luce, benzina e affitto, dal 2005' },
+    { path: 'redditi/', label: 'Redditi dal 2000', tema: 'soldi', d: 'quanto dichiarano i milanesi, contro l\'Italia e le altre città' },
+    { path: 'spesa-sociale/', label: 'La spesa sociale del Comune', tema: 'soldi', d: 'quanto spende il Comune per i servizi sociali, per chi e quanto pagano gli utenti, contro le altre grandi città' },
+    { path: 'tasse/', label: 'Tasse', tema: 'soldi', d: 'quanto incassa il Comune, quanto paga un milanese, l’IRPEF allo Stato e cosa resta da incassare' },
+    { path: 'turisti/', label: 'Turisti', tema: 'soldi', d: 'da dove arrivano, dal 2000' },
+    { path: 'aeroporti/', label: 'Aeroporti', tema: 'muoversi', d: 'passeggeri e merci di Linate, Malpensa e Bergamo dal 1994' },
+    { path: 'area-c/', label: 'Area C', tema: 'muoversi', d: 'quante auto entrano in centro, giorno per giorno dal 2016' },
+    { path: 'auto/', label: 'Le auto dei milanesi', tema: 'muoversi', d: 'quante auto, di che tipo, quanto inquinano, dal 2007' },
+    { path: 'bici-auto-mezzi/', label: 'Bici, auto o mezzi', tema: 'muoversi', d: 'chi arriva prima, da ogni punto della città' },
+    { path: 'bici/', label: 'BikeMi e bici', tema: 'muoversi', d: 'bike sharing, e-bike e piste ciclabili dal 2011' },
+    { path: 'voli/', label: 'Dove si vola da Milano', tema: 'muoversi', d: 'verso quali città partono i voli da Linate, Malpensa e Bergamo, e come è cambiata la mappa dal 2004' },
+    { path: 'metro/', label: 'Il metrò', tema: 'muoversi', d: 'la rete cresce, i passeggeri no' },
+    { path: 'sharing/', label: 'Monopattini, scooter e auto in condivisione', tema: 'muoversi', d: 'quanto si usano i mezzi in condivisione, dal 2011 a oggi' },
+    { path: 'incroci/', label: 'Incroci e incidenti', tema: 'muoversi', d: 'dove si concentrano gli incidenti, incrocio per incrocio, dal 2010' },
+    { path: 'parcheggi/', label: 'Parcheggi', tema: 'muoversi', d: 'quanto spazio della città è dato alle auto ferme (stime)' },
+    { path: 'pendolari/', label: 'Pendolari', tema: 'muoversi', d: 'chi entra ogni giorno a Milano per lavorare o studiare, dal 1991' },
+    { path: 'attesa-fermata/', label: 'Quanto aspetti alla fermata', tema: 'muoversi', d: 'ogni quanto passa un mezzo, ora per ora, linea per linea e quartiere per quartiere' },
+    { path: 'velocita/', label: 'Quanto vanno veloci tram e bus', tema: 'muoversi', d: 'la velocità di ogni tratto di tram, filobus e bus secondo l’orario, ora per ora' },
+    { path: 'taxi/', label: 'Taxi e NCC', tema: 'muoversi', d: 'quante licenze, quante elettriche o ibride, il confronto con l\'Europa, le chiamate senza risposta e le tariffe' },
+    { path: 'stazioni/', label: 'I treni e le stazioni', tema: 'muoversi', d: 'chi è tornato a prendere il treno dopo il Covid, stazione per stazione' },
+    { path: 'viaggio-linea/', label: 'Un viaggio in tram', tema: 'muoversi', d: 'percorri una linea fermata per fermata e guarda come cambia la città' },
+    { path: 'antenne/', label: 'Antenne dei cellulari', tema: 'servizi', d: 'quante sono, dove sono, di chi sono' },
+    { path: 'terzo-settore/', label: 'Associazioni e terzo settore', tema: 'servizi', d: 'quanti enti del terzo settore ci sono a Milano e di che tipo' },
+    { path: 'biblioteche/', label: 'Biblioteche', tema: 'servizi', d: 'cosa prendono in prestito i milanesi, dal 2013' },
+    { path: 'cani/', label: 'Cani di Milano', tema: 'servizi', d: 'le 423 aree cani, quartiere per quartiere, e quello che non si sa' },
+    { path: 'anziani/', label: 'Chi si prende cura degli anziani', tema: 'servizi', d: 'quanti posti in RSA ci sono per chi ha 80 anni o più, quartiere per quartiere, nell’hinterland e nelle province lombarde' },
+    { path: 'citta-15-minuti/', label: 'La città dei 15 minuti', tema: 'servizi', d: 'quanti servizi si raggiungono a piedi, quartiere per quartiere' },
+    { path: 'fuori-sede/', label: 'Fuori sede', tema: 'servizi', d: 'gli studenti da fuori Lombardia negli atenei milanesi: il sorpasso dell\'estero sul Sud, gli atenei, le altre città, i posti letto' },
+    { path: 'universita/', label: 'Università', tema: 'servizi', d: 'quanti studenti, da dove arrivano e cosa studiano, dal 2000 a oggi' },
+    { path: 'medici-farmacie/', label: 'Medici e farmacie', tema: 'servizi', d: 'medici di famiglia, pediatri e farmacie quartiere per quartiere' },
+    { path: 'sport/', label: 'Impianti sportivi', tema: 'servizi', d: 'palestre, piscine e campi: dove sono e chi li ha vicino' },
+    { path: 'ivg/', label: 'Interruzioni di gravidanza', tema: 'servizi', d: 'quante sono, quanto si aspetta, con quale metodo: l\'accesso al servizio in provincia di Milano dal 2010' },
+    { path: 'ospedali/', label: 'Ospedali', tema: 'servizi', d: 'posti letto, pubblici e privati, e quanto si cammina fino al pronto soccorso' },
+    { path: 'poverta-educativa/', label: 'Povertà educativa', tema: 'servizi', d: 'nidi, tempo pieno, mense e dispersione scolastica: Milano contro le altre città' },
+    { path: 'scuole/', label: 'Scuole', tema: 'servizi', d: 'iscritti, quartieri che si svuotano, scuola per scuola' },
+    { path: 'scuole-domani/', label: 'Scuole di domani', tema: 'servizi', d: 'quanti alunni ci saranno da qui al 2034, quartiere per quartiere' },
+    { path: 'case-servizi-reddito/', label: 'Servizi e prezzi delle case', tema: 'servizi', d: 'i servizi sotto casa fanno il prezzo?' },
+    { path: 'telefoni-pubblici/', label: 'Telefoni pubblici', tema: 'servizi', d: 'quanti telefoni pubblici restano a Milano, dove sono e la storia del progetto saltato' },
+    { path: 'beni-confiscati/', label: 'Beni confiscati', tema: 'sicurezza', d: 'case, negozi e aziende tolti alla mafia, e che fine hanno fatto' },
+    { path: 'carceri/', label: 'Le carceri di Milano', tema: 'sicurezza', d: 'San Vittore, Opera, Bollate e Beccaria: detenuti e posti dal 2019' },
+    { path: 'omicidi/', label: 'Gli omicidi', tema: 'sicurezza', d: 'omicidi dal 1983, area milanese contro le altre città' },
+    { path: 'reati/', label: 'Reati denunciati', tema: 'sicurezza', d: 'cosa dicono davvero i numeri delle denunce, dal 2004' },
+    { path: 'reati-citta/', label: 'Reati e sicurezza in città', tema: 'sicurezza', d: 'violenza in famiglia, stalking e quanto ci si sente sicuri, Milano contro le altre città' },
+    { path: 'tribunale/', label: 'Il tribunale di Milano', tema: 'sicurezza', d: 'quanto durano le cause, contro gli altri tribunali' },
+    { path: 'violenza-donne/', label: 'Violenza contro le donne', tema: 'sicurezza', d: 'chiamate al 1522, centri antiviolenza e case rifugio' },
+    { path: 'violenza-politica/', label: 'Violenza politica', tema: 'sicurezza', d: 'stragi, attentati e omicidi politici a Milano dal 1919 al 2019' },
+    { path: 'bombardamenti/', label: 'Agosto 1943: la Milano bombardata', tema: 'cultura', d: 'dove caddero le bombe e quali edifici oggi non esistono più' },
+    { path: 'beni-culturali/', label: 'Beni culturali', tema: 'cultura', d: 'le opere e i beni di Milano nel Catalogo generale' },
+    { path: 'botteghe/', label: 'Botteghe storiche', tema: 'cultura', d: 'i negozi con più di 50 anni: dove sono e quali chiudono' },
+    { path: 'cinema-spariti/', label: 'Cinema spariti', tema: 'cultura', d: 'le sale di Milano aperte e chiuse dal 1896' },
+    { path: 'ristoranti/', label: 'Cosa si mangia', tema: 'cultura', d: 'ristoranti e cucine quartiere per quartiere' },
+    { path: 'derby/', label: 'Il derby', tema: 'cultura', d: 'tutti i derby Inter-Milan ufficiali dal 1909' },
+    { path: 'vie/', label: 'Donne nelle vie', tema: 'cultura', d: 'quante strade portano il nome di una donna' },
+    { path: 'luoghi-cercati/', label: 'Luoghi più cercati', tema: 'cultura', d: 'cosa legge il mondo su Milano, da Wikipedia' },
+    { path: 'milanese/', label: 'Il milanese', tema: 'cultura', d: 'le lingue di prima nei nomi dei paesi e nelle parole del lombardo' },
+    { path: 'milano-raccontata/', label: 'Milano raccontata', tema: 'cultura', d: 'i luoghi della città nei film e nei libri' },
+    { path: 'musei/', label: 'Musei', tema: 'cultura', d: 'visitatori dei musei di Milano, da Brera al Cenacolo ai civici' },
+    { path: 'nomi-fermate/', label: 'Nomi delle fermate', tema: 'cultura', d: 'a chi sono intitolate le stazioni del metro' },
+    { path: 'peste/', label: 'La peste del 1630', tema: 'cultura', d: 'i morti giorno per giorno e parrocchia per parrocchia, dai registri dell’epoca' },
+    { path: 'targhe/', label: 'Lapidi e targhe', tema: 'cultura', d: 'chi ricordano i muri di Milano, e quante targhe i dati aperti non vedono' },
+    { path: 'pietre-inciampo/', label: 'Pietre d\'inciampo', tema: 'cultura', d: 'le persone deportate che le pietre ricordano, strada per strada' },
+    { path: 'scala/', label: 'La Scala', tema: 'cultura', d: 'dal 1778 a oggi, e dal 1943 serata per serata: cosa c’era quella sera' },
+    { path: 'statue/', label: 'Statue e monumenti', tema: 'cultura', d: 'chi celebrano le statue e i monumenti di Milano' },
+    { path: 'ambrogini/', label: 'Tutti gli Ambrogini', tema: 'cultura', d: 'chi ha ricevuto le civiche benemerenze dal 1946 a oggi: donne, enti, mestieri, sindaci' },
+    { path: 'aula/', label: 'Chi c’è in aula a Palazzo Marino', tema: 'politica', d: 'presenze e voti nome per nome dei consiglieri sulle delibere dal 2021: chi c\'è, chi vota contro il gruppo, le delibere che dividono' },
+    { path: 'amministratori/', label: 'Chi governa Milano', tema: 'politica', d: 'sindaci dal 1946, consiglieri e giunta: donne, età, titoli' },
+    { path: 'consiglio/', label: 'Consiglio comunale', tema: 'politica', d: 'presenze e partecipazione al voto dei consiglieri, 2016-2026' },
+    { path: 'elezioni/', label: 'Elezioni', tema: 'politica', d: 'i risultati dal 1946; per zona e per sezione dal 1979, per quartiere dal 2016' },
+    { path: 'voto-reddito/', label: 'Voto e reddito', tema: 'politica', d: 'come votano le zone ricche e povere di Milano, dal 2016' },
+    { path: 'fonti/', label: 'Fonti e metodo', tema: 'strumenti', d: 'tutte le fonti, le licenze e i limiti delle pagine, in un posto solo' },
+    { path: 'quartiere-ideale/', label: 'Il mio quartiere ideale', tema: 'strumenti', d: 'scegli cosa conta per te e scopri quali quartieri ti somigliano' },
+    { path: 'indovina-quartiere/', label: 'Indovina il quartiere', tema: 'strumenti', d: 'un gioco: sei indizi dai numeri del sito per riconoscere uno degli 88 quartieri' },
+    { path: 'quiz/', label: 'Quante ne sai di Milano?', tema: 'strumenti', d: 'un gioco: dieci domande con i numeri veri della città, anche sul tuo quartiere' },
+    { path: 'quartieri-che-cambiano/', label: 'Quartieri che cambiano', tema: 'strumenti', d: 'dove Milano si trasforma più in fretta, con nove segnali' },
+    { path: 'il-tuo-anno/', label: 'Il tuo anno', tema: 'strumenti', d: 'scrivi l’anno in cui sei nato: nati, abitanti, coetanei e sposati' },
+    { path: 'il-tuo-giorno/', label: 'Il tuo giorno a Milano', tema: 'strumenti', d: 'scrivi una data e vedi che tempo faceva, cosa c’era alla Scala, chi era sindaco' },
+    { path: 'quartiere/', label: 'Il tuo quartiere', tema: 'strumenti', d: 'scegli uno degli 88 quartieri e vedi tutti i suoi numeri, anche a confronto con un altro' },
+    { path: 'elenco/', label: 'Elenco di tutte le pagine', tema: 'guide', d: 'tutte le pagine del sito in un elenco semplice' },
+    { path: 'dati-importanti/', label: 'Milano nei dati più importanti', tema: 'guide', d: 'i numeri che contano di più, in una pagina sola' },
+    { path: 'il-sito/', label: 'Il sito: numeri e autore', tema: 'guide', d: 'quante pagine, grafici, numeri e fonti ci sono, e chi ha costruito il sito' }
+  ];
+  /*/pagine*/
 
   if (document.getElementById('mid-menu')) return; // già inserito
 
@@ -189,10 +206,12 @@
   if (!script) {
     var all = document.getElementsByTagName('script');
     for (var i = 0; i < all.length; i++) {
-      if (/(^|\/)menu\.js(\?|#|$)/.test(all[i].getAttribute('src') || '')) { script = all[i]; break; }
+      if (/(^|\/)menu(-v\d+)?\.js(\?|#|$)/.test(all[i].getAttribute('src') || '')) { script = all[i]; break; }
     }
   }
   var rootUrl = script ? new URL('./', script.src) : new URL('./', location.href);
+  // versione di prova (menu-v3.js): usa l'indice di ricerca con lo stesso suffisso, se c'è
+  var SUFF = ((script && /menu(-v\d+)\.js/.exec(script.src)) || [])[1] || '';
   // Favicon (Duomo rosso nella ciambella delle linee): la aggiunge se la pagina non ce l'ha
   if (!document.querySelector('link[rel="icon"][href*="favicon.svg"]')) {
     [['icon', 'favicon.svg', 'image/svg+xml'], ['apple-touch-icon', 'apple-touch-icon.png', '']].forEach(function (f) {
@@ -205,7 +224,13 @@
   // Sezione corrente: il percorso della pagina, senza "index.html", confrontato con quello di ogni sezione
   var here = location.pathname.replace(/index\.html$/, '');
   // le anteprime (anteprima/<pagina>/) si comportano come la pagina vera: stessi capitoli, stessa voce accesa
-  if (here.indexOf(rootPath + 'anteprima/') === 0) here = rootPath + here.slice((rootPath + 'anteprima/').length);
+  // anteprima/home-v1/ fa da home; anteprima/prova/<pagina>/ (copie di prova) fa da <pagina>
+  if (here.indexOf(rootPath + 'anteprima/') === 0) {
+    var resto = here.slice((rootPath + 'anteprima/').length), seg = resto.split('/');
+    if (/^home-[^\/]*\/$/.test(resto)) resto = '';
+    else if (seg.length > 2 && !SEZIONI.some(function (s) { return s.path === seg[0] + '/'; })) resto = seg.slice(1).join('/');
+    here = rootPath + resto;
+  }
   var current = null;
   var isHome = (here === rootPath);
   for (var j = 0; j < SEZIONI.length; j++) {
@@ -261,8 +286,20 @@
     '#mid-menu .mid-chip small{font-size:12px;opacity:.8}' +
     '#mid-menu .mid-vuoto{margin:8px 0;color:#555}' +
     '#mid-menu li[hidden],#mid-menu ul[hidden]{display:none}' +
-    '@media (min-width:600px){#mid-menu ul{columns:2;column-gap:32px}}' +
-    '@media (min-width:900px){#mid-menu ul{columns:3}}' +
+    // elenco delle pagine per tema: un blocco per tema (riga del tema + pagine in ordine alfabetico), blocchi in colonne
+    '#mid-menu .mid-lista{columns:1;margin:0;padding:0}' +
+    '@media (min-width:600px){#mid-menu .mid-lista{columns:2;column-gap:32px}}' +
+    '@media (min-width:900px){#mid-menu .mid-lista{columns:3}}' +
+    '#mid-menu .mid-gr{break-inside:avoid;margin:0 0 14px;padding:0}' +
+    '#mid-menu .mid-gr[hidden]{display:none}' +
+    '#mid-menu .mid-gt{display:flex;align-items:center;gap:8px;margin:0;padding:6px 0 4px;font-weight:700;font-size:15px;border-bottom:3px solid var(--c)}' +
+    '#mid-menu .mid-gt i{width:12px;height:12px;flex:none;background:var(--c)}' +
+    '#mid-menu .mid-gt small{font-weight:400;font-size:13px;color:#555}' +
+    '#mid-menu .mid-gr li a{padding:6px 0}' +
+    // sul telefono, scorrendo in giù, la riga dei bottoni sale via e restano i capitoli; torna appena si risale
+    '#mid-menu{transition:transform .2s ease-out}' +
+    '@media (max-width:599px){#mid-menu.mid-su{transform:translateY(calc(-1 * var(--mid-bar-h,46px)))}}' +
+    '@media (prefers-reduced-motion:reduce){#mid-menu{transition:none}}' +
     // risultati della ricerca nei contenuti: una colonna sola, righe alte abbastanza per il dito
     '#mid-menu ul.mid-ris{columns:1;max-width:760px}' +
     '#mid-menu .mid-ris a{padding:9px 0;min-height:40px}' +
@@ -320,17 +357,34 @@
   panel.id = 'mid-panel';
   panel.hidden = true;
 
-  var ul = document.createElement('ul');
-  SEZIONI.forEach(function (s) {
-    var li = document.createElement('li');
-    var a = document.createElement('a');
-    a.href = new URL(s.path, rootUrl).href;
-    a.textContent = s.label;
-    if (s.path === current) a.setAttribute('aria-current', 'page');
-    li.appendChild(a);
-    ul.appendChild(li);
+  // Elenco di tutte le pagine, per tema: TEMI e SEZIONI sono già in ordine (strumenti/pagine.py)
+  var elenco = document.createElement('div');
+  elenco.className = 'mid-lista';
+  var liDi = [], gruppi = [];
+  TEMI.forEach(function (t) {
+    var ps = [];
+    SEZIONI.forEach(function (s, m) { if (s.tema === t.id) ps.push(m); });
+    if (!ps.length) return;
+    var box = document.createElement('div');
+    box.className = 'mid-gr'; box.style.setProperty('--c', t.colore);
+    var gt = document.createElement('p');
+    gt.className = 'mid-gt';
+    gt.appendChild(document.createElement('i'));
+    gt.appendChild(document.createTextNode(t.nome + ' '));
+    var sm0 = document.createElement('small'); sm0.textContent = ps.length; gt.appendChild(sm0);
+    var gul = document.createElement('ul');
+    ps.forEach(function (m) {
+      var s = SEZIONI[m], li = document.createElement('li'), a = document.createElement('a');
+      a.href = new URL(s.path, rootUrl).href;
+      a.textContent = s.label;
+      if (s.path === current) a.setAttribute('aria-current', 'page');
+      li.appendChild(a); gul.appendChild(li);
+      liDi[m] = li;
+    });
+    box.appendChild(gt); box.appendChild(gul); elenco.appendChild(box);
+    gruppi.push({ box: box, ul: gul });
   });
-  var lis = ul.children;
+  var ul = elenco; // nome di prima: "ul" è l'elenco delle pagine
   var q = document.createElement('input');
   q.type = 'search'; q.className = 'mid-q'; q.placeholder = 'Cerca pagine e capitoli (es. tso, affitti)'; q.setAttribute('aria-label', 'Cerca pagine e capitoli');
   q.setAttribute('autocomplete', 'off'); q.setAttribute('enterkeyhint', 'go');
@@ -344,33 +398,28 @@
   vuoto.setAttribute('aria-live', 'polite');
   panel.appendChild(q);
   panel.appendChild(chipBox);
-  panel.appendChild(ul);
+  panel.appendChild(elenco);
   panel.appendChild(ris);
   panel.appendChild(vuoto);
 
-  // temi.json (letto una sola volta, da tutti): se manca, il menu funziona senza pulsanti dei temi
-  var temiP = null;
-  function getTemi() {
-    if (!temiP) {
-      temiP = window.fetch ? fetch(new URL('temi.json', rootUrl).href, { cache: 'no-cache' })
-        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
-    }
-    return temiP;
-  }
   function norm(x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  var temaDi = {}, descDi = {}, nomeTemaDi = {}, filtroTema = '';
+  // tema, descrizione e nome del tema di ogni pagina: da TEMI e SEZIONI (prima si scaricava temi.json, 41 KB, su ogni pagina)
+  var temaDi = {}, descDi = {}, nomeTemaDi = {}, filtroTema = '', nomiTemi = {};
+  TEMI.forEach(function (t) { nomiTemi[t.id] = t.nome; });
+  SEZIONI.forEach(function (s) { temaDi[s.path] = s.tema; descDi[s.path] = s.d || ''; nomeTemaDi[s.path] = nomiTemi[s.tema] || ''; });
   // Ricerca tollerante, senza librerie: ignora maiuscole e accenti, singolare/plurale (aeroporto/aeroporti, scuola/scuole),
   // parole in qualsiasi ordine; cerca anche nella descrizione e nel nome del tema. Prima le pagine col nome che corrisponde.
-  function radice(w) { return w.length > 3 ? w.replace(/[aeiou]+$/, '') : w; }
+  // droga/droghe, parco/parchi: la h prima della vocale finale non conta
+  function radice(w) { return w.length > 3 ? w.replace(/([cg])h([ei])$/, '$1$2').replace(/[aeiou]+$/, '') : w; }
   function parole(x) { return norm(x).split(/[^a-z0-9]+/).filter(Boolean); }
-  var lisFisse = null, dati = [];
-  // ricerca per titolo (quella di sempre): si usa con la casella vuota, finché l'indice non è arrivato e se non arriva
+  var dati = [];
+  // ricerca per titolo (quella di sempre): si usa con la casella vuota, finché l'indice non è arrivato e se non arriva.
+  // L'elenco resta per tema e in ordine alfabetico: si nascondono le pagine che non corrispondono e i temi rimasti vuoti.
   function filtraTitoli() {
     vuoto.textContent = 'Nessuna sezione corrisponde.';
-    if (!lisFisse) lisFisse = Array.prototype.slice.call(ul.children);
-    var w = parole(q.value), n = 0, punti = [];
+    var w = parole(q.value), n = 0;
     for (var m = 0; m < SEZIONI.length; m++) {
-      var pt = 0, ok = !filtroTema || temaDi[SEZIONI[m].path] === filtroTema;
+      var ok = !filtroTema || SEZIONI[m].tema === filtroTema;
       if (ok && w.length) {
         if (!dati[m]) {
           var eti = parole(SEZIONI[m].label), alt = parole((descDi[SEZIONI[m].path] || '') + ' ' + (nomeTemaDi[SEZIONI[m].path] || ''));
@@ -385,16 +434,13 @@
           for (j = 0; j < d.a.length && p < 1; j++) {
             if (d.ar[j] === r || d.a[j].indexOf(w[k]) === 0 || d.ar[j].indexOf(r) === 0) p = 1;
           }
-          if (!p) ok = false; else pt += p;
+          if (!p) ok = false;
         }
       }
-      lisFisse[m].hidden = !ok; if (ok) n++;
-      punti.push(ok ? pt : -1);
+      if (liDi[m]) liDi[m].hidden = !ok;
+      if (ok) n++;
     }
-    // con qualcosa scritto: prima le corrispondenze migliori; senza: l'ordine di sempre
-    var ordine = lisFisse.map(function (_, i) { return i; });
-    if (w.length) ordine.sort(function (a, b) { return (punti[b] - punti[a]) || (a - b); });
-    ordine.forEach(function (i) { ul.appendChild(lisFisse[i]); });
+    gruppi.forEach(function (g) { g.box.hidden = !g.ul.querySelector('li:not([hidden])'); });
     vuoto.hidden = n !== 0;
     Array.prototype.forEach.call(chipBox.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tema') === filtroTema ? 'true' : 'false'); });
   }
@@ -424,8 +470,11 @@
   }
   function getIndice() {
     if (!idxP) {
-      idxP = (window.fetch && window.Promise ? fetch(new URL('indice_ricerca.json', rootUrl).href, { cache: 'no-cache' })
-        .then(function (r) { return r.ok ? r.json() : null; }) : Promise.resolve(null))
+      var leggi = function (nome) {
+        return fetch(new URL(nome, rootUrl).href, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; });
+      };
+      idxP = (window.fetch && window.Promise ? (SUFF ? leggi('indice_ricerca' + SUFF + '.json').catch(function () { return null; })
+        .then(function (T) { return T || leggi('indice_ricerca.json'); }) : leggi('indice_ricerca.json')) : Promise.resolve(null))
         .then(function (T) {
           IDX = preparaIndice(T);
           if (IDX && !panel.hidden && q.value) filtra();
@@ -439,7 +488,8 @@
     var p = 0;
     for (var i = 0; i < L.w.length && p < 3; i++) {
       var x = L.w[i];
-      if (x === w || (r.length > 2 && L.r[i] === r)) p = 3;
+      if (x === w) p = 3;
+      else if (p < 2.9 && r.length > 2 && L.r[i] === r) p = 2.9; // stessa radice: vale come parola intera, ma "operai" non è "opere"
       else if (p < 2 && x.indexOf(w) === 0) p = 2;
       else if (p < 1 && w.length >= 5 && x.indexOf(w) > 0) p = 1;
     }
@@ -458,7 +508,7 @@
         var w = ws[k], r = rs[k], s;
         if (!it.cap) {
           if ((s = punteggio(w, r, it.w))) pt += 3 * s;                                     // titolo della pagina
-          else if ((s = punteggio(w, r, it.d))) { pt += s; liv = Math.max(liv, s === 3 ? 1 : 3); } // descrizione (parola intera prima dei capitoli)
+          else if ((s = punteggio(w, r, it.d))) { pt += s; liv = Math.max(liv, s === 3 ? 1 : 3); } // descrizione (stessa parola prima dei capitoli)
           else if ((s = punteggio(w, r, it.k) || (pg.tm ? punteggio(w, r, pg.tm) : 0))) { pt += s; liv = 4; } // parole chiave, tema
           else ok = false;
         } else {
@@ -500,7 +550,7 @@
       li.appendChild(a);
       ris.appendChild(li);
     });
-    ul.hidden = true;
+    elenco.hidden = true;
     ris.hidden = false;
     vuoto.textContent = !scelti.length ? 'Nessuna pagina e nessun capitolo corrisponde.' :
       tot > scelti.length ? 'Altri ' + (tot - scelti.length) + ' risultati: aggiungi una parola per restringere.' : '';
@@ -514,7 +564,7 @@
     } catch (e11) { IDX = null; /* indice rotto: da qui in poi solo titoli */ }
     ris.hidden = true;
     ris.innerHTML = '';
-    ul.hidden = false;
+    elenco.hidden = false;
     filtraTitoli();
   }
   q.addEventListener('input', function () {
@@ -524,7 +574,7 @@
 
   // Tastiera: freccia giù dalla casella va al primo risultato, frecce su e giù tra i risultati, Invio apre il primo
   function linkVisibili() {
-    return Array.prototype.slice.call(panel.querySelectorAll('ul:not([hidden]) > li:not([hidden]) > a'));
+    return Array.prototype.filter.call(panel.querySelectorAll('ul:not([hidden]) > li:not([hidden]) > a'), function (a) { return a.offsetParent !== null; });
   }
   q.addEventListener('keydown', function (e) {
     var ls;
@@ -551,28 +601,25 @@
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) setOpen(false);
   });
 
+  // pulsanti dei temi (da TEMI, senza scaricare nulla): un clic mostra solo quel tema, un secondo clic toglie il filtro
   function costruisciTemi() {
     if (chipBox.children.length) return;
-    getTemi().then(function (T) {
-      try {
-        if (!T || !T.temi || !T.pagine || chipBox.children.length) return;
-        var cont = {};
-        var nomiT = {}; T.temi.forEach(function (t) { nomiT[t.id] = t.nome; });
-        T.pagine.forEach(function (p) { temaDi[p.path] = p.tema; descDi[p.path] = p.descrizione || ''; nomeTemaDi[p.path] = nomiT[p.tema] || ''; cont[p.tema] = (cont[p.tema] || 0) + 1; });
-        T.temi.forEach(function (t) {
-          if (!cont[t.id]) return;
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'mid-chip'; b.setAttribute('data-tema', t.id); b.setAttribute('aria-pressed', 'false');
-          b.style.setProperty('--c', t.colore); b.style.setProperty('--tc', t.testo || '#fff');
-          b.appendChild(document.createTextNode(t.nome + ' '));
-          var sm = document.createElement('small'); sm.textContent = '(' + cont[t.id] + ')'; b.appendChild(sm);
-          b.addEventListener('click', function () { filtroTema = (filtroTema === t.id ? '' : t.id); filtra(); });
-          chipBox.appendChild(b);
-        });
-        chipBox.hidden = !chipBox.children.length;
-        filtra();
-      } catch (e3) { /* niente pulsanti, il menu resta com'era */ }
-    });
+    try {
+      var cont = {};
+      SEZIONI.forEach(function (s) { cont[s.tema] = (cont[s.tema] || 0) + 1; });
+      TEMI.forEach(function (t) {
+        if (!cont[t.id]) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mid-chip'; b.setAttribute('data-tema', t.id); b.setAttribute('aria-pressed', 'false');
+        b.style.setProperty('--c', t.colore); b.style.setProperty('--tc', t.testo || '#fff');
+        b.appendChild(document.createTextNode(t.nome + ' '));
+        var sm = document.createElement('small'); sm.textContent = '(' + cont[t.id] + ')'; b.appendChild(sm);
+        b.addEventListener('click', function () { filtroTema = (filtroTema === t.id ? '' : t.id); filtra(); });
+        chipBox.appendChild(b);
+      });
+      chipBox.hidden = !chipBox.children.length;
+      filtra();
+    } catch (e3) { /* niente pulsanti, il menu resta com'era */ }
   }
 
   nav.appendChild(bar);
@@ -580,6 +627,7 @@
 
   function setOpen(open) {
     panel.hidden = !open;
+    if (open) nav.classList.remove('mid-su');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
       costruisciTemi();
@@ -602,7 +650,7 @@
     prog.className = 'mid-prog';
     var cap = null, capH = [];
     // capitoli di servizio in fondo alla pagina: "Limiti dei dati" sì, "Milano contro i limiti" no
-    var FUORI = /^(i )?limiti\b|^fonti e limiti|come (è|e'|&egrave;) fatto|metodo|^file|scaricabil|download|^fonti|pagine collegate|pagine vicine/i;
+    var FUORI = /^(i )?limiti\b|^fonti e limiti|come (è|e'|&egrave;) fatto|metodo|^file|scaricabil|download|^fonti|pagine collegate|pagine vicine|sullo stesso tema/i;
     var FUORI_ID = /come-(e|è)-fatto|metodo|^file|scaricabil|download|^fonti|pagine-collegate|pagine-vicine/i;
     function costruisciCapitoli() {
       if (cap || isHome || !current || current === 'elenco/' || current.indexOf('storia-') === 0) return;
@@ -654,10 +702,37 @@
         cap.scrollLeft = c.offsetLeft - cap.clientWidth / 2 + c.offsetWidth / 2;
       }
     }
+    // Sul telefono (sotto i 600 px), scorrendo in giù la riga dei bottoni sale via: resta una riga sola (i capitoli,
+    // se ci sono, e la linea di lettura). Risalendo torna. Si sposta con transform: la pagina sotto non salta.
+    var ultimoY = window.scrollY || 0, su = false;
+    function mettiSu(v) {
+      if (v === su) return;
+      su = v;
+      nav.style.setProperty('--mid-bar-h', bar.offsetHeight + 'px');
+      nav.classList.toggle('mid-su', su);
+      // gli elementi fermi della pagina seguono la barra
+      var giu = su ? bar.offsetHeight : 0, navH = nav.offsetHeight;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mid-top]'), function (e) {
+        e.style.top = (parseFloat(e.getAttribute('data-mid-top')) + navH - giu) + 'px';
+      });
+    }
+    function nascondi() {
+      var y = window.scrollY || 0;
+      if (window.innerWidth >= 600 || !panel.hidden || tastiera()) { mettiSu(false); ultimoY = y; return; }
+      if (Math.abs(y - ultimoY) < 8) return;
+      mettiSu(y > ultimoY && y > nav.offsetHeight + 60);
+      ultimoY = y;
+    }
+    // con la tastiera dentro la barra (Tab), la barra resta giù; dopo un tocco o un clic no
+    function tastiera() {
+      var e = document.activeElement;
+      try { return !!(e && nav.contains(e) && e.matches(':focus-visible')); } catch (eF) { return false; }
+    }
+    nav.addEventListener('focusin', function () { if (tastiera()) mettiSu(false); });
     var tick = false;
     window.addEventListener('scroll', function () {
       if (tick) return; tick = true;
-      window.requestAnimationFrame(function () { tick = false; aggiorna(); });
+      window.requestAnimationFrame(function () { tick = false; aggiorna(); nascondi(); });
     }, { passive: true });
     // i grafici disegnati dopo cambiano le altezze: la voce accesa si ricalcola anche a pagina caricata e al ridimensionamento
     window.addEventListener('load', function () { onK = -2; aggiorna(); setTimeout(function () { onK = -2; aggiorna(); }, 1500); });
@@ -737,72 +812,64 @@
     }
   } catch (e14) { /* niente: resta il salto normale del browser */ }
 
-  // ---- "Pagine vicine": in fondo a ogni pagina (non sulla home né sulle bozze), 3-5 link a pagine dello stesso tema.
-  // L'elenco dei temi sta in docs/temi.json (letto una volta); se manca o qualcosa va storto, la pagina resta com'è.
+  // ---- "Sullo stesso tema": in fondo a ogni pagina (non sulla home, non sull'elenco), una riga con tutte le altre
+  // pagine del suo tema, in ordine alfabetico, e il link all'elenco. Nasce da TEMI e SEZIONI: niente da scaricare.
+  // Prende il posto delle "Pagine vicine" (4 pagine con descrizione): stesso id, così il resto del codice non cambia.
   try {
-    if (!isHome && current && here.indexOf(rootPath + 'elenco/') !== 0) {
-      getTemi()
-        .then(function (T) {
-          try {
-            if (!T || !T.pagine || document.getElementById('mid-vicine')) return;
-            var mia = null, i2;
-            for (i2 = 0; i2 < T.pagine.length; i2++) { if (T.pagine[i2].path === current) { mia = T.pagine[i2]; break; } }
-            if (!mia) return;
-            var stesse = T.pagine.filter(function (p) { return p.tema === mia.tema; });
-            var pos = stesse.indexOf(mia);
-            var vicine = [];
-            for (var k = 1; k < stesse.length && vicine.length < 4; k++) vicine.push(stesse[(pos + k) % stesse.length]);
-            if (!vicine.length) return;
-            var nomeTema = '';
-            (T.temi || []).forEach(function (t) { if (t.id === mia.tema) nomeTema = t.nome; });
-
-            var st = document.createElement('style');
-            st.id = 'mid-vicine-style';
-            st.textContent =
-              '#mid-vicine{font:15px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#000;background:#fff;' +
-              'border-top:1px solid #000;margin:32px 0 0;padding:0;box-sizing:border-box;text-align:left;clear:both}' +
-              '#mid-vicine *{box-sizing:border-box}' +
-              '#mid-vicine .mv-in{max-width:1100px;margin:0 auto;padding:12px 16px 24px}' +
-              '#mid-vicine h2{font:700 15px/1.3 system-ui,"Segoe UI",Arial,sans-serif;margin:0 0 6px;padding:0;color:#000}' +
-              '#mid-vicine ul{list-style:none;margin:0;padding:0}' +
-              '#mid-vicine li{margin:0;padding:0}' +
-              '#mid-vicine li a{display:block;padding:8px 0;border-top:1px solid #ddd;color:#000;text-decoration:none}' +
-              '#mid-vicine li a:hover b{text-decoration:underline}' +
-              '#mid-vicine li span{display:block;color:#555;font-size:13px}' +
-              '#mid-vicine a:focus-visible{outline:2px solid #000;outline-offset:2px}' +
-              '@media print{#mid-vicine{display:none}}';
-            document.head.appendChild(st);
-
-            var box = document.createElement('aside');
-            box.id = 'mid-vicine';
-            box.setAttribute('aria-label', 'Pagine vicine');
-            var inner = document.createElement('div');
-            inner.className = 'mv-in';
-            var h = document.createElement('h2');
-            h.textContent = 'Pagine vicine' + (nomeTema ? ' · ' + nomeTema : '');
-            var ul2 = document.createElement('ul');
-            vicine.forEach(function (p) {
-              var li = document.createElement('li');
-              var a = document.createElement('a');
-              a.href = new URL(p.path, rootUrl).href;
-              var b = document.createElement('b');
-              b.textContent = p.label;
-              a.appendChild(b);
-              if (p.descrizione) {
-                var sp = document.createElement('span');
-                sp.textContent = p.descrizione;
-                a.appendChild(sp);
-              }
-              li.appendChild(a);
-              ul2.appendChild(li);
-            });
-            inner.appendChild(h);
-            inner.appendChild(ul2);
-            box.appendChild(inner);
-            document.body.appendChild(box);
-          } catch (e2) { /* niente blocco, pagina intatta */ }
-        })
-        .catch(function () { /* niente blocco, pagina intatta */ });
+    if (!isHome && current && current !== 'elenco/' && !document.getElementById('mid-vicine')) {
+      var mia = null;
+      SEZIONI.forEach(function (s) { if (s.path === current) mia = s; });
+      var stesse = mia ? SEZIONI.filter(function (s) { return s.tema === mia.tema && s.path !== current; }) : [];
+      if (stesse.length) {
+        var st = document.createElement('style');
+        st.id = 'mid-vicine-style';
+        st.textContent =
+          '#mid-vicine{font:15px/1.4 system-ui,"Segoe UI",Arial,sans-serif;color:#000;background:#fff;' +
+          'border-top:1px solid #000;margin:32px 0 0;padding:0;box-sizing:border-box;text-align:left;clear:both}' +
+          '#mid-vicine *{box-sizing:border-box}' +
+          '#mid-vicine .mv-in{max-width:1100px;margin:0 auto;padding:12px 16px 24px}' +
+          '#mid-vicine h2{display:flex;align-items:center;gap:8px;font:700 15px/1.3 system-ui,"Segoe UI",Arial,sans-serif;margin:0 0 6px;padding:0;color:#000;border:0;text-transform:none;letter-spacing:0}' +
+          '#mid-vicine h2 i{width:12px;height:12px;flex:none;background:var(--c)}' +
+          '#mid-vicine p{margin:0;padding:0;font-size:15px;line-height:1.9}' +
+          '#mid-vicine p a{color:#000;text-decoration:underline;text-decoration-color:#999;text-underline-offset:3px;white-space:nowrap}' +
+          '#mid-vicine p a:hover{text-decoration-color:#000}' +
+          '#mid-vicine .mv-sep{color:#999;padding:0 6px}' +
+          '#mid-vicine .mv-tutte{margin-top:6px;font-size:14px}' +
+          '#mid-vicine .mv-tutte a{font-weight:700;text-decoration:none}' +
+          '#mid-vicine a:focus-visible{outline:2px solid #000;outline-offset:2px}' +
+          '@media (max-width:599px){#mid-vicine p a{white-space:normal}}' +
+          '@media print{#mid-vicine{display:none}}';
+        document.head.appendChild(st);
+        var colore = '#000';
+        TEMI.forEach(function (t) { if (t.id === mia.tema) colore = t.colore; });
+        var box = document.createElement('aside');
+        box.id = 'mid-vicine';
+        box.setAttribute('aria-label', 'Sullo stesso tema');
+        box.style.setProperty('--c', colore);
+        var inner = document.createElement('div');
+        inner.className = 'mv-in';
+        var h = document.createElement('h2');
+        h.appendChild(document.createElement('i'));
+        h.appendChild(document.createTextNode('Sullo stesso tema · ' + (nomiTemi[mia.tema] || '')));
+        var riga = document.createElement('p');
+        stesse.forEach(function (s, k) {
+          if (k) { var sep = document.createElement('span'); sep.className = 'mv-sep'; sep.setAttribute('aria-hidden', 'true'); sep.textContent = '·'; riga.appendChild(sep); }
+          var a = document.createElement('a');
+          a.href = new URL(s.path, rootUrl).href;
+          a.textContent = s.label;
+          if (s.d) a.title = s.d;
+          riga.appendChild(a);
+        });
+        var tutte = document.createElement('p');
+        tutte.className = 'mv-tutte';
+        var at = document.createElement('a');
+        at.href = new URL('elenco/', rootUrl).href;
+        at.textContent = 'Tutte le pagine, dalla A alla Z →';
+        tutte.appendChild(at);
+        inner.appendChild(h); inner.appendChild(riga); inner.appendChild(tutte);
+        box.appendChild(inner);
+        document.body.appendChild(box);
+      }
     }
   } catch (e1) { /* niente blocco, pagina intatta */ }
 

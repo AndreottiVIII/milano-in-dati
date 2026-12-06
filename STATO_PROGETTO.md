@@ -1,3 +1,18 @@
+# Milano in dati: stato del progetto (aggiornato al 4 dicembre 2026, sera)
+
+## Azioni per Davide
+- Nessuna azione manuale. Decisioni in attesa: anteprima della pagina "Chi c'è in aula a Palazzo Marino" quando sarà pronta.
+
+## Fatto dal 2 al 4 dicembre (tutto online, controlli verdi)
+- Scarico ISTAT finito il 4/12 12:37: 3.013 tabelle, 10,5 GB in istat_scarico_2026-12/raw (CATALOGO.md, registro). Codici dedotti verificati sui metadati ISTAT (analisi/VERIFICA_METADATI.md).
+- Pagine nuove: 5 per mille (cinque-per-mille), Come stanno i milanesi (come-stanno), Spesa sociale (spesa-sociale), Interruzioni di gravidanza (ivg), Taxi e NCC (taxi), Fuori sede (fuori-sede), L'eta di ogni palazzo (eta-palazzi).
+- Capitoli nuovi in: lavoro, comunita (anche correzione partenze dal 2010), economia (addetti, consulenza, mestieri), senza-dimora, turisti (5 stelle, chi sceglie Milano), scuole (disabilita, licei privati), case-energia (fotovoltaico, teleriscaldamento, gas, citta), incroci, nascite (non sposati, 2026), occupazione (paga oraria, disoccupazione, impiegati e operai), reati (autori noti, aggiornata al 2025, rapine/borseggi/scippi), prezzi-case (indice ISTAT), costruzioni, matrimoni (sposi stranieri, comunione), ospedali (TSO), suolo (campi), metro (citta), speranza-vita (90 anni), eta (citta), bilancio-comune (entrate), cause-morte (trentenni + Aids, due viste), hinterland (grandi citta), auto (comuni lombardi).
+- Regola nuova: nei file ISTAT la "provincia di Milano" fino al 2009 comprende Monza e Brianza (corretti comunita, incroci, nascite).
+
+## In corso
+- Scarico delibere del Consiglio (delibere.comune.milano.it, dal 15/11/2021, escono dopo 5 anni) -> poi pagina "Chi c'e in aula a Palazzo Marino" (voti nominali dai PDF + presenze open data). Fattibilita in _idee/consiglio_presenze_fattibilita.md.
+- Pubblicati anche prezzi-case "ore di lavoro per la casa" e arrivi-partenze "case care, paghe alte" (4/12 sera).
+
 # Milano in dati: stato del progetto (16 novembre 2026)
 
 Sito: https://milanoindati.it/ (dal 15/11/2026; i vecchi indirizzi github.io e davidecaniatti.com/milano-in-dati rimandano qui). Ctrl+F5 se una pagina sembra vecchia.
