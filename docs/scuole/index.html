@@ -162,11 +162,11 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <div class="ris" id="ris-q" aria-live="polite"></div>
 <div class="fig">
   <h3 id="t-map"></h3>
-  <p class="sub">Il numero: variazione dei bambini e ragazzi di 3–13 anni che ci abitano, dal 2015 al 2024. Tocca un quartiere per la scheda.</p>
+  <p class="sub">Il numero: variazione dei bambini e ragazzi di 3–13 anni che ci abitano, dal 2015 al 2024. Più scuro il blu, meno calo o più aumento. Tocca un quartiere per la scheda.</p>
   <div class="lg" id="lg-map"></div>
   <div class="ch" id="ch-map" role="img" aria-label="Mappa dei quartieri di Milano colorati per variazione dei bambini residenti da 3 a 13 anni dal 2015 al 2024"></div>
   <p class="note" id="nn-map"></p>
-  <p class="src">Fonte: Comune di Milano, residenti per quartiere ed età al 31 dicembre 2015 e 2024 (CC BY). Il quartiere è il NIL (Nucleo di identità locale, sono 88). In grigio i quartieri con meno di 200 bambini nel 2015: la percentuale non ha senso. Il quartiere scelto ha il bordo rosso.</p>
+  <p class="src">Fonte: Comune di Milano, residenti per quartiere ed età al 31 dicembre 2015 e 2024 (CC BY). Il quartiere è il NIL (Nucleo di identità locale, sono 88). A righe grigie i quartieri con meno di 200 bambini nel 2015: la percentuale non ha senso. Il quartiere scelto ha il bordo rosso.</p>
 </div>
 
 <div class="fig" id="quadranti">
@@ -226,7 +226,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 
 <div class="fig">
   <h3 id="t-bande"></h3>
-  <p class="sub">Scuole in quattro gruppi, per quota di alunni con cittadinanza non italiana. Ogni barra è un gruppo di alunni (100%): dice in quali scuole vanno.</p>
+  <p class="sub">Scuole in quattro gruppi, per quota di alunni con cittadinanza non italiana: più scuro il blu, più alunni non italiani. Ogni barra è un gruppo di alunni (100%): dice in quali scuole vanno.</p>
   <div class="lg" id="lg-bande"></div>
   <div class="ch" id="ch-bande" role="img" aria-label="Barre: in quali gruppi di scuole, per quota di alunni con cittadinanza non italiana, vanno gli alunni italiani e quelli non italiani"></div>
   <p class="note" id="nn-bande"></p>
@@ -314,7 +314,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 
 <div class="fig" id="edmap">
   <h3 id="t-edmap"></h3>
-  <p class="sub">Ogni puntino è un edificio scolastico statale, colorato secondo l’epoca di costruzione. Tocca un puntino per l’indirizzo e l’anno.</p>
+  <p class="sub">Ogni puntino è un edificio scolastico statale, colorato secondo l’epoca di costruzione: più scuro, più vecchio. Tocca un puntino per l’indirizzo e l’anno.</p>
   <div class="lg" id="lg-edmap"></div>
   <div class="ch" id="ch-edmap" role="img" aria-label="Mappa di Milano con i confini dei quartieri e un puntino per ogni edificio scolastico statale, colorato per epoca di costruzione"></div>
   <p class="note" id="nn-edmap"></p>
@@ -624,23 +624,23 @@ function classi(){
   function pc(p){return a[Math.min(n-1,Math.floor(p*n))]}
   var b=[Math.round(pc(.25)),Math.round(pc(.5)),Math.round(pc(.75))],mn=Math.round(a[0]),mxv=Math.round(a[n-1]);
   function rg(x,y){return 'da '+(x<0?'−':x>0?'+':'')+Math.abs(x)+'% a '+(y<0?'−':y>0?'+':'')+Math.abs(y)+'%'}
-  CL=[{max:b[0],col:C.m5,txt:'#fff',nome:rg(mn,b[0])},{max:b[1],col:C.m4,txt:'#fff',nome:rg(b[0]+1,b[1])},{max:b[2],col:C.teal,txt:C.ink,nome:rg(b[1]+1,b[2])},{max:1e9,col:C.ora,txt:C.ink,nome:rg(b[2]+1,mxv)}];
+  CL=[{max:b[0],col:'#cfe2f3',txt:C.ink,nome:rg(mn,b[0])},{max:b[1],col:'#8fbbe3',txt:C.ink,nome:rg(b[0]+1,b[1])},{max:b[2],col:'#1d64a8',txt:'#fff',nome:rg(b[1]+1,b[2])},{max:1e9,col:'#0b3a6f',txt:'#fff',nome:rg(b[2]+1,mxv)}];
 }
 function clas(o){if(!o.bigR)return -1;for(var i=0;i<CL.length;i++)if(Math.round(o.Rv)<=CL[i].max)return i;return CL.length-1}
 function mappa(){
   if(!CL.length)classi();
-  var W=width('ch-map'),P=proj(W),H=P.H,s=svgOpen(W,H),sS='',lab='',cnt=[0,0,0,0],piccoli=0;
+  var W=width('ch-map'),P=proj(W),H=P.H,s=svgOpen(W,H)+'<defs><pattern id="rg-map" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa1ad" stroke-width="1.6"/></pattern></defs>',sS='',lab='',cnt=[0,0,0,0],piccoli=0;
   N.forEach(function(o){var c=clas(o);if(c>=0)cnt[c]++;else piccoli++});
   N.forEach(function(o){var c=clas(o),isS=o.id===sel,b=P.bb(o.f);
     var tp='<b>'+esc(o.n)+'</b><br>Bambini e ragazzi di 3–13 anni che abitano qui: '+f0(o.R15)+' nel 2015, '+f0(o.R24)+' nel 2024'+(o.bigR?' ('+fv(o.Rv)+')':'')+'<br>Alunni nelle scuole del quartiere: '+f0(o.I15)+' e '+f0(o.I24)+(o.I15>=200&&o.Iv!=null?' ('+fv(o.Iv)+')':'');
-    var el='<path d="'+P.path(o.f)+'" fill="'+(c>=0?CL[c].col:'#e6e8ec')+'" stroke="'+(isS?C.mi:'#fff')+'" stroke-width="'+(isS?3.5:0.8)+'" stroke-linejoin="round" data-n="'+o.id+'"'+tip(tp)+' style="cursor:pointer"/>';
+    var el='<path d="'+P.path(o.f)+'" fill="'+(c>=0?CL[c].col:'url(#rg-map)')+'" stroke="'+(isS?C.mi:'#fff')+'" stroke-width="'+(isS?3.5:0.8)+'" stroke-linejoin="round" data-n="'+o.id+'"'+tip(tp)+' style="cursor:pointer"/>';
     if(isS)sS=el;else s+=el;
     if(c>=0&&!isS&&b.w>=34&&b.h>=17)lab+=T(Math.min(b.x,W-14),b.y+4,fv(o.Rv).replace('%',''),{a:'middle',st:'font-size:12px;font-weight:700;pointer-events:none;fill:'+CL[c].txt})});
   s+=sS+lab;
   if(sel){var o=BY[sel],b=P.bb(o.f),t=o.sn+(o.bigR?' '+fv(o.Rv):''),w=tw(t,13,true),x=Math.min(Math.max(b.x,w/2+2),W-w/2-2),y=Math.max(14,Math.min(H-4,b.y-b.h/2-5));
     s+='<g pointer-events="none">'+T(x,y,esc(t),{a:'middle',c:'halo',st:'font-size:13px'})+'</g>'}
   $('ch-map').innerHTML=s+'</svg>';
-  $('lg-map').innerHTML=CL.map(function(t,i){return '<span><i style="background:'+t.col+'"></i>'+t.nome+' <b>&nbsp;'+cnt[i]+'</b></span>'}).join('')+'<span><i style="background:#e6e8ec"></i>pochi bambini <b>&nbsp;'+piccoli+'</b></span>';
+  $('lg-map').innerHTML=CL.map(function(t,i){return '<span><i style="background:'+t.col+'"></i>'+t.nome+' <b>&nbsp;'+cnt[i]+'</b></span>'}).join('')+'<span><i style="background:repeating-linear-gradient(45deg,#9aa1ad 0 1.6px,#fff 1.6px 4px);border:1px solid #9aa1ad"></i>pochi bambini <b>&nbsp;'+piccoli+'</b></span>';
   var calo=N.filter(function(o){return o.bigR&&o.Rv<0}).length,nb=cnt[0]+cnt[1]+cnt[2]+cnt[3];
   $('t-map').textContent='In '+calo+' quartieri su '+nb+' abitano meno bambini e ragazzi di nove anni fa';
   $('nn-map').textContent='In tutta Milano, dal 2015 al 2024: '+fv(pct(CITY.R24,CITY.R15))+' bambini e ragazzi di 3–13 anni.';
@@ -663,7 +663,7 @@ function schedaQ(){
 }
 
 /* ---------- quartieri: bambini contro alunni, quattro caselle ---------- */
-var QR='#d62027',QG='#00873f',QA='#f08a00';
+var QR='#1d64a8',QG='#F58220',QA='#9aa1ad';
 function quadrante(){
   var P=N.filter(function(o){return o.bigQ}),n=P.length;
   var W=Math.min(width('ch-quad'),640),mL=44,mR=10,mT=10,mB=50,pw=W-mL-mR,H=Math.round(Math.min(W*1.05,460)),ph=H-mT-mB;
@@ -741,7 +741,7 @@ function gestione(){
 }
 
 /* ---------- chi c'è in classe ---------- */
-var BCOL=[C.m4,C.teal,C.ora,C.m5],BTX=['#fff',C.ink,C.ink,'#fff'],BN=['meno del 10%','dal 10 al 25%','dal 25 al 50%','più della metà'];
+var BCOL=['#cfe2f3','#8fbbe3','#1d64a8','#0b3a6f'],BTX=[C.ink,C.ink,'#fff','#fff'],BN=['meno del 10%','dal 10 al 25%','dal 25 al 50%','più della metà'];
 function bande(){
   var W=width('ch-bande'),lw=84,pw=W-lw-2,rh=26,gh=24,H=3*(gh+2*rh+8),s=svgOpen(W,H),y=0,B=[];
   [0,1,2].forEach(function(k){var b=bande4(k);B.push(b);
@@ -925,7 +925,7 @@ function getJ(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)th
 
 var R,PT,MV,GEO,DI,PV,RP,RD=[];
 var EPOCA=['prima del 1950','dal 1950 al 1975','dopo il 1975'];
-var EPCOL=[C.m3,C.mi,C.m4];
+var EPCOL=['#0b3a6f','#4f93cf','#cfe2f3'];
 
 Promise.all([getJ('data/edifici_riepilogo.json'),getJ('data/edifici_punti.json'),getJ('data/maturita_voti.json'),getJ('data/nil.geojson'),getJ('data/disabilita_istat.json'),getJ('data/private_istat.json'),getJ('data/riepilogo.json')]).then(function(r){
   R=r[0];PT=r[1];MV=r[2];GEO=r[3];DI=r[4];PV=r[5];RP=r[6];
@@ -1144,13 +1144,13 @@ function edmap(){
   var cnt=[0,0,0],rad=W<500?4.5:5.5;
   [1,0,2].forEach(function(c){PT.forEach(function(p){if(p.c!==c)return;var q=pt(p.x,p.y);cnt[c]++;
     var anno=p.a?'Costruito nel '+p.a:'Costruito '+EPOCA[c];
-    s+='<circle cx="'+r1(q[0])+'" cy="'+r1(q[1])+'" r="'+rad+'" fill="'+EPCOL[c]+'" stroke="'+(c===0?C.ink:'#fff')+'" stroke-width="'+(c===0?1:1.2)+'"'+tp('<b>'+p.v+'</b><br>'+anno+(p.n!=null&&nome[p.n]?'<br>Quartiere: '+nome[p.n]:''))+' style="cursor:pointer"/>'})});
+    s+='<circle cx="'+r1(q[0])+'" cy="'+r1(q[1])+'" r="'+rad+'" fill="'+EPCOL[c]+'" stroke="'+(c===2?'#4f93cf':'#fff')+'" stroke-width="'+(c===2?1:1.2)+'"'+tp('<b>'+p.v+'</b><br>'+anno+(p.n!=null&&nome[p.n]?'<br>Quartiere: '+nome[p.n]:''))+' style="cursor:pointer"/>'})});
   var d=pt(9.1919,45.4642);
   s+='<rect x="'+r1(d[0]-4)+'" y="'+r1(d[1]-4)+'" width="8" height="8" fill="'+C.ink+'" stroke="#fff" stroke-width="1.5" pointer-events="none"/>'+T(d[0]+9,d[1]+5,'Duomo',{c:'halo',st:'font-size:12px;pointer-events:none'});
   $('ch-edmap').innerHTML=s+'</svg>';
   function km(p){var dx=(p.x-9.1919)*Math.cos(45.4642*Math.PI/180)*111.32,dy=(p.y-45.4642)*111.19;return Math.sqrt(dx*dx+dy*dy)}
   var med=[0,1,2].map(function(c){return median(PT.filter(function(p){return p.c===c}).map(km))});
-  $('lg-edmap').innerHTML=[0,1,2].map(function(c){return '<span><i class="dot" style="background:'+EPCOL[c]+(c===0?';border:1px solid '+C.ink:'')+'"></i>'+EPOCA[c]+' <b>&nbsp;'+cnt[c]+'</b></span>'}).join('')+'<span><i style="background:'+C.ink+'"></i>Duomo</span>';
+  $('lg-edmap').innerHTML=[0,1,2].map(function(c){return '<span><i class="dot" style="background:'+EPCOL[c]+(c===2?';border:1px solid #4f93cf':'')+'"></i>'+EPOCA[c]+' <b>&nbsp;'+cnt[c]+'</b></span>'}).join('')+'<span><i style="background:'+C.ink+'"></i>Duomo</span>';
   $('t-edmap').textContent='Gli edifici più vecchi stanno più vicini al Duomo';
   var nm=R.edifici_milano-PT.length;
   $('nn-edmap').innerHTML='Metà degli edifici costruiti prima del 1950 è entro '+f1(med[0])+' km dal Duomo in linea d’aria, contro '+f1(med[1])+' km per quelli del 1950–1975. Sulla mappa '+f0(PT.length)+' edifici su '+f0(R.edifici_milano)+': per gli altri '+f0(nm)+' non c’è una posizione sicura.';

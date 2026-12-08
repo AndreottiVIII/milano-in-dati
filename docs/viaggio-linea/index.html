@@ -118,7 +118,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
   <h3 id="t-fa"></h3>
   <p class="sub" id="s-fa"></p>
   <div class="lg" id="lg-fa"></div>
-  <div class="ch" id="ch-fa" role="img" aria-label="Schema della linea come sulla mappa del metrò: per ogni fermata una barra che dice se il quartiere sta sopra o sotto la mediana di Milano, con i salti più grandi evidenziati"></div>
+  <div class="ch" id="ch-fa" role="img" aria-label="Schema della linea come sulla mappa del metrò: per ogni fermata una barra che parte dalla mediana di Milano e dice di quanto il quartiere sta sopra o sotto, con i salti più grandi evidenziati"></div>
   <p class="note" id="nt-fa"></p>
   <p class="src" id="src-fa"></p>
 </div>
@@ -386,14 +386,15 @@ function trovaSalti(F,m,k){
 }
 
 /* ---------- A: la linea come sulla mappa del metrò ---------- */
+function scarto(id,d){var r=Math.round(d);return (id==='reddito'||id==='prezzo'||id==='alberi')?(r>0?'+':r<0?'−':'')+f0(Math.abs(r)):sg1(d)}
 function figA(){
   var m=IM[IND],F=fer(),n=F.length,W=width('ch-fa'),col=LC[LN.id],vals=F.map(function(f){return f.v[IND]}),ok=vals.filter(nn);
   var med=m.mediana,mx=0;ok.forEach(function(v){mx=Math.max(mx,Math.abs(v-med))});mx=mx||1;
-  var lx=16,nx=34,bx0=Math.round(W*.47),bx1=W-58,c=(bx0+bx1)/2,half=(bx1-bx0)/2-2,rh=26;
+  var lx=16,nx=34,bx0=Math.round(W*.47),bx1=W-72,c=(bx0+bx1)/2,half=(bx1-bx0)/2-2,rh=26;
   var J=trovaSalti(F,m,2),y=26,cy=[],gap={},gh={};
   F.forEach(function(f,i){cy[i]=y+rh/2;y+=rh;if(J[i]){var ln=wrapT(J[i].txt,W-nx-22,true);gh[i]=ln.length*15+14;gap[i]=y;y+=gh[i]}});
   var H=y+6,s=svgOpen(W,H);
-  s+=L(c,22,c,H-6,C.light,1.5,' stroke-dasharray="4 3"')+T(c,14,'mediana',{a:'middle',c:'m'});
+  s+=L(c,22,c,H-6,C.light,1.5,' stroke-dasharray="4 3"')+T(c,14,'mediana '+fv(IND,med),{a:'middle',c:'m'});
   // il tracciato
   for(var i=0;i<n-1;i++){s+=L(lx,cy[i],lx,cy[i+1],col,9,' stroke-linecap="butt"')}
   Object.keys(gap).forEach(function(k){k=+k;var g=gap[k],h=gh[k],ln=wrapT(J[k].txt,W-nx-22,true),mid=g+h/2;
@@ -405,13 +406,13 @@ function figA(){
     if(v!=null){var w=Math.max(5,Math.abs(v-med)/mx*half),up=v>=med;s+='<rect x="'+r1(up?c:c-w)+'" y="'+(yy-7)+'" width="'+r1(w)+'" height="14" fill="'+(up?CA:CB)+'"/>'}
     s+='<circle cx="'+lx+'" cy="'+yy+'" r="'+(term?8:6)+'" fill="#fff" stroke="'+(v==null?C.nd:C.ink)+'" stroke-width="'+(term?3.5:2.5)+'"/>';
     s+='<text x="'+nx+'" y="'+(yy+4)+'" style="font-size:12px;font-weight:'+(bold?700:400)+(v==null?';fill:'+C.mut:'')+'">'+esc(fitT2(f.n,bx0-nx-6,bold))+'</text>';
-    s+=T(W-2,yy+4,v==null?'':fvs(IND,v),{a:'end',st:'font-size:12px;font-weight:'+(ext?700:400)});
-    s+='<rect x="0" y="'+(yy-rh/2)+'" width="'+W+'" height="'+rh+'" fill="transparent"'+tip('<b>'+esc(f.n)+'</b><br>'+(f.nil_id==null?'fuori da Milano: nessun dato':esc(f.nil)+'<br>'+esc(m.et)+': <b>'+fv(IND,v)+'</b>'))+'/>'});
+    s+=T(W-2,yy+4,v==null?'':scarto(IND,v-med),{a:'end',st:'font-size:12px;font-weight:'+(ext?700:400)});
+    s+='<rect x="0" y="'+(yy-rh/2)+'" width="'+W+'" height="'+rh+'" fill="transparent"'+tip('<b>'+esc(f.n)+'</b><br>'+(f.nil_id==null?'fuori da Milano: nessun dato':esc(f.nil)+'<br>'+esc(m.et)+': <b>'+fv(IND,v)+'</b><br>scarto dalla mediana: '+scarto(IND,v-med)+' '+(m.unita==='%'?'punti':m.unita)))+'/>'});
   $('ch-fa').innerHTML=s+'</svg>';
   $('lg-fa').innerHTML='<span><i style="background:'+CB+'"></i>sotto la mediana di Milano</span><span><i style="background:'+CA+'"></i>sopra</span><span><i style="background:#FFD500;border:1.5px solid #000"></i>il salto più grande</span>';
   var tr=LN.d[0].tratti[IND];
   $('t-fa').textContent=tr?tr.testo:('Lungo la '+lab(LN)+' il dato cambia da '+fv(IND,Math.min.apply(null,ok))+' a '+fv(IND,Math.max.apply(null,ok)));
-  $('s-fa').textContent=lab(LN)+' da '+F[0].n+' a '+F[n-1].n+', dall’alto verso il basso. Ogni barra parte dalla linea tratteggiata, che è la mediana di Milano ('+fv(IND,med)+'): a destra in arancio sopra, a sinistra in blu sotto. Il valore è scritto a destra, in '+m.unita+'.';
+  $('s-fa').textContent=lab(LN)+' da '+F[0].n+' a '+F[n-1].n+', dall’alto verso il basso. Ogni barra parte dalla linea tratteggiata, che è la mediana di Milano ('+fv(IND,med)+'): a destra in arancio sopra, a sinistra in blu sotto. A destra è scritto lo scarto dalla mediana, in '+(m.unita==='%'?'punti percentuali':m.unita)+'.';
   var nf=F.filter(function(f){return f.nil_id==null}).length;
   $('nt-fa').textContent=nf?nf+' fermate sono fuori dal Comune di Milano e non hanno dati.':'';
   $('src-fa').textContent='Fonte: '+m.fonte+' ('+m.anno+'); orari ATM/AMAT, Comune di Milano (CC BY); quartieri: Comune di Milano (CC BY).';

@@ -115,12 +115,12 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <div class="fig">
   <h3 id="t-mappa"></h3>
   <p class="sub">Quota di abitazioni senza residenti in ogni quartiere, nel 2011 e nel 2023. Tocca un quartiere per i numeri.</p>
-  <p class="how">Come si legge: cinque colori, ognuno con quasi lo stesso numero di quartieri. Mostrano dove la quota è più alta, non quanto è salita: il metodo è cambiato.</p>
+  <p class="how">Come si legge: cinque tinte di blu, ognuna con quasi lo stesso numero di quartieri; più scuro, più case senza residenti. Mostrano dove la quota è più alta, non quanto è salita: il metodo è cambiato.</p>
   <div class="mp">
     <div><h4 id="h-m1"></h4><div class="ch" id="ch-m1" role="img" aria-label="Mappa dei quartieri di Milano colorati per quota di abitazioni senza residenti nel 2011"></div><div class="lg" id="lg-m1"></div></div>
     <div><h4 id="h-m2"></h4><div class="ch" id="ch-m2" role="img" aria-label="Mappa dei quartieri di Milano colorati per quota di abitazioni senza residenti nel 2023"></div><div class="lg" id="lg-m2"></div></div>
   </div>
-  <p class="src">Fonte: ISTAT, sezioni di censimento sommate per quartiere (CC BY 4.0); confini dei quartieri: Comune di Milano (CC BY). In grigio i quartieri con meno di 1.000 abitazioni (parchi e cascine): una percentuale su poche case non è affidabile.</p>
+  <p class="src">Fonte: ISTAT, sezioni di censimento sommate per quartiere (CC BY 4.0); confini dei quartieri: Comune di Milano (CC BY). A righe grigie i quartieri con meno di 1.000 abitazioni (parchi e cascine): una percentuale su poche case non è affidabile.</p>
 </div>
 
 <div class="fig" id="legame">
@@ -202,7 +202,7 @@ var DATA='data/';
 var CS=getComputedStyle(document.documentElement);
 function cv(n){return CS.getPropertyValue(n).trim()}
 var C={mi:cv('--mi'),m2:cv('--m2'),m3:cv('--m3'),m4:cv('--m4'),m5:cv('--m5'),ora:cv('--ora'),grid:cv('--grid'),axis:cv('--axis'),mut:cv('--mut'),ink:cv('--ink'),ink2:cv('--ink2'),light:'#c9ced6'};
-var MAPC=[C.m4,'#00A19A',C.m3,C.ora,C.m5];
+var MAPC=['#cfe2f3', '#8fbbe3', '#4f93cf', '#1d64a8', '#0b3a6f'];
 var YRS=[1991,2001,2011,2021,2023];
 var D,NF,N=[],BY={},NB=[],RD=[],sel=null;
 
@@ -381,12 +381,12 @@ function classi(idx){
 }
 function cls(q,br){var i=0;while(i<br.length&&q>br[i])i++;return i}
 function mappa(id,idx,anno){
-  var box=$(id),W=width(id),P=proj(W),H=P.H,br=classi(idx),cnt=[0,0,0,0,0],piccoli=0,s=svgOpen(W,H),sS='';
+  var box=$(id),W=width(id),P=proj(W),H=P.H,br=classi(idx),cnt=[0,0,0,0,0],piccoli=0,s=svgOpen(W,H)+'<defs><pattern id="rg-'+id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa1ad" stroke-width="1.6"/></pattern></defs>',sS='';
   N.forEach(function(o){if(o.a[idx]<1000)piccoli++;else cnt[cls(o.q[idx],br)]++});
   N.forEach(function(o){
     var few=o.a[idx]<1000,c=few?-1:cls(o.q[idx],br),isS=o.id===sel;
     var tp='<b>'+esc(o.n)+'</b> ('+anno+')<br>'+(few?'Meno di 1.000 abitazioni ('+f0(o.a[idx])+'): percentuale non affidabile':f1(o.q[idx])+'% senza residenti<br>'+f0(o.o[idx])+' su '+f0(o.a[idx])+' abitazioni');
-    var el='<path d="'+P.path(o.f)+'" fill="'+(few?'#e6e8ec':MAPC[c])+'" stroke="'+(isS?C.mi:'#fff')+'" stroke-width="'+(isS?3.5:0.8)+'" stroke-linejoin="round" data-n="'+o.id+'"'+tip(tp)+' style="cursor:pointer"/>';
+    var el='<path d="'+P.path(o.f)+'" fill="'+(few?'url(#rg-'+id+')':MAPC[c])+'" stroke="'+(isS?C.mi:'#fff')+'" stroke-width="'+(isS?3.5:0.8)+'" stroke-linejoin="round" data-n="'+o.id+'"'+tip(tp)+' style="cursor:pointer"/>';
     if(isS)sS=el;else s+=el;
   });
   s+=sS;
@@ -400,7 +400,7 @@ function mappa(id,idx,anno){
   box.innerHTML=s+'</svg>';
   var lg='',nm=['meno del '+f1(br[0])+'%','da '+f1(br[0])+' a '+f1(br[1])+'%','da '+f1(br[1])+' a '+f1(br[2])+'%','da '+f1(br[2])+' a '+f1(br[3])+'%','più del '+f1(br[3])+'%'];
   MAPC.forEach(function(c,i){lg+='<span><i style="background:'+c+'"></i>'+nm[i]+'<b>'+cnt[i]+'</b></span>'});
-  lg+='<span><i style="background:#e6e8ec"></i>poche abitazioni<b>'+piccoli+'</b></span>';
+  lg+='<span><i style="background:repeating-linear-gradient(45deg,#9aa1ad 0 1.6px,#fff 1.6px 4px);border:1px solid #9aa1ad"></i>poche abitazioni<b>'+piccoli+'</b></span>';
   $('lg-'+(idx===2?'m1':'m2')).innerHTML=lg;
   return cnt;
 }
@@ -555,7 +555,7 @@ function limiti(){
    '<b>2021 e 2023 sono stime, non conteggi.</b> Il censimento permanente usa registri e indagini a campione. Il totale per la città metropolitana ('+f0(I.non_occupate)+' non occupate su '+f0(I.totale)+', '+f1(I.quota)+'%) coincide con quello pubblicato dall’ISTAT, ma per sezioni e quartieri non esiste un controllo indipendente. La differenza tra 2021 e 2023 è piccola.',
    '<b>Case vuote o case di non residenti: due censimenti, due risposte.</b> Nel 2001 le abitazioni «occupate solo da non residenti» erano il '+f0(p1)+'% di quelle non occupate, nel 2011 il '+f0(p2)+'%. Un cambio così in dieci anni non è credibile come cambio di abitudini: più probabilmente è cambiato il modo di classificare (non verificato). Per questo non diamo una percentuale di «vere seconde case».',
    '<b>«Non occupata» non vuol dire «vuota».</b> Ci possono stare case in affitto a chi non è residente, case usate per lavoro, case in vendita o in ristrutturazione. E non vuol dire «disabitata da molto tempo»: il censimento non dice da quanto.',
-   '<b>Quartieri.</b> Sommare le sezioni per quartiere è esatto per il 2021 e il 2023. Per 1991, 2001 e 2011 ogni sezione è assegnata al quartiere con cui ha più area in comune (il codice delle sezioni cambia a ogni censimento): il 5,8% degli abitanti del 1991 sta in sezioni con meno del 90% dell’area dentro un solo quartiere (0,4% nel 2001, 0,1% nel 2011), quindi il 1991 è il meno preciso. Nei quartieri con meno di 1.000 abitazioni (parchi, cascine) le percentuali ballano e sono in grigio. Per i confronti restano 69 quartieri su 88 (almeno 2.000 abitazioni e 2.000 residenti).',
+   '<b>Quartieri.</b> Sommare le sezioni per quartiere è esatto per il 2021 e il 2023. Per 1991, 2001 e 2011 ogni sezione è assegnata al quartiere con cui ha più area in comune (il codice delle sezioni cambia a ogni censimento): il 5,8% degli abitanti del 1991 sta in sezioni con meno del 90% dell’area dentro un solo quartiere (0,4% nel 2001, 0,1% nel 2011), quindi il 1991 è il meno preciso. Nei quartieri con meno di 1.000 abitazioni (parchi, cascine) le percentuali ballano e sono a righe grigie. Per i confronti restano 69 quartieri su 88 (almeno 2.000 abitazioni e 2.000 residenti).',
    '<b>Classi delle mappe.</b> Sono calcolate separatamente per il 2011 e per il 2023, con quasi lo stesso numero di quartieri in ogni gruppo (cambia di uno o due per le soglie arrotondate). Per questo gli stessi colori nelle due mappe valgono quote diverse: sono scritte sotto ogni mappa.',
    '<b>Anni diversi, definizioni diverse.</b> Censimento al 31 dicembre; Airbnb a settembre 2026; Agenzia delle Entrate 2023 (dichiarazioni dei redditi); prezzi di vendita dell’ultimo semestre. I confronti tra fonti sono ordini di grandezza.',
    '<b>Airbnb è solo una parte.</b> Mancano gli altri portali e gli affitti diretti; la posizione degli annunci è spostata di circa 150 m; un annuncio non è una casa. Le case intere su Airbnb (22.309) e le non occupate del censimento (105.375) sono di date diverse e non sono lo stesso insieme. I dati per singolo annuncio non sono ripubblicati qui (le regole della comunità di Inside Airbnb lo chiedono): solo conteggi per quartiere.',

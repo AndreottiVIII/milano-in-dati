@@ -123,7 +123,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 
 <div class="fig">
   <h3 id="t-serie"></h3>
-  <p class="sub">Quanti residenti su 100 hanno una cittadinanza straniera, al 31 dicembre di ogni anno. L’asse non parte da zero.</p>
+  <p class="sub">Quanti residenti su 100 hanno una cittadinanza straniera, al 31 dicembre di ogni anno. L’asse parte da zero.</p>
   <div class="ch" id="ch-serie" role="img" aria-label="Linea: quota di residenti stranieri a Milano dal 1999 al 2025"></div>
   <ul class="notes" id="nt-serie"></ul>
   <details class="piu"><summary>Di più su questo grafico</summary><div class="in"><p id="pp-serie"></p></div></details>
@@ -132,11 +132,11 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 
 <div class="fig">
   <h3 id="t-omini"></h3>
-  <p class="sub">Su 100 stranieri, quanti hanno ciascuna cittadinanza. Il colore e il nome dicono quale. Muovi il cursore: le barre cambiano anno per anno.</p>
+  <p class="sub">Su 100 stranieri, quanti hanno ciascuna cittadinanza. Il nome dice quale; a colori le tre più numerose oggi (Egitto, Cina, Filippine). Muovi il cursore: le barre cambiano anno per anno.</p>
   <div class="sl"><label for="yr1">Anno: <b class="yv"></b></label><input class="yrng" id="yr1" type="range" min="0" max="26" step="1" value="26" aria-label="Anno"><div class="ex"><span>1999</span><span>2025</span></div></div>
   <div class="ch" id="ch-omini" role="img" aria-label="Barre: su 100 stranieri residenti a Milano, quanti hanno ciascuna cittadinanza nell’anno scelto"></div>
   <p class="note" id="nn-omini"></p>
-  <p class="src">Fonte: Comune di Milano, residenti per cittadinanza (CC BY). Le cifre sono arrotondate a numeri interi, quindi sommano 100. Le 10 cittadinanze più numerose nel 2025 hanno un colore; tutte le altre sono in grigio. Cittadinanza, non origine.</p>
+  <p class="src">Fonte: Comune di Milano, residenti per cittadinanza (CC BY). Le cifre sono arrotondate a numeri interi, quindi sommano 100. Egitto, Cina e Filippine, le tre più numerose nel 2025, hanno un colore; tutte le altre sono in grigio. Cittadinanza, non origine.</p>
 </div>
 
 <div class="fig">
@@ -144,7 +144,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
   <p class="sub">Le 10 cittadinanze straniere più numerose, anno per anno. Una linea sale quando sorpassa, scende quando è sorpassata. Tocca una linea per seguirla.</p>
   <div class="ch" id="ch-bump" role="img" aria-label="Classifica delle dieci cittadinanze straniere più numerose a Milano dal 1999 al 2025"></div>
   <p class="note" id="nn-bump"></p>
-  <details class="piu"><summary>Di più su questo grafico</summary><div class="in"><p>Le linee grigie sono cittadinanze che non hanno un colore nel resto della pagina.</p></div></details>
+  <details class="piu"><summary>Di più su questo grafico</summary><div class="in"><p>In colore Egitto, Cina e Filippine, le tre più numerose oggi. Le linee grigie sono le altre sette.</p></div></details>
   <p class="src">Fonte: Comune di Milano, residenti per cittadinanza al 31 dicembre (CC BY). Posizione tra le 30 cittadinanze più numerose nel 2025, che comprendono tutte quelle entrate nei primi dieci posti. Chi prende la cittadinanza italiana esce dal conteggio; una posizione che sale o scende non dice il perché.</p>
 </div>
 
@@ -596,7 +596,7 @@ function omini(){
   var W=width('ch-omini'),G=cityGroups(yi),bh=22,gap=8,H=G.length*(bh+gap),s=svgOpen(W,H),lw=0;
   G.forEach(function(g){lw=Math.max(lw,tw(g.oth?'Altre':g.l,13,true))});lw=Math.ceil(Math.min(lw+10,W*.4));
   var mx=Math.max.apply(null,G.map(function(g){return g.p})),X=function(v){return lw+v/mx*(W-lw-40)};
-  G.forEach(function(g,k){var y=k*(bh+gap),w=Math.max(3,X(g.p)-lw);
+  G.forEach(function(g,k){var y=k*(bh+gap),w=Math.max(3,X(g.p)-lw);g=Object.assign({},g,{col:(g.l==='Egitto'||g.l==='Cina'||g.l==='Filippine')?g.col:OTH});
     s+=T(0,y+bh/2+4.5,g.oth?'Altre':g.l,{c:'b',st:'font-size:13px'});
     s+=hbar(lw,lw+w,y,bh,g.col,tip('<b>'+g.l+'</b><br>'+g.q+' su 100 stranieri nel '+Y[yi]+(g.oth?'':'<br>'+f0(cnt(g.l,yi))+' residenti')));
     s+=T(lw+w+7,y+bh/2+5,g.q,{c:'b',st:'font-size:14px'})});
@@ -626,11 +626,11 @@ function bump(){
   for(var r=1;r<=10;r++)s+=L(px0,Yp(r),px1,Yp(r),C.grid);
   ((px1-px0)<260?[1999,2010,2025]:[1999,2005,2010,2015,2020,2025]).forEach(function(a){var i=Y.indexOf(a);s+=T(X(i),H-6,a,{a:i===0?'start':i===NY-1?'end':'middle',c:'m'})});
   /* ordine: prima le grigie, poi le colorate, poi la scelta */
-  names.sort(function(a,b){return (PB[a]?1:0)-(PB[b]?1:0)});
+  names.sort(function(a,b){var t=function(l){return (l==='Egitto'||l==='Cina'||l==='Filippine')?1:0};return t(a)-t(b)});
   if(HB){names=names.filter(function(l){return l!==HB});names.push(HB)}
   var after='';
   names.forEach(function(l){
-    var col=PB[l]?PB[l].col:C.gry,on=!HB||HB===l,wd=PB[l]?3.5:2.2;
+    var tre=(l==='Egitto'||l==='Cina'||l==='Filippine'),col=tre?PB[l].col:C.gry,on=!HB||HB===l,wd=tre?3.5:2.2;
     var segs=[],cur=[];
     for(var i=0;i<NY;i++){if(R[l][i]<=10)cur.push(i);else{if(cur.length)segs.push(cur);cur=[]}}
     if(cur.length)segs.push(cur);
@@ -1076,7 +1076,6 @@ function esteroSerie(){
   [80000,90000,100000].forEach(function(g){s+=L(m.l,Y(g),m.l+pw,Y(g))+T(m.l+pw,Y(g)-4,f0(g/1000)+' mila',{a:'end',c:'m'})});
   an.forEach(function(a,i){s+=T(X(i),H-8,a,{a:i===0?'start':i===n-1?'end':'middle',c:'m'})});
   var d='M'+v.map(function(x,i){return r1(X(i))+' '+r1(Y(x))}).join('L');
-  s+='<path d="'+d+'L'+r1(X(n-1))+' '+r1(m.t+ph)+'L'+r1(X(0))+' '+r1(m.t+ph)+'Z" fill="#f4a4a9" opacity=".45"/>';
   s+='<path d="'+d+'" fill="none" stroke="'+C.mi+'" stroke-width="3.6" stroke-linejoin="round"/>';
   v.forEach(function(x,i){s+='<circle cx="'+r1(X(i))+'" cy="'+r1(Y(x))+'" r="'+(i===0||i===n-1?5:3.4)+'" fill="'+C.mi+'"/>'});
   s+=T(X(0),Y(v[0])+24,f0(v[0]),{a:'start',c:'halo',st:'fill:'+C.mi+';font-size:14px'});

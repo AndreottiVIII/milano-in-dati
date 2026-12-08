@@ -170,8 +170,8 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <p class="intro">Aree metropolitane europee, PIL per abitante in standard di potere d'acquisto: si tiene conto del fatto che in alcuni paesi la vita costa meno. Fatta 100 la media dell'Unione europea.</p>
 <div class="fig">
   <h3 id="t-europa"></h3>
-  <p class="sub">Ogni riga è una città: cerchio vuoto il 2000, pallino pieno il 2021; verde se sale rispetto alla media europea, rosso se scende.</p>
-  <div class="lg"><span><i class="ring"></i>2000</span><span><i class="dot" style="background:var(--ink)"></i>2021</span><span><i class="ln" style="background:var(--su)"></i>sale</span><span><i class="ln" style="background:var(--giu)"></i>scende</span></div>
+  <p class="sub">Ogni riga è una città: cerchio vuoto il 2000, pallino pieno il 2021; arancio se sale rispetto alla media europea, blu se scende.</p>
+  <div class="lg"><span><i class="ring"></i>2000</span><span><i class="dot" style="background:var(--ink)"></i>2021</span><span><i class="ln" style="background:#F58220"></i>sale</span><span><i class="ln" style="background:#1d64a8"></i>scende</span></div>
   <div class="pick"><label for="sel-citta">Scegli una città</label><select id="sel-citta"></select></div>
   <div class="ch" id="ch-europa" role="img" aria-label="Pallini collegati: indice del PIL per abitante, media UE uguale a 100, di 22 aree metropolitane europee nel 2000 e nel 2021"></div>
   <p class="say" id="say-europa"></p>
@@ -464,8 +464,6 @@ function quota(){
   var s=svgOpen(W,H);
   [9,10,11,12,13].forEach(function(v){s+=L(m.l,Y(v),m.l+pw,Y(v))+T(m.l-5,Y(v)+4,v+'%',{a:'end',c:'m'})});
   [2000,2005,2010,2015,2023].forEach(function(a){s+=T(X(a),H-8,a,{a:a===2000?'start':a===2023?'end':'middle',c:'m'})});
-  /* area rossa sotto la linea di Milano, spezzata nel 2008 */
-  [[0,7],[8,23]].forEach(function(r){var p=[];for(var i=r[0];i<=r[1];i++)p.push(r1(X(2000+i))+' '+r1(Y(q[i])));s+='<path d="M'+r1(X(2000+r[0]))+' '+r1(Y(lo))+'L'+p.join('L')+'L'+r1(X(2000+r[1]))+' '+r1(Y(lo))+'Z" fill="'+C.mi+'" opacity=".16"/>'});
   s+=salto(X,m.t,m.t+ph);
   var ser=[{a:qm,col:C.m4,w:2.6,nm:['Milano + Monza','e Brianza']},{a:q,col:C.mi,w:3.6,nm:['Milano']}];
   ser.forEach(function(sr){
@@ -496,7 +494,7 @@ function quota(){
 /* ---------- 2. classifica del PIL a testa, anno per anno ---------- */
 function anno(){
   var box=$('ch-anno'),W=width('ch-anno'),P=D.pc,y=SEL.anno,i=y-2000;
-  var CT=[['Milano',C.mi],['Roma',C.m4],['Bologna',C.ora],['Torino',C.m5],['Napoli',C.teal],['Italia',C.ink]];
+  var CT=[['Milano',C.mi],['Roma',C.gry],['Bologna',C.gry],['Torino',C.gry],['Napoli',C.gry],['Italia',C.ink]];
   var items=CT.map(function(c){return{n:c[0],col:c[1],v:P[c[0]][i],i:100*P[c[0]][i]/P.Italia[i]}}).sort(function(a,b){return b.v-a.v});
   var rh=42,bh=26,lw=64,vmax=75000,pw=W-lw-74,H=items.length*rh+4,s=svgOpen(W,H);
   [0,25000,50000,75000].forEach(function(v){var x=lw+v/vmax*pw;s+=L(x,0,x,H-4,v===0?C.axis:C.grid)});
@@ -563,14 +561,14 @@ function europa(){
   [60,100,140,180,220].forEach(function(v){s+=L(X(v),top-6,X(v),H-4,v===100?C.ink:C.grid,v===100?1.6:1)+T(X(v),top-12,v,{a:'middle',c:v===100?'b':'m'})});
   s+=T(X(100),12,'media europea = 100',{a:'middle',c:'k'});
   E.forEach(function(e,k){
-    var y=top+k*rh,cy=y+rh/2,d=e.v2021-e.v2000,isM=e.tipo==='mi',sel=e.nome===SEL.citta,col=d===0?C.ink2:d>0?C.m2:C.mi;
+    var y=top+k*rh,cy=y+rh/2,d=e.v2021-e.v2000,isM=e.tipo==='mi',sel=e.nome===SEL.citta,col=d===0?C.ink2:d>0?C.ora:'#1d64a8';
     if(isM)s+='<rect x="0" y="'+(y+1)+'" width="'+W+'" height="'+(rh-2)+'" fill="'+C.mi+'" opacity=".14"/>';
     if(sel)s+='<rect x="1" y="'+(y+1)+'" width="'+(W-2)+'" height="'+(rh-2)+'" fill="none" stroke="'+C.ink+'" stroke-width="2.2"/>';
     s+=T(2,cy+4.5,e.nome,{c:'b',st:isM?'fill:'+C.mi:''});
     if(d!==0)s+=L(X(e.v2000),cy,X(e.v2021),cy,col,isM?7:4.5,' stroke-linecap="round"');
     s+='<circle cx="'+r1(X(e.v2000))+'" cy="'+r1(cy)+'" r="'+(isM?7:5.5)+'" fill="#fff" stroke="'+C.ink2+'" stroke-width="2.4"/>';
     s+='<circle cx="'+r1(X(e.v2021))+'" cy="'+r1(cy)+'" r="'+(isM?8:6.5)+'" fill="'+col+'"'+(isM?' stroke="'+C.ink+'" stroke-width="2"':'')+'/>';
-    s+=T(W,cy+4.5,sg0(d),{a:'end',c:d>0?'up':d<0?'dn':'b'});
+    s+=T(W,cy+4.5,sg0(d),{a:'end',c:'b',st:d>0?'fill:#a8510a':d<0?'fill:#1d64a8':''});
     s+=T(W-34,cy+4.5,f0(e.v2000)+' → '+f0(e.v2021),{a:'end',c:'m'});
     s+='<rect x="0" y="'+y+'" width="'+W+'" height="'+rh+'" fill="transparent"'+tip('<b>'+e.nome+'</b><br>2000: '+f0(e.v2000)+'<br>2021: '+f0(e.v2021)+'<br>Cambio: '+sg0(d)+' punti')+'/>';
   });
