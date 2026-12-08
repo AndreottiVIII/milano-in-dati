@@ -853,7 +853,7 @@
         h.appendChild(document.createTextNode('Sullo stesso tema · ' + (nomiTemi[mia.tema] || '')));
         var riga = document.createElement('p');
         stesse.forEach(function (s, k) {
-          if (k) { var sep = document.createElement('span'); sep.className = 'mv-sep'; sep.setAttribute('aria-hidden', 'true'); sep.textContent = '·'; riga.appendChild(sep); }
+          if (k) { var sep = document.createElement('span'); sep.className = 'mv-sep'; sep.setAttribute('aria-hidden', 'true'); sep.textContent = '·'; riga.appendChild(sep); riga.appendChild(document.createTextNode(' ')); }
           var a = document.createElement('a');
           a.href = new URL(s.path, rootUrl).href;
           a.textContent = s.label;
