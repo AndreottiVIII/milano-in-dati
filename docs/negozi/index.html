@@ -145,9 +145,9 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <p class="intro">Il Comune ha pubblicato aperture e cessazioni di attività per un solo anno, il 2018. Non si può dire se sia un anno tipico.</p>
 <div class="fig">
   <h3 id="t-2018"></h3>
-  <p class="sub">Per ogni tipo di attività, le avviate e le cessate nel 2018. La scala dà più spazio ai numeri piccoli: le distanze non sono proporzionali.</p>
-  <div class="lg"><span><i class="dot" style="background:var(--ink)"></i>avviate</span><span><i class="dot" style="background:#fff;border:2px solid var(--ink)"></i>cessate</span><span><i class="ln" style="background:var(--sutx)"></i>più avviate</span><span><i class="ln" style="background:var(--giu)"></i>più cessate</span></div>
-  <div class="ch" id="ch-2018" role="img" aria-label="Pallini collegati: attività avviate e cessate nel 2018 per tipo"></div>
+  <p class="sub">Per ogni tipo di attività, le avviate e le cessate nel 2018. Le barre partono da zero e mostrano la differenza tra avviate e cessate: arancio più avviate, blu più cessate.</p>
+  <div class="lg"><span><i style="background:#F58220"></i>più avviate che cessate</span><span><i style="background:#1d64a8"></i>più cessate che avviate</span></div>
+  <div class="ch" id="ch-2018" role="img" aria-label="Barre da zero: differenza tra attività avviate e cessate nel 2018 per tipo; le case vacanza e i negozi hanno i saldi più alti"></div>
   <p class="note" id="nn-2018"></p>
   <p class="src">Fonte: Comune di Milano, aperture e cessazioni di attività economiche e commerciali, 2018 (licenza: CC BY). Una cessazione non è sempre una chiusura: può essere anche un cambio di gestione.</p>
 </div>
@@ -434,7 +434,7 @@ function proj(W){
   }
   return{W:W,H:H,P:P,path:path};
 }
-var CL=['#5CB3F2','#2C93E0','#0072BC','#004F8C','#002F57'];
+var CL=['#cfe2f3','#8fbbe3','#4f93cf','#1d64a8','#0b3a6f'];
 var SEL=null;
 function bounds(){
   var v=D.quartieri.map(function(q){return q.negozi}).sort(function(a,b){return a-b}),n=v.length;
@@ -544,19 +544,19 @@ function vie(){
 
 /* ---------- 6. pallini collegati: 2018 ---------- */
 function s2018(){
-  var box=$('ch-2018'),W=width('ch-2018'),rows=D.s2018.slice().sort(function(a,b){return b.saldo-a.saldo}),rh=62,top=4,H=top+rows.length*rh+22,lm=8,rm=14,pw=W-lm-rm,vmax=2000;
-  function X(v){return lm+Math.sqrt(v/vmax)*pw}
+  var box=$('ch-2018'),W=width('ch-2018'),rows=D.s2018.slice().sort(function(a,b){return b.saldo-a.saldo}),rh=62,top=4,H=top+rows.length*rh+22,lm=8,rm=14,pw=W-lm-rm,vmax=2000,vmin=-60;
+  function X(v){return lm+(v-vmin)/(vmax-vmin)*pw}
   var s=svgOpen(W,H),ay=top+rows.length*rh;
-  [0,50,200,500,1000,2000].forEach(function(v){s+=L(X(v),top,X(v),ay,C.grid)+T(X(v),ay+16,f0(v),{a:v===0?'start':v===2000?'end':'middle',c:'m'})});
+  [500,1000,1500,2000].forEach(function(v){s+=L(X(v),top,X(v),ay,C.grid)+T(X(v),ay+16,f0(v),{a:v===2000?'end':'middle',c:'m'})});
   rows.forEach(function(r,k){
-    var y=top+k*rh,pos=r.saldo>=0,col=pos?C.su:C.giu,yy=y+40;
+    var y=top+k*rh,pos=r.saldo>=0,col=pos?'#F58220':'#1d64a8',tcol=pos?'#c75a00':'#1d64a8',yy=y+46,x0=X(0),x1=X(r.saldo),bx=Math.min(x0,x1),bw=Math.max(Math.abs(x1-x0),3);
     s+=T(lm,y+16,esc(r.attivita),{c:'b'});
-    s+=T(lm,y+31,f0(r.avvii)+' avviate, '+f0(r.cessazioni)+' cessate, saldo '+sg0(r.saldo),{c:'m',st:'fill:'+(pos?C.su:C.giu)+';font-weight:700'});
-    s+=L(X(r.cessazioni),yy,X(r.avvii),yy,col,4,' stroke-linecap="round"');
-    s+='<circle cx="'+r1(X(r.cessazioni))+'" cy="'+yy+'" r="6" fill="#fff" stroke="'+C.ink+'" stroke-width="2.5"/>';
-    s+='<circle cx="'+r1(X(r.avvii))+'" cy="'+yy+'" r="6" fill="'+C.ink+'"/>';
+    s+=T(lm,y+31,f0(r.avvii)+' avviate, '+f0(r.cessazioni)+' cessate, saldo '+sg0(r.saldo),{c:'m',st:'fill:'+tcol+';font-weight:700'});
+    s+='<rect x="'+r1(bx)+'" y="'+(yy-7)+'" width="'+r1(bw)+'" height="14" fill="'+col+'"/>';
+    s+=L(X(0),yy-10,X(0),yy+10,C.ink,1.5);
     s+='<rect x="0" y="'+y+'" width="'+W+'" height="'+rh+'" fill="transparent"'+tip('<b>'+esc(r.attivita)+'</b><br>Avviate: '+f0(r.avvii)+'<br>Cessate: '+f0(r.cessazioni)+'<br>Differenza: '+sg0(r.saldo))+'/>';
   });
+  s+=L(lm,ay,W-rm,ay,C.axis)+T(X(0),ay+16,'0',{a:'middle',c:'b'});
   box.innerHTML=s+'</svg>';
   var n=a18('Negozi'),cv_=a18('Case vacanza'),neg=rows.filter(function(r){return r.saldo<0}).map(function(r){return r.attivita.toLowerCase()});
   $('t-2018').textContent=(n.saldo>0?'Nel 2018 più negozi avviati che cessati; ':'Nel 2018 sono stati avviati '+f0(n.avvii)+' negozi e ne sono cessati '+f0(n.cessazioni)+'; ')+'solo '+neg.join(' e ')+' hanno più cessazioni che avvii';

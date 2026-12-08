@@ -109,7 +109,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <h2 id="storia">Dal 1880 a oggi</h2>
 <div class="fig">
   <h3 id="t-storia"></h3>
-  <p class="sub">Nati e morti ogni 1.000 abitanti, dal 1880 al 2024. Verde: più nati che morti; rosso: più morti che nati.</p>
+  <p class="sub">Nati e morti ogni 1.000 abitanti, dal 1880 al 2024. Arancio: più nati che morti; blu: più morti che nati.</p>
   <div class="lg" id="lg-storia"></div>
   <div class="ch" id="ch-storia" role="img" aria-label="Due linee: nati e morti ogni 1.000 abitanti a Milano dal 1880 al 2024, con lo spazio tra le linee verde o rosso"></div>
   <ol class="notes" id="nt-storia"></ol>
@@ -213,7 +213,7 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
   <div class="lg" id="lg-mappa" style="margin-top:10px"></div>
   <div class="ch" id="ch-mappa" role="img" aria-label="Mappa dei quartieri di Milano colorati per bambini nati ogni 1.000 abitanti"></div>
   <p class="note" id="nn-sel2"></p>
-  <p class="src">Fonte: Comune di Milano, nati vivi da madri residenti e residenti per quartiere (CC BY). Ogni valore è la media di tre anni, perché in un quartiere piccolo i nati di un solo anno sono pochi. In grigio i 18 quartieri con meno di 3.000 residenti (parchi, aree quasi senza abitanti).</p>
+  <p class="src">Fonte: Comune di Milano, nati vivi da madri residenti e residenti per quartiere (CC BY). Ogni valore è la media di tre anni, perché in un quartiere piccolo i nati di un solo anno sono pochi. A righe grigie i 18 quartieri con meno di 3.000 residenti (parchi, aree quasi senza abitanti).</p>
 </div>
 
 <!-- ============ 4 ============ -->
@@ -419,7 +419,7 @@ function storia(){
   var box=$('ch-storia'),W=width('ch-storia'),H=W<500?380:400,m={l:36,r:50,t:70,b:26},y0=S80[0].a,y1=S80[S80.length-1].a,hi=35;
   var pw=W-m.l-m.r,ph=H-m.t-m.b,X=function(a){return m.l+(a-y0)/(y1-y0)*pw},Y=function(v){return m.t+ph-v/hi*ph};
   var s=svgOpen(W,H),i;
-  var VERDE=C.m2,ROSSO=C.mi;
+  var VERDE='#F58220',ROSSO='#1d64a8';
   [0,10,20,30].forEach(function(v){s+=L(m.l,Y(v),W-m.r,Y(v),v===0?C.axis:C.grid)+T(m.l-6,Y(v)+4,v,{a:'end',c:'m'})});
   function quad(xl,xr,ya1,ya2,yb1,yb2,col){return '<path d="M'+r1(xl)+' '+r1(Y(ya1))+'L'+r1(xr)+' '+r1(Y(ya2))+'L'+r1(xr)+' '+r1(Y(yb2))+'L'+r1(xl)+' '+r1(Y(yb1))+'Z" fill="'+col+'" fill-opacity=".45"/>'}
   for(i=0;i<S80.length-1;i++){
@@ -741,18 +741,18 @@ function bolle(){
 
 /* ---------- 7. mappa a colori, con gli anni da scegliere ---------- */
 var BIN=[6,8,10,12];
-var RAMP=['#e4f5ea','#a8e0bd','#5cc383','#00A651','#006b34'],TXT=['#0b0d12','#0b0d12','#0b0d12','#fff','#fff'];
+var RAMP=['#cfe2f3','#8fbbe3','#4f93cf','#1d64a8','#0b3a6f'],TXT=['#0b0d12','#0b0d12','#0b0d12','#fff','#fff'];
 var BN=['meno di 6','da 6 a 8','da 8 a 10','da 10 a 12','12 e più'];
 function bcl(v){var c=0;BIN.forEach(function(b){if(v>=b)c++});return c}
 function mappa(){
-  var box=$('ch-mappa'),W=width('ch-mappa'),i=+$('anno-sl').value-A[0],P=proj(W),H=P.H,s=svgOpen(W,H),sS='',lab='',cnt=[0,0,0,0,0],piccoli=0;
+  var box=$('ch-mappa'),W=width('ch-mappa'),i=+$('anno-sl').value-A[0],P=proj(W),H=P.H,s=svgOpen(W,H)+'<defs><pattern id="rg-nasc" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa1ad" stroke-width="1.6"/></pattern></defs>',sS='',lab='',cnt=[0,0,0,0,0],piccoli=0;
   $('anno-v').textContent=per(i);
   var cr=cityRate(i);
   var usedL=[];
   if(sel){var so=BY[sel],sb=P.bb(so.f),st=so.sn+(so.big?' '+f1(rate(so,i)):''),sw2=tw(st,13,true),sx2=Math.min(Math.max(sb.x,sw2/2+2),W-sw2/2-2),sy2=Math.max(14,Math.min(H-4,sb.y-sb.h/2-5));usedL.push({x0:sx2-sw2/2-4,x1:sx2+sw2/2+4,y0:sy2-14,y1:sy2+5})}
   N.forEach(function(o){var isS=o.id===sel,v=rate(o,i),c=o.big?bcl(v):-1,b=P.bb(o.f);if(c>=0)cnt[c]++;else piccoli++;
     var tp='<b>'+esc(o.n)+'</b><br>'+(o.big?f1(v)+' nati ogni 1.000 abitanti ('+per(i)+')<br>Milano: '+f1(cr):'Meno di 3.000 residenti: non confrontabile');
-    var el='<path d="'+P.path(o.f)+'" fill="'+(c>=0?RAMP[c]:C.light)+'" stroke="'+(isS?C.mi:'#fff')+'" stroke-width="'+(isS?3.5:0.8)+'" stroke-linejoin="round" data-n="'+o.id+'"'+tip(tp)+' style="cursor:pointer"/>';
+    var el='<path d="'+P.path(o.f)+'" fill="'+(c>=0?RAMP[c]:'url(#rg-nasc)')+'" stroke="'+(isS?C.mi:'#fff')+'" stroke-width="'+(isS?3.5:0.8)+'" stroke-linejoin="round" data-n="'+o.id+'"'+tip(tp)+' style="cursor:pointer"/>';
     if(isS)sS=el;else s+=el;
     if(c>=0&&!isS&&b.w>=34&&b.h>=19){var cc=P.cen(o.f),tl=f1(v),lw2=tw(tl,12,true)+4,lx=Math.min(Math.max(cc[0],lw2/2+2),W-lw2/2-2),ly=cc[1]+4,bx={x0:lx-lw2/2,x1:lx+lw2/2,y0:ly-12,y1:ly+3};
       if(!usedL.some(function(u){return u.x1>bx.x0&&u.x0<bx.x1&&u.y1>bx.y0&&u.y0<bx.y1})){usedL.push(bx);lab+=T(lx,ly,tl,{a:'middle',st:'font-size:12px;font-weight:700;pointer-events:none;fill:'+TXT[c]})}}});
@@ -760,10 +760,10 @@ function mappa(){
   if(sel){var o=BY[sel],b=P.bb(o.f),v=rate(o,i),t=o.sn+(o.big?' '+f1(v):''),w=tw(t,13,true),x=Math.min(Math.max(b.x,w/2+2),W-w/2-2),y=Math.max(14,Math.min(H-4,b.y-b.h/2-5));
     s+='<g pointer-events="none">'+T(x,y,esc(t),{a:'middle',c:'halo',st:'font-size:13px'})+'</g>'}
   box.innerHTML=s+'</svg>';
-  $('lg-mappa').innerHTML=BN.map(function(n,k){return '<span><i style="background:'+RAMP[k]+'"></i>'+n+' <b>&nbsp;'+cnt[k]+'</b></span>'}).join('')+'<span><i style="background:'+C.light+'"></i>pochi residenti <b>&nbsp;'+piccoli+'</b></span>';
+  $('lg-mappa').innerHTML=BN.map(function(n,k){return '<span><i style="background:'+RAMP[k]+'"></i>'+n+' <b>&nbsp;'+cnt[k]+'</b></span>'}).join('')+'<span><i style="background:repeating-linear-gradient(45deg,#9aa1ad 0 1.6px,#fff 1.6px 4px);border:1px solid #9aa1ad"></i>pochi residenti <b>&nbsp;'+piccoli+'</b></span>';
   var low=cnt[0]+cnt[1],low0=N.filter(function(o){return o.big&&bcl(rate(o,2))<=1}).length;
   $('t-mappa').textContent='In '+low+' quartieri su '+CT.nB+' nascono meno di 8 bambini ogni 1.000 abitanti; nel '+per(2)+' erano '+low0;
-  $('s-mappa').textContent='Nati in un anno ogni 1.000 abitanti, media di tre anni: il numero è il valore del quartiere (Milano: '+f1(cr)+'). Accanto ai colori, quanti quartieri.';
+  $('s-mappa').textContent='Nati in un anno ogni 1.000 abitanti, media di tre anni: il numero è il valore del quartiere (Milano: '+f1(cr)+'). Più scuro il blu, più nati; a righe grigie i quartieri con pochi residenti. Accanto ai colori, quanti quartieri.';
 }
 
 /* ---------- il tuo quartiere ---------- */
@@ -845,7 +845,7 @@ function metodo(){
    '<b>Genitori sposati o no:</b> ISTAT, interfaccia pubblica IstatData, iscritti in anagrafe per nascita, province, 2002-2025. Nati da genitori non sposati = tutti i nati meno quelli da genitori sposati tra loro, su 100 nati. Per la cittadinanza dei genitori si usa la tavola per stato civile e cittadinanza: nati con mamma e papà tutti e due sposati; la loro somma coincide con i nati da genitori sposati dell’altra tavola, con uno scarto massimo di 12 nati in un anno per l’Italia. Il totale dei nati è lo stesso in cinque tavole ISTAT diverse, e i nati di cittadinanza straniera sono, ogni anno, quelli con mamma e papà stranieri.',
    '<b>Il 2026 finora:</b> ISTAT, interfaccia pubblica IstatData, bilancio demografico mensile dei comuni, nati vivi, maschi e femmine insieme, dal 2019 ad agosto 2026. Per ogni anno si sommano i mesi da gennaio ad agosto. Controlli: maschi più femmine danno il totale in ogni mese; i dodici mesi di ogni anno dal 2019 al 2025 danno il totale dell’anno; la stessa tavola presa dal cruscotto ISTAT e uno scarico ISTAT di novembre 2026 (2019-2024) danno gli stessi numeri, uguali anche ai nati ISTAT già in questa pagina.',
    '<b>Posto in classifica:</b> i 70 quartieri con almeno 3.000 residenti, in ordine dal valore più alto. Per il calo, in ordine dal calo più forte tra 2003-2005 e 2022-2024.',
-   '<b>Nati e morti dal 1880:</b> tassi di natalità e mortalità del Comune, ogni 1.000 abitanti, anno per anno. Lo spazio tra le linee è colorato anno per anno: verde se la natalità è sopra la mortalità, rosso se è sotto; nei punti in cui le linee si incrociano il colore cambia al punto d’incrocio. I morti in numero vengono dal movimento della popolazione del Comune.',
+   '<b>Nati e morti dal 1880:</b> tassi di natalità e mortalità del Comune, ogni 1.000 abitanti, anno per anno. Lo spazio tra le linee è colorato anno per anno: arancio se la natalità è sopra la mortalità, blu se è sotto; nei punti in cui le linee si incrociano il colore cambia al punto d’incrocio. I morti in numero vengono dal movimento della popolazione del Comune.',
    '<b>Pagina costruita da un programma</b> che legge i file scaricati e scrive i file della sezione «File». Ogni numero ha la sua origine nel file con tutti i numeri della pagina.'
   ];
   $('metodo-lista').innerHTML=M.map(function(t){return '<li>'+t+'</li>'}).join('');

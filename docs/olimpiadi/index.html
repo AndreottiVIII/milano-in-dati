@@ -308,9 +308,9 @@ var C={mi:cv('--mi'),m2:cv('--m2'),m3:cv('--m3'),m4:cv('--m4'),m5:cv('--m5'),ora
 var FASI=['concluso','in esecuzione','in gara','in progettazione'];
 var FNOME={'concluso':'Conclusa','in esecuzione':'Lavori in corso','in gara':'In gara','in progettazione':'In progetto'};
 var FBREVE={'concluso':'Conclusa','in esecuzione':'Lavori','in gara':'Gara','in progettazione':'Progetto'};
-var FCOL={'concluso':C.m2,'in esecuzione':C.m3,'in gara':C.m4,'in progettazione':C.m5};
-var FTXT={'concluso':'#fff','in esecuzione':'#0b0d12','in gara':'#fff','in progettazione':'#fff'};
-var TERR=[{k:'Lombardia',n:'Lombardia',c:C.mi},{k:'Area Dolomitica - Veneto',n:'Veneto',c:C.m2},{k:'Area Dolomitica - Trento',n:'Trento',c:C.m4},{k:'Area Dolomitica - Bolzano',n:'Bolzano',c:C.m5}];
+var FCOL={'concluso':'#0b3a6f','in esecuzione':'#1d64a8','in gara':'#4f93cf','in progettazione':'#8fbbe3'};
+var FTXT={'concluso':'#fff','in esecuzione':'#fff','in gara':'#0b0d12','in progettazione':'#0b0d12'};
+var TERR=[{k:'Lombardia',n:'Lombardia',c:C.ora},{k:'Area Dolomitica - Veneto',n:'Veneto',c:C.m2},{k:'Area Dolomitica - Trento',n:'Trento',c:C.teal},{k:'Area Dolomitica - Bolzano',n:'Bolzano',c:C.m5}];
 var TN={};TERR.forEach(function(t){TN[t.k]=t.n});
 var D,M,RD=[],SEL={t:null,op:null};
 /* ---------- formattazione ---------- */
@@ -414,7 +414,7 @@ function highlights(){
   var tot=D.meta.tot_mln,fa=D.fase,fi=D.finalita,lo=D.territori['Lombardia'],top=D.top[0],dopo=D.fine_dal_2027;
   var T_=[
     {c:'#E30613',h:'t-soldi',n:f2(tot/1000),u:'miliardi',p:'di euro previsti per '+D.meta.n+' opere, tra Lombardia, Veneto e Trentino-Alto Adige.'},
-    {c:'#00A651',h:'t-fase',n:String(fa['concluso'].n),u:'opere',p:'concluse su '+D.meta.n+', ma valgono solo il '+pct(100*fa['concluso'].mln/tot)+' dei soldi: '+f0(fa['concluso'].mln)+' milioni.'},
+    {c:FCOL['concluso'],h:'t-fase',n:String(fa['concluso'].n),u:'opere',p:'concluse su '+D.meta.n+', ma valgono solo il '+pct(100*fa['concluso'].mln/tot)+' dei soldi: '+f0(fa['concluso'].mln)+' milioni.'},
     {c:'#FFD500',h:'t-eredita',n:f0(100*fi['Eredità'].mln/tot),u:'%',p:'della spesa è per l’«eredità» (strade, ferrovie, altro). Le '+fi['Giochi'].n+' opere per le gare valgono il '+f0(100*fi['Giochi'].mln/tot)+'%.'},
     {c:'#0072BC',h:'t-mappa',n:String(D.in_milano),u:'opere',p:'dentro il comune di Milano. Sono '+lo.n+' in Lombardia ('+mld2(lo.mln)+' miliardi), '+D.territori['Veneto'].n+' in Veneto e '+D.territori['Trentino-Alto Adige'].n+' in Trentino-Alto Adige.'},
     {c:'#7B3FA0',h:'t-grandi',n:f0(top.mln),u:'milioni',p:'costa l’opera più cara, la «'+corto(top.nome)+'». Il progetto è ancora in corso di scrittura.'},
@@ -483,10 +483,10 @@ function fase(){
   s+=t2.s;
   /* parentesi: finite e non ancora partite */
   var g0=t2.segs[0],g2=t2.segs[2],xe=W-2,yb=204;
-  s+='<path d="M0 '+(yb-6)+'V'+yb+'H'+r1(g0.w-3)+'V'+(yb-6)+'" fill="none" stroke="'+C.m2+'" stroke-width="3"/>';
+  s+='<path d="M0 '+(yb-6)+'V'+yb+'H'+r1(g0.w-3)+'V'+(yb-6)+'" fill="none" stroke="'+FCOL['concluso']+'" stroke-width="3"/>';
   s+=T(0,yb+20,'Già finite',{c:'b'})+T(0,yb+37,f0(vm[0])+' milioni, il '+f0(100*vm[0]/tot)+'%',{c:'m',st:'font-size:12px'});
   var np=vm[2]+vm[3];
-  s+='<path d="M'+r1(g2.x+3)+' '+(yb-6)+'V'+yb+'H'+xe+'V'+(yb-6)+'" fill="none" stroke="'+C.m5+'" stroke-width="3"/>';
+  s+='<path d="M'+r1(g2.x+3)+' '+(yb-6)+'V'+yb+'H'+xe+'V'+(yb-6)+'" fill="none" stroke="'+FCOL['in gara']+'" stroke-width="3"/>';
   s+=T(xe,yb+20,'Lavori non ancora partiti',{a:'end',c:'b'})+T(xe,yb+37,mld2(np)+' miliardi, il '+f0(100*np/tot)+'%',{a:'end',c:'m',st:'font-size:12px'});
   box.innerHTML=s+'</svg>';
   var q25=100*fa['concluso'].mln/tot;
@@ -778,7 +778,7 @@ function pendenza(){
     var badge='+'+mesi+' mesi',bw=tw(badge,15,true);
     s+=T(0,y+14,esc(cut(breve(p.nome),W-bw-10,13,true)),{c:'b h',st:'font-size:13px'});
     s+=T(W-2,y+14,badge,{a:'end',c:'h',st:'font-size:15px;font-weight:800'});
-    s+='<rect x="'+r1(x0)+'" y="'+(ly-6)+'" width="'+r1(Math.max(x1-x0,2))+'" height="12" rx="6" fill="'+C.m3+'" stroke="#7a6600" stroke-width="1.2"/>';
+    s+='<rect x="'+r1(x0)+'" y="'+(ly-6)+'" width="'+r1(Math.max(x1-x0,2))+'" height="12" rx="6" fill="'+FCOL['in esecuzione']+'" stroke="#0b3a6f" stroke-width="1.2"/>';
     s+='<circle cx="'+r1(x0)+'" cy="'+ly+'" r="8" fill="#fff" stroke="'+C.ink+'" stroke-width="3"/><circle cx="'+r1(x1)+'" cy="'+ly+'" r="8" fill="'+C.ink+'"/>';
     var d=meseAnno(p.scad)+' → '+meseAnno(p.fine),dw=tw(d,12,false),dx=Math.min(Math.max((x0+x1)/2,dw/2+1),W-dw/2-1);
     s+=T(dx,ly+28,d,{a:'middle',c:'m h'});
@@ -789,12 +789,12 @@ function pendenza(){
   var mx=Math.max.apply(null,ms),mn=Math.min.apply(null,ms);
   $('t-pendenza').textContent='Per nove cantieri la scadenza dei Giochi era solo la prima tappa: i lavori sono ancora in corso';
   $('nn-pendenza').textContent='Non si può dire che siano «in ritardo»: nei dati non c’è la data prevista all’inizio, e molte scadenze erano la fine di una prima fase.';
-  $('pp-pendenza').textContent='Le scadenze cadevano prima o durante i Giochi. Dalla scadenza alla fine lavori passano da '+f0(mn)+' a '+f0(mx)+' mesi: i lavori finiscono tra '+meseAnno(P[0].fine)+' e '+meseAnno(P[P.length-1].fine)+'. Le barre sono gialle perché sono tutti cantieri in corso.';
+  $('pp-pendenza').textContent='Le scadenze cadevano prima o durante i Giochi. Dalla scadenza alla fine lavori passano da '+f0(mn)+' a '+f0(mx)+' mesi: i lavori finiscono tra '+meseAnno(P[0].fine)+' e '+meseAnno(P[P.length-1].fine)+'. Le barre hanno il colore dei lavori in corso perché sono tutti cantieri in corso.';
 }
 
 /* ---------- 11. aeroporti: tabella a colori ---------- */
 var MESI=['Gen','Feb','Mar','Apr','Mag'];
-var HC=[{col:'#F58220',tx:'#0b0d12',l:'meno passeggeri'},{col:'#4DA3DD',tx:'#0b0d12',l:'da 0 a 5% in più'},{col:'#0072BC',tx:'#fff',l:'da 5 a 10% in più'},{col:'#00386b',tx:'#fff',l:'oltre il 10% in più'}];
+var HC=[{col:'#8fbbe3',tx:'#0b0d12',l:'meno passeggeri'},{col:'#fbd3a8',tx:'#0b0d12',l:'da 0 a 5% in più'},{col:'#f7a24e',tx:'#0b0d12',l:'da 5 a 10% in più'},{col:'#c75a00',tx:'#fff',l:'oltre il 10% in più'}];
 function hcl(v){return v<0?0:v<5?1:v<10?2:3}
 function aerei(){
   var box=$('ch-aerei'),W=width('ch-aerei'),lw=64,cw=(W-lw)/5,rh=46,gp=3,hd=60;

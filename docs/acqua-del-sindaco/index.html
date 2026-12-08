@@ -186,11 +186,12 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <div class="ris" id="esito" aria-live="polite"><span class="note" id="caric">Caricamento dell'elenco dei civici&hellip;</span></div>
 <div class="fig">
   <h3 id="t-mappa"></h3>
-  <p class="sub">Le quattro zone di rete: scegli la sostanza e leggi il valore tipico degli ultimi 12 mesi. Il cerchio nero è il tuo indirizzo.</p>
+  <p class="sub">Le quattro zone di rete: scegli la sostanza e leggi il valore tipico degli ultimi 12 mesi; più scuro, più alto. Il cerchio nero è il tuo indirizzo.</p>
   <div class="pick"><label for="par-mappa">Sostanza</label><select id="par-mappa"></select></div>
-  <div class="ch" id="ch-mappa" role="img" aria-label="Mappa dei quartieri di Milano divisa nelle quattro zone di rete dell'acqua"></div>
+  <div class="lg" id="lg-mappa"></div>
+  <div class="ch" id="ch-mappa" role="img" aria-label="Mappa dei quartieri di Milano divisa nelle quattro zone di rete dell'acqua, colorate dal valore più basso (chiaro) al più alto (scuro)"></div>
   <p class="note" id="n-mappa"></p>
-  <details class="piu"><summary>Di più su questo grafico</summary><div class="in"><p id="pp-mappa"></p><p>Ogni zona ha il suo colore, sempre lo stesso nella pagina.</p></div></details>
+  <details class="piu"><summary>Di più su questo grafico</summary><div class="in"><p id="pp-mappa"></p><p>Nella mappa il colore dice il valore della sostanza scelta: più scuro, più alto. Le zone hanno invece un colore proprio, sempre lo stesso, negli altri grafici.</p></div></details>
   <p class="src">Zone: ricostruite dai civici (Comune di Milano, «civici aggregati per zone MM», foto del 2022, CC BY 4.0); confini non ufficiali, approssimati. Quartieri: Comune di Milano (CC BY). Valori: MM Spa, mediana di ottobre 2025 &ndash; settembre 2026.</p>
 </div>
 
@@ -619,21 +620,27 @@ function mappa(){
   function P(lon,lat){return [4+(lon-b[0])*cl*sc,4+(b[3]-lat)*sc]}
   MPJ=P;
   function path(g){var d='';rings(g).forEach(function(po){po.forEach(function(r){d+='M'+r.map(function(c){var q=P(c[0],c[1]);return r1(q[0])+' '+r1(q[1])}).join('L')+'Z'})});return d}
-  var s=svgOpen(W,H),lab='';
+  var BLU=['#cfe2f3','#8fbbe3','#4f93cf','#1d64a8','#0b3a6f'],vv=[],anyNo=false;
+  ZC.forEach(function(z){var q=A.sched[z][k];if(q.n&&!q.ns&&num(q.med))vv.push(q.med);else anyNo=true});
+  var vmin=Math.min.apply(null,vv),vmax=Math.max.apply(null,vv);
+  function zc(z){var q=A.sched[z][k];if(!(q.n&&!q.ns&&num(q.med)))return -1;return vmax>vmin?Math.min(4,Math.floor((q.med-vmin)/(vmax-vmin)*5)):2}
+  var s=svgOpen(W,H)+'<defs><pattern id="rg-acqua" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa1ad" stroke-width="1.6"/></pattern></defs>',lab='';
   GJ.features.forEach(function(f){
     var z=f.properties.c,sd=A.sched[z][k],ok=sd.n&&!sd.ns,on=(z===ZSEL);
     var t='<b>Zona '+esc(ZN[z].n)+'</b><br>'+esc(p.n)+': '+(ok?fv(sd.med,p)+' '+esc(p.u)+' (valore tipico, '+fv(sd.min,p)+'&ndash;'+fv(sd.max,p)+')':'sotto soglia')+'<br>confini approssimati';
-    s+='<path d="'+path(f.geometry)+'" fill="'+ZCOL[z]+'" fill-opacity="'+(on?1:.66)+'" stroke="none"'+tip(t)+'/>';
+    s+='<path d="'+path(f.geometry)+'" fill="'+(zc(z)<0?'url(#rg-acqua)':BLU[zc(z)])+'" stroke="none"'+tip(t)+'/>';
   });
   NIL.features.forEach(function(f){s+='<path d="'+path(f.geometry)+'" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width=".7" pointer-events="none"/>'});
   GJ.features.forEach(function(f){
     var z=f.properties.c,sd=A.sched[z][k],ok=sd.n&&!sd.ns,c=centroide(f.geometry),q=P(c[0],c[1]);
     s+='<path d="'+path(f.geometry)+'" fill="none" stroke="#000" stroke-width="'+(z===ZSEL?3:1.5)+'"'+(z===ZSEL?'':' stroke-dasharray="6 4"')+' pointer-events="none"/>';
-    lab+=T(q[0],q[1]-2,esc(ZN[z].n),{a:'middle',c:'wl'})+T(q[0],q[1]+15,ok?fv(sd.med,p)+' '+esc(p.u):'sotto soglia',{a:'middle',c:'wl'});
+    var tst=zc(z)<3?'fill:#0b0d12;stroke:#fff;stroke-width:3px':'';
+    lab+=T(q[0],q[1]-2,esc(ZN[z].n),{a:'middle',c:'wl',st:tst})+T(q[0],q[1]+15,ok?fv(sd.med,p)+' '+esc(p.u):'sotto soglia',{a:'middle',c:'wl',st:tst});
   });
   s+=lab;
   if(PIN){var q2=P(PIN.lon,PIN.lat);s+='<circle cx="'+r1(q2[0])+'" cy="'+r1(q2[1])+'" r="9" fill="#fff" stroke="#000" stroke-width="3.5"'+tip('<b>'+esc(PIN.t)+'</b>')+'/><circle cx="'+r1(q2[0])+'" cy="'+r1(q2[1])+'" r="3.5" fill="#000" pointer-events="none"/>'}
   $('ch-mappa').innerHTML=s+'</svg>';
+  $('lg-mappa').innerHTML=vv.length>1?'<span>valore più basso</span>'+BLU.map(function(c){return '<span style="margin-right:-10px"><i style="background:'+c+';border-radius:0;margin:0"></i></span>'}).join('')+'<span>più alto</span>'+(anyNo?'<span><i style="background:repeating-linear-gradient(45deg,#9aa1ad 0 1.6px,#fff 1.6px 4px);border:1px solid #9aa1ad"></i>sotto soglia</span>':''):(anyNo?'<span><i style="background:repeating-linear-gradient(45deg,#9aa1ad 0 1.6px,#fff 1.6px 4px);border:1px solid #9aa1ad"></i>sotto soglia</span>':'');
   var v=ZC.map(function(z){return{z:z,s:A.sched[z][k]}}).filter(function(x){return x.s.n&&!x.s.ns}).sort(function(a,c){return a.s.med-c.s.med});
   $('t-mappa').textContent=v.length>1?p.n+': valore più basso nella zona '+ZN[v[0].z].n+', più alto nella zona '+ZN[v[v.length-1].z].n:p.n+': sotto soglia in tutte le zone';
   $('n-mappa').innerHTML='I confini delle zone sono ricostruiti dai civici: vicino ai confini, e nei parchi, possono sbagliare di qualche centinaio di metri. Per sapere la zona di un indirizzo usa la ricerca qui sopra.';

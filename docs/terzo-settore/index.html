@@ -612,7 +612,7 @@ function vbar(x,w,y0,y1,col,extra){
 }
 
 var CM,D,NG,EN,N=[],BY={},sel=null,EL='ap',MIL={},ENR=[],SHOW=12;
-var PUR=['#dcc9ea','#b48ad0','#7B3FA0','#43205c'];
+var PUR=['#cfe2f3','#8fbbe3','#1d64a8','#0b3a6f']; /* scala blu del sito */
 var EXN={ap:{n:'a',p:'ap',t:'Associazioni del registro del Comune',desc:'Associazioni e enti del Terzo settore nel Registro anagrafico delle associazioni del Comune (795, di cui 677 con sede legale a Milano e indirizzo riconosciuto). L’iscrizione è volontaria: è una parte piccola e non rappresentativa di tutte le associazioni.'},
  cp:{n:'c',p:'cp',t:'Cooperative sociali (albo del Comune)',desc:'Cooperative sociali dell’Albo del Comune (277, di cui 274 con il quartiere indicato dal Comune). Sono le cooperative sociali iscritte all’albo, non tutte quelle del RUNTS.'},
  gp:{n:'g',p:'gp',t:'Persone giuridiche (Regione)',desc:'Associazioni, fondazioni e altri enti con personalità giuridica riconosciuta dalla Regione Lombardia, con sede a Milano (338 nell’elenco, 305 con il quartiere dedotto dall’indirizzo). Ha poche voci e molte sono fondazioni.'}};
@@ -707,9 +707,9 @@ function mappa(){
   $('t-mappa').textContent=E.t+': '+f1(top[k])+' ogni 10.000 abitanti a '+top.sn+', il valore più alto';
   $('s-mappa').textContent='Numero ogni 10.000 abitanti, quartiere per quartiere. Tocca un quartiere per i suoi numeri.';
   $('pp-mappa').textContent=E.desc;
-  $('lg-mappa').innerHTML=lgd([{c:PUR[0],t:'fino a '+f1(b[0]),n:cnt[0]},{c:PUR[1],t:f1(b[0])+'-'+f1(b[1]),n:cnt[1]},{c:PUR[2],t:f1(b[1])+'-'+f1(b[2]),n:cnt[2]},{c:PUR[3],t:'oltre '+f1(b[2]),n:cnt[3]},{c:'#f4f5f7',t:'nessuno',n:cnt[4]},{c:'#cfd3da',t:'pochi residenti',n:cnt[5]}]);
-  mapDraw({box:'ch-mappa',feats:NG.features,id:function(f){return f.properties.i},sel:sel,
-    fill:function(f){var c=clsE(BY[f.properties.i],b);return c===-2?'#cfd3da':c===-1?'#f4f5f7':PUR[c]},stroke:'#c6cad1',
+  $('lg-mappa').innerHTML=lgd([{c:PUR[0],t:'fino a '+f1(b[0]),n:cnt[0]},{c:PUR[1],t:f1(b[0])+'-'+f1(b[1]),n:cnt[1]},{c:PUR[2],t:f1(b[1])+'-'+f1(b[2]),n:cnt[2]},{c:PUR[3],t:'oltre '+f1(b[2]),n:cnt[3]},{c:'#f4f5f7',t:'nessuno',n:cnt[4]},{c:'repeating-linear-gradient(45deg,#9aa1ad 0 1.6px,#fff 1.6px 4px);border:1px solid #9aa1ad',t:'pochi residenti',n:cnt[5]}]);
+  mapDraw({box:'ch-mappa',under:function(){return '<defs><pattern id="rg-ts" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa1ad" stroke-width="1.6"/></pattern></defs>'},feats:NG.features,id:function(f){return f.properties.i},sel:sel,
+    fill:function(f){var c=clsE(BY[f.properties.i],b);return c===-2?'url(#rg-ts)':c===-1?'#f4f5f7':PUR[c]},stroke:'#c6cad1',
     tip:function(f){var o=BY[f.properties.i];return '<b>'+esc(o.sn)+'</b><br>'+(o.cl===1?f1(o[k])+' ogni 10.000 abitanti ('+f0(o[kn])+' in tutto)':f0(o[kn])+' in tutto: pochi residenti ('+f0(o.ab)+'), non in classifica')},
     lab:function(f,bb){var o=BY[f.properties.i],c=clsE(o,b);if(c<2||bb.w<30||bb.h<17)return null;return{t:fp(o[k]),col:'#fff'}}});
   var d=D.duomo,aD=BY[1]?BY[1].a:14;
@@ -721,13 +721,13 @@ function scheda(){
   if(!sel){r.className='ris';r.innerHTML='Scrivi il nome del tuo quartiere qui sopra, oppure tocca la mappa: ti dico quante associazioni, cooperative sociali e persone giuridiche ci sono nei tre elenchi.';return}
   var o=BY[sel],E=EXN[EL],h='<b class="big">'+esc(o.sn)+'</b>'+f0(o.ab)+' residenti.<p>Nei tre elenchi: <b>'+f0(o.a)+'</b> associazioni del registro del Comune, <b>'+f0(o.c)+'</b> cooperative sociali, <b>'+f0(o.g)+'</b> persone giuridiche'+(o.o?', '+f0(o.o)+' ONG della Regione':'')+'. Gli elenchi non si sommano.</p>';
   if(o.cl!==1){h+='<p>Meno residenti degli altri quartieri: non è in classifica e il numero ogni 10.000 non è confrontabile.</p>';r.className='ris';r.innerHTML=h;return}
-  var P=[pairB('pm1',E.t+' ogni 10.000 abitanti',o[E.p],MIL[E.n]*1,C.m5,f1,'')];
+  var P=[pairB('pm1',E.t+' ogni 10.000 abitanti',o[E.p],MIL[E.n]*1,PUR[2],f1,'')];
   r.className='ris m';r.innerHTML=h+P.map(function(p){return p.h}).join('');P.forEach(function(p){p.draw()});
 }
 
 /* ---------- settori: rettangoli ---------- */
 function settori(){
-  var G=D.registro_comune,S=G.settori,COL=[C.m4,C.m2,C.ora,C.m5,C.teal,C.mi,C.bro,C.mag,C.m3,C.gry];
+  var G=D.registro_comune,S=G.settori,COL=[C.m4,C.m2,C.ora,C.m5,C.teal,'#2B3A67',C.bro,C.mag,C.m3,C.gry];
   $('t-settori').textContent='Un’associazione su quattro del registro del Comune si occupa di '+S[0].t+'; poi '+S[1].t+' e '+S[2].t;
   var W=width('ch-settori'),H=Math.round(Math.min(Math.max(W*.8,260),400)),rc=squarify(S.map(function(x,i){return{v:x.n,x:x,i:i}}),0,0,W,H),s=svgOpen(W,H),lab='';
   rc.forEach(function(r){var x=r.it.x,col=COL[r.it.i%COL.length],tx=col===C.m3||col===C.gry?'k':'w';

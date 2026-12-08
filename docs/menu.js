@@ -182,6 +182,7 @@
     { path: 'ambrogini/', label: 'Tutti gli Ambrogini', tema: 'cultura', d: 'chi ha ricevuto le civiche benemerenze dal 1946 a oggi: donne, enti, mestieri, sindaci' },
     { path: 'aula/', label: 'Chi c’è in aula a Palazzo Marino', tema: 'politica', d: 'presenze e voti nome per nome dei consiglieri sulle delibere dal 2021: chi c\'è, chi vota contro il gruppo, le delibere che dividono' },
     { path: 'amministratori/', label: 'Chi governa Milano', tema: 'politica', d: 'sindaci dal 1946, consiglieri e giunta: donne, età, titoli' },
+    { path: 'gemellaggi/', label: 'Con chi è gemellata Milano', tema: 'politica', d: 'le città gemellate secondo il Comune: quando sono state firmate, cosa si fa davvero, l\'elenco che cambia e le città che compaiono solo su Wikidata' },
     { path: 'consiglio/', label: 'Consiglio comunale', tema: 'politica', d: 'presenze e partecipazione al voto dei consiglieri, 2016-2026' },
     { path: 'elezioni/', label: 'Elezioni', tema: 'politica', d: 'i risultati dal 1946; per zona e per sezione dal 1979, per quartiere dal 2016' },
     { path: 'voto-reddito/', label: 'Voto e reddito', tema: 'politica', d: 'come votano le zone ricche e povere di Milano, dal 2016' },
