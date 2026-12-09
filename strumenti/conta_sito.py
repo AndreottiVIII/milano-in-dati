@@ -174,7 +174,7 @@ ANNI = {
     'viaggio-linea': (None, None), 'attesa-fermata': (None, None), 'anno-covid': (None, None),
     'storia-case': (None, None), 'storia-centro': (None, None), 'oltre-il-reddito': (None, None),
     'sport': (None, None), 'dati-importanti': (None, None), 'elenco': (None, None), 'il-sito': (None, None),
-    'fonti': (None, None), 'milanese': (None, None), 'peste': (1630, 1630), 'stazioni': (2015, 2025), 'bombardamenti': (1943, 2023), 'ambrogini': (1946, 2026), 'cinque-per-mille': (2019, 2025), 'come-stanno': (2018, 2024), 'spesa-sociale': (2015, 2023), 'ivg': (2010, 2024), 'taxi': (2005, 2026), 'fuori-sede': (2010, 2025), 'eta-palazzi': (2020, 2025), 'aula': (2021, 2026), 'gemellaggi': (1961, 2026), 'rumore': (2012, 2025), 'cause-morte': (2010, 2023), 'infortuni': (2010, 2025), 'dopo-il-2019': (2015, 2025),
+    'fonti': (None, None), 'milanese': (None, None), 'peste': (1630, 1630), 'stazioni': (2015, 2025), 'bombardamenti': (1943, 2023), 'ambrogini': (1946, 2026), 'cinque-per-mille': (2019, 2025), 'come-stanno': (2018, 2024), 'spesa-sociale': (2015, 2023), 'ivg': (2010, 2024), 'taxi': (2005, 2026), 'fuori-sede': (2010, 2025), 'eta-palazzi': (2020, 2025), 'aula': (2021, 2026), 'gemellaggi': (1961, 2026), 'laurea': (2014, 2023), 'grandi-aziende': (2012, 2024), 'pensioni': (2015, 2022), 'coppie': (2021, 2021), 'felicita': (2001, 2025), 'rumore': (2012, 2025), 'cause-morte': (2010, 2023), 'infortuni': (2010, 2025), 'dopo-il-2019': (2015, 2025),
     'voli': (1995, 2024), 'altezze': (2012, 2020), 'velocita': (2026, 2026), 'sharing': (2011, 2025), 'senza-dimora': (2001, 2023), 'anziani': (2025, 2026),
 }
 SOLO_PAGINA = {'milano-trema'}
