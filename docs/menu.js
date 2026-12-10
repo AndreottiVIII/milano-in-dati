@@ -120,6 +120,7 @@
     { path: 'occupazione/', label: 'Il lavoro che c’è', tema: 'soldi', d: 'chi lavora, quanto durano i contratti, donne e uomini, giovani' },
     { path: 'lavoro/', label: 'Il lavoro per quartiere', tema: 'soldi', d: 'occupati, disoccupati, pensionati e casalinghe dal 1991, quartiere per quartiere' },
     { path: 'economia/', label: 'Milano in Italia e in Europa', tema: 'soldi', d: 'quanto pesa l’economia di Milano sull’Italia e in Europa' },
+    { path: 'classifiche/', label: 'Milano nelle classifiche del mondo', tema: 'soldi', d: 'dove sta Milano nelle classifiche delle città: turismo, finanza, studenti, qualità della vita, ambiente, innovazione, con il link alla fonte di ogni posizione' },
     { path: 'imprese/', label: 'Imprese che nascono e muoiono', tema: 'soldi', d: 'iscrizioni e chiusure di imprese per settore dal 2000' },
     { path: 'negozi/', label: 'I negozi di Milano', tema: 'soldi', d: 'quanti negozi ci sono, dove e di che tipo, e i mercati' },
     { path: 'olimpiadi/', label: 'Le Olimpiadi, a cose fatte', tema: 'soldi', d: 'le 98 opere dei Giochi: quante sono finite, dove sono, quanto costano' },
