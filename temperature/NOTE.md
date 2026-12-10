@@ -102,3 +102,16 @@ Fonti trovate: Maugeri, Buffoni e Chlistovsky 2002 (storia delle osservazioni, C
 - Non ho scaricato i testi completi degli articoli Maugeri 2002 (non aperti): chi ha accesso all'università o a Springer può leggere le date esatte dei cambi.
 - Non scaricati gli archivi ECA&D interi (5,2 GB, tutta Europa).
 - Non scaricati gli altri sensori ARPA di Milano (Zavattari, Juvara, Marche, Feltre, Lambrate).
+
+## Aggiornamento del 10/12/2026 (dati fino al 9 dicembre)
+
+Perche' la tessera in home era ferma al 28 ottobre: i dati si rifanno a mano (nessun programma parte da solo) e il testo della tessera sta scritto a mano in `docs/temi.json`.
+Rifatto cosi', senza cambiare la cucitura (`splice.json` invariato):
+1. `python -I -X utf8 scripts/arpa_download.py 647i-nhxk 5897 raw/arpa/brera_5897_647i-nhxk_2026-12-10.csv` (dataset ARPA «Dati sensori meteo», CC0; ora parte dall'11/5/2026 e arriva al 10/12: il file del 29/10 resta, perche' `build_daily.py` toglie i doppioni per orario).
+2. `python -I -X utf8 discrepanza/scripts/build_daily.py raw discrepanza/out/giornalieri_tutte_fonti.csv`
+3. `python -I -X utf8 discrepanza/scripts/giunzione.py discrepanza/out/giornalieri_tutte_fonti.csv discrepanza/out`
+4. `scripts/rigenera.ps1` (costruisci_serie + statistiche).
+Controllo: i file di `docs/temperature/data/` cambiati sono solo quelli che toccano il 2026 (annuale, clima, finora, giorni, mensile, meta, records, giorni/2020, giorni/ordinati/10-11-12); tutti gli altri sono identici byte per byte. `DATA_SCARICO` in `statistiche.py` e' scritto a mano: aggiornato a 2026-12-10.
+Esito: 2026 fino al 9/12, media 17,8 C, ancora il primo di 264 anni (secondo il 2022, 17,5 C). 313 giorni confrontati su 343 (mancano 29 giorni di marzo e 1 di maggio).
+
+Come renderlo automatico (non fatto): un solo programma mensile che (a) scarica `647i-nhxk` per il sensore 5897 con nome col mese, (b) lancia build_daily, giunzione e rigenera.ps1, (c) riscrive il testo della tessera in `temi.json` dai numeri di `finora.json` (media, data, anno precedente) e (d) lancia dopo_pubblicazione. Va fatto girare almeno una volta al mese: il dataset ARPA «mese in corso» e' una finestra mobile di circa 7 mesi (oggi parte dall'11/5) e i giorni piu' vecchi spariscono se non si scaricano in tempo. `scarica_2026.py` e i vicini ARPA non servono per la serie; la verifica con Linate (`linate_2026.py`, Ogimet, 25 secondi tra una richiesta e l'altra) resta ferma al 28/10 ed e' un controllo a parte.

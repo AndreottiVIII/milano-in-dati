@@ -2,8 +2,10 @@
 e scrive pulito/incidenti_geo.csv.gz con le sole colonne che servono (niente eta' dei conducenti).
 Uso: python -I -X utf8 prepara.py <ABS cartella bici-auto-mezzi> <ABS cartella incroci>
 Il file di partenza (out/f4_incidenti_geo.pkl) nasce da: microdati ISTAT / Regione Lombardia (CC BY 4.0) + registro civici del Comune (CC BY) + OpenStreetMap (ODbL)."""
-import sys, pickle
+import sys, os, pickle
 import pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chiave import chiave_via   # chiave stabile delle vie (parole ordinate), vedi chiave.py
 F7, S = sys.argv[1], sys.argv[2]
 df = pickle.load(open(F7 + '/out/f4_incidenti_geo.pkl', 'rb'))
 has = lambda codes: df.va.isin(codes) | df.vb.isin(codes) | df.vc.isin(codes)
@@ -11,7 +13,7 @@ o = pd.DataFrame({'anno': df.anno, 'mese': df.mese})
 o['livello'] = df.livello                      # civico | civico_approx | incrocio | incrocio_approx | strada | nessuna
 o['lon'] = df.lon.round(6); o['lat'] = df.lat.round(6)
 o['via1'] = df.via1.fillna(''); o['via2'] = df.via2.fillna('')
-o['via1_k'] = df.via1_k.astype(str).where(df.via1_k.notna(), ''); o['via2_k'] = df.via2_k.astype(str).where(df.via2_k.notna(), '')
+o['via1_k'] = df.via1_k.map(chiave_via); o['via2_k'] = df.via2_k.map(chiave_via)   # prima: str(tupla con frozenset), ordine instabile; ora 'corso|aires|buenos'
 o['multi'] = df.multi.astype(int); o['fuzzy'] = df.fuzzy.astype(int)
 o['interse'] = df.interse                      # 1 incrocio 2 rotatoria 3 intersez. segnalata 4 con semaforo/vigile 5 non segnalata 6 passaggio a livello | 7 rettilineo 8 curva 9 dosso 10 pendenza 11-12 galleria
 o['natura'] = df.natura                        # 5 = investimento di pedone

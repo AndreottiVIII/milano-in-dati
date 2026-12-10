@@ -12,9 +12,11 @@ from pyproj import Transformer
 from shapely.geometry import shape
 from shapely.ops import transform as sh_transform
 S = sys.argv[1]
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from chiave import chiave_via   # chiave stabile delle vie (parole ordinate), vedi chiave.py
 ANNI = list(range(2010, 2025))
 df = pd.read_csv(S + '/pulito/incidenti_geo.csv.gz', keep_default_na=False)
-df['via1_k'] = df.via1_k.astype(str); df['via2_k'] = df.via2_k.astype(str)
+df['via1_k'] = df.via1_k.map(chiave_via); df['via2_k'] = df.via2_k.map(chiave_via)   # idempotente: gia' stabili se prodotti da prepara.py
 T = Transformer.from_crs(4326, 32632, always_xy=True)
 BUONI = ['civico', 'civico_approx', 'incrocio', 'incrocio_approx']
 df['buono'] = df.livello.isin(BUONI)
@@ -135,7 +137,8 @@ R['persistenza'] = {'top20_2010_14_ancora_top20_2020_24': int(len(set(top1.id) &
 
 # ------------------------------------------------------------ 4. vie
 vie = pd.read_csv(S + '/pulito/ref_vie_km_filone7.csv', sep=';', encoding='utf-8-sig')
-vie['key'] = vie.key.astype(str)
+vie['key'] = vie.key.map(chiave_via)   # il file del filone 7 ha il testo di un frozenset con ordine casuale: lo si porta alla chiave stabile
+assert vie.key.is_unique, 'chiavi duplicate nel file delle lunghezze'
 K = df[df.livello != 'nessuna']
 cnt = collections.defaultdict(collections.Counter)
 def addrow(k, r):
@@ -148,6 +151,7 @@ for r in K.itertuples():
     for k in ks:
         if k not in ('', 'None'): addrow(k, r)
 V = pd.DataFrame([{'key': k, **c} for k, c in cnt.items()]).merge(vie[['key', 'nome', 'km', 'cl']], on='key')
+print('vie con incidenti:', len(cnt), '- unite alla lunghezza:', len(V), '- senza lunghezza:', len(cnt) - len(V))
 for c in ('inc', 'feriti', 'morti', 'ped', 'ped_feriti', 'ped_morti', 'bici', 'moto', 'p3'): V[c] = V[c].fillna(0).astype(int)
 V['inc_km_anno'] = V.inc / V.km / 15; V['p3_km_anno'] = V.p3 / V.km / 5; V['ped_km_anno'] = V.ped / V.km / 15
 V = V.sort_values('inc', ascending=False)

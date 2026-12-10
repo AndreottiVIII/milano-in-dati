@@ -28,7 +28,7 @@ splice = json.load(open(splice_path, encoding='utf-8-sig'))
 
 MIN_GIORNI_ANNO = 330
 MIN_FRAZ_MESE = 0.80
-DATA_SCARICO = '2026-10-29'
+DATA_SCARICO = '2026-12-10'
 MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre',
         'novembre', 'dicembre']
 

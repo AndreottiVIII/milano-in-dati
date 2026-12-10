@@ -1,15 +1,18 @@
 """Nuovi dati aggregati per la pagina Incroci (solo nuovi file in docs/incroci/data/). Nessuna riga per singolo incidente.
-Uso: python -I -X utf8 genera_dati.py"""
-import json, collections, os
+Uso: python -I -X utf8 dati_pagina_v2.py [<cartella di uscita>]"""
+import json, collections, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from chiave import chiave_via   # chiave stabile delle vie (parole ordinate), vedi chiave.py
 import numpy as np, pandas as pd, shapely
 from shapely.geometry import shape
 from scipy.spatial import cKDTree
 from pyproj import Transformer
 R = r'C:\Users\davide\Desktop\ClaudeTower\milano-in-dati'
 S = R + r'\incroci'; OUT = R + r'\docs\incroci\data'
+if len(sys.argv) > 1: OUT = sys.argv[1]   # cartella di uscita (per le prove); senza argomento scrive in docs/incroci/data
 ANNI = list(range(2010, 2025))
 df = pd.read_csv(S + r'\pulito\incidenti_geo.csv.gz', keep_default_na=False)
-df['via1_k'] = df.via1_k.astype(str); df['via2_k'] = df.via2_k.astype(str)
+df['via1_k'] = df.via1_k.map(chiave_via); df['via2_k'] = df.via2_k.map(chiave_via)
 BUONI = ['civico', 'civico_approx', 'incrocio', 'incrocio_approx']
 df['buono'] = df.livello.isin(BUONI)
 # --- mesi x anni
