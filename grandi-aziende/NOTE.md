@@ -29,3 +29,23 @@ Pagina di lavoro: `bozze-grafici/grandi-aziende-v2/index.html` (dati in `bozze-g
 - Non si ripetono PIL e occupati (pagine Economia e Lavoro). Il confronto con le altre città non è tra "province": le sette città sono comuni.
 - Il settore delle agenzie per il lavoro è tenuto ma segnalato (addetti contati nella sede dell'agenzia).
 - Salti nel registro (Torino/Genova 2020-2021, Milano 2023-2024) dichiarati nei limiti.
+
+
+---
+## Capitolo «Le quotate in Borsa hanno sede a Milano» (9 dicembre 2026)
+
+Bozza: `bozze-grafici/fonti-dicembre/capitoli/grandi-aziende/index.html`, anteprima `docs/anteprima/fc-grandi-aziende/`.
+
+### Fonti e licenze (lette sui siti degli editori)
+- ESMA, registro FIRDS: file settimanale delle azioni `FULINS_E_20261205_01of02/02of02.zip` (firds.esma.europa.eu). Condizioni: https://www.esma.europa.eu/legal-notice, «Reproduction of all information on this site (ESMA Library) is authorised» con citazione della fonte; per i materiali trasformati serve dire che ESMA non li ha approvati (scritto nelle fonti). Non c'è una licenza specifica per i file FIRDS: vale la concessione generale.
+- GLEIF, API dei codici LEI (api.gleif.org): licenza CC0, Termini d'uso sezione II.3 (https://www.gleif.org/en/meta/lei-data-terms-of-use). Pausa di 1 secondo, 100 codici per richiesta.
+- Consob, Bollettino statistico n. 29, Mercati (luglio 2026): `bs29-mercati.xls`, tavole 1.1 e 1.3. Informazioni legali (https://www.consob.it/web/consob/informazioni-legali): download e riutilizzo consentiti con citazione della fonte, senza alterare il senso. robots.txt: pausa di 3 secondi.
+
+### Metodo
+- `scripts/10_borsa_sedi.py`: azioni negoziate sul segmento MTAA nel file ESMA del 5/12/2026 -> 199 titoli di 195 emittenti; GLEIF dà la città della sede legale di tutti i 195. 195 è anche il numero di «società vigilate» del mercato principale nel secondo trimestre 2026 della Consob.
+- Milano: 63 (62 «Milano»/«Milan» + 1 scritta «Milaan», in olandese); Roma 21; Torino 9; estero 5. La scheda della ricerca (file del 28/11) diceva 61 su 194: la differenza è una scrittura olandese di Milano e una società in più nel registro del 5/12.
+- `scripts/11_dati_borsa.py` -> `docs/grandi-aziende/data/quotate_sedi.json/.csv` (solo conteggi per città, NESSUN nome di società pubblicato) e `quotate_consob.json/.csv`.
+- Consob: italiane quotate sul mercato principale 276 (1° trim. 2010) -> 184 (2° trim. 2026); piccole imprese 13 -> 199; nel 2025 0 ammissioni e 11 revoche; 14 anni su 16 (2010-2025) con più revoche che ammissioni.
+
+### Limiti
+- Sede legale, non lavoro; fotografia di un giorno; sedi di oggi; solo mercato principale per le sedi. Nessun prezzo, nessun consiglio di investimento.

@@ -42,3 +42,20 @@ Tre capitoli nuovi nella stessa pagina (anteprima in bozze-grafici/universita-v2
 - Enti riuniti per nome (Politecnico, Statale, Bicocca, Bocconi, Cattolica, Vita-Salute, ospedale e fondazione San Raffaele, Mario Negri, IFOM, IEO ecc.); l'ospedale San Raffaele e lo IEO sono società nei dati ma messi tra i centri di ricerca.
 - Numeri verificati (milioni di euro, enti con città Milano): Settimo programma quadro 484,2 (13,6% dell'Italia: 3.548,1); Horizon 2020 719,0 (12,7%: 5.650,6); Horizon Europe 806,6 (15,2%: 5.290,5), in tutto 2.009,7 (13,9%). Primo il Politecnico con 488,5 (88 + 189 + 212), poi Statale 219,0, Bocconi 135,1, Bicocca 91,6, San Raffaele (ospedale e fondazione) 89,2, Cattolica 74,9. Milano seconda dopo Roma (3.507,4), davanti a Torino 769,3, Bologna 555,8, Padova 416,5, Napoli 337,6. Università 52% degli importi, imprese 24%. I numeri della fase di raccolta (704 e 771) erano per provincia (NUTS3) e non verificati: sostituiti.
 - Limiti: assegnato non speso; euro del momento; Horizon Europe incompleto; sedi legali (CNR 767 milioni e ENEA 325 contano tutti a Roma); città metropolitana fuori dal comune circa 178 milioni (Rozzano 28); enti con più codici riuniti solo per i principali.
+
+
+---
+## Capitolo «Quanto si paga di tasse» (9 dicembre 2026)
+
+Bozza: `bozze-grafici/fonti-dicembre/capitoli/universita/index.html`, anteprima `docs/anteprima/fc-universita/`.
+
+### Fonte e licenza
+- MUR, Ufficio di statistica, portale dei dati dell'istruzione superiore, dataset «Contribuzione e interventi atenei» 2022-2025 (https://dati-ustat.mur.gov.it/dataset/2025-contribuzione-e-interventi-atenei e gli analoghi 2017-2024). Licenza letta nel campo «Licenza» della pagina di ogni dataset: Italian Open Data License v2.0. robots.txt: pausa di 10 secondi (rispettata).
+- `scripts/07_scarica_tasse.py` scarica, riprendendo da dove si è fermato, contribuzione media, gettito, iscritti, classi ed esoneri 2017-2025 in `raw/mur_contribuzione/`.
+
+### Metodo
+- `scripts/08_dati_tasse.py` -> `docs/universita/data/tasse.json`, `tasse_atenei_2021_2025.csv`, `tasse_milano_classi_2024_25.csv`.
+- Tassa media (TASSA_MEDIA_PAGANTI_LAUREA): media per chi paga, esclusi gli esonerati del tutto; «tutti gli iscritti» li conta con zero. Il tracciato record del MUR segnala un cambio di metodo dall'a.a. 2021/22: la serie parte da lì (2021/22-2024/25).
+- Classi: le 32 classi del MUR riunite in 5 fasce (fino a 500, 500-1.500, 1.500-3.000, 3.000-6.000, oltre 6.000). Controllo: per ogni ateneo milanese somma delle classi + esonerati totali = iscritti in regola con le tasse (T1).
+- Sette atenei di Milano come nella pagina; Humanitas (Rozzano) solo nel grafico a punti.
+- Dati di tutto l'ateneo (anche sedi fuori Milano): la Cattolica incassa 270 milioni dai corsi di laurea perché conta tutti i campus.
