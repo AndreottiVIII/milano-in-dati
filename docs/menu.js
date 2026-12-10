@@ -112,7 +112,7 @@
     { path: 'speranza-vita/', label: 'Quanto si vive', tema: 'persone', d: 'la speranza di vita quartiere per quartiere, stimata dai decessi' },
     { path: 'senza-dimora/', label: 'Senza dimora', tema: 'persone', d: 'quante persone sono iscritte all’anagrafe senza dimora, chi sono e come va nelle altre città' },
     { path: 'appalti/', label: 'Appalti pubblici', tema: 'soldi', d: 'cinque cose da guardare negli appalti degli enti milanesi, 2019-2025' },
-    { path: 'bilancio-comune/', label: 'Bilancio del Comune', tema: 'soldi', d: 'dove vanno i soldi del Comune e da dove arrivano, dal 2015 a oggi' },
+    { path: 'bilancio-comune/', label: 'Bilancio del Comune', tema: 'soldi', d: 'dove vanno i soldi del Comune e da dove arrivano, dal 2015 a oggi; le multe dal 1998' },
     { path: 'infortuni/', label: 'Chi si fa male al lavoro', tema: 'soldi', d: 'infortuni sul lavoro in provincia di Milano dal 2010' },
     { path: 'cinque-per-mille/', label: 'Dove va il 5 per mille', tema: 'soldi', d: 'quanto del 5 per mille va agli enti con sede a Milano, chi lo prende e come è cambiato dal 2019 al 2025' },
     { path: 'grandi-aziende/', label: 'Le grandi aziende stanno a Milano', tema: 'soldi', d: 'le sedi con 250 addetti o più, per settore e per comune, e quanto produce ogni addetto' },
