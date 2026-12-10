@@ -276,7 +276,7 @@ pend = json.load(open(os.path.join(RAW, 'riepilogo_pendolari_copia.json'), encod
 m4 = sum(1 for st in met['stazioni'] if 'M4' in st['l'])
 numeri = {
     'metro_stazioni_m4': m4, 'pendolari_entrano_2021': int(round(pend['totali']['2021']['entra'], -4)),
-    'tot2019': t19, 'tot2020': t20, 'tot2025': t25, 'tot_var25': pct(t19, t25), 'tot_var20': pct(t19, t20),
+    'tot2019': t19, 'tot2020': t20, 'tot2025': t25, 'tot_var25': round((t25 / t19 - 1) * 100, 2), 'tot_var20': pct(t19, t20),
     'n_confrontabili': len(CONF), 'sopra_2019': sopra, 'sotto_80': sotto80,
     'metro_var25': pct(pm[2019], pm[2025]), 'metro2019': pm[2019], 'metro2025': pm[2025],
     'grandi_peggiore': [grandi_ord[0]['nome'], grandi_ord[0]['p25'], grandi_ord[0]['var25']],
