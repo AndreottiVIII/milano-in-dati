@@ -100,3 +100,9 @@ In breve (totali e per competizione); saldo cumulato Inter-Milan 1909-oggi (graf
 - Da decidere con Davide: aggiungere il link dalla home `docs\index.html`; pubblicazione (GitHub Pages) non fatta, niente git.
 
 Derby D247 (31/10/2026, Milan-Inter 3-1) aggiunto a mano in coda a `pulito/derby.csv` e `pulito/marcatori.csv`: se si rilancia `10_build.py` la riga si perde, va messa nello script. Fonti: acmilan.com, inter.it, Il Post; Bastoni al 22 per tre fonti, 23 per calciomercato.com.
+
+## Capitolo «Minuto per minuto» (10/12/2026, prototipo q01 dei capitoli «wow»)
+- Nessun dato nuovo: righe, minuti e numeri dei titoli sono calcolati nella pagina da `docs/derby/data/partite.json` e `marcatori.csv` (it.wikipedia, CC BY-SA 4.0).
+- Programma: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai_derby.py` (testi e codice in `cap_derby.html` e `cap_derby.js`), parte dalla pagina pubblicata e scrive la bozza in `bozze-grafici/fonti-dicembre/capitoli/derby/` e l'anteprima in `docs/anteprima/fc-derby/`.
+- Conti: 247 derby, 244 disegnati (fuori: 6/2/1910 e 30/4/1911 senza minuti dei gol; Champions 12/4/2005, 0-3 a tavolino con un solo gol scritto). Minuti 90 per derby (21.960): Inter avanti 26, pari 51, Milan avanti 23 su 100. Nei 225 derby con almeno un gol chi segna per primo vince 147, pareggia 52, perde 26 (1 su 8,65, scritto «una volta su nove»). Gol nel recupero al 45° o 90°; l'unico gol dei supplementari (27/12/2017, 104') al 90°.
+- Colori: quelli della pagina (--inter #1544A0, --milan #D9001B), tinte al 50% per «avanti di 1».

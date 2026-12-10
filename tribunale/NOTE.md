@@ -49,3 +49,8 @@ Non scaricati: cruscotti Oracle Analytics e Power BI (`datalake.giustizia.it`, `
 - Guida alle statistiche penali (`Guida_alle_Statistiche_PENALE_1.pdf`): elencata nella sitemap ma 404, non scaricata.
 - "Italia" del tempo di smaltimento 2026 (291) è molto più basso del 2025 (435): in parte effetto ATP/norma (vedi limiti), in parte riduzione vera; non separabile con questi file.
 - Da decidere: aggiungere l'andamento mensile (Monitoraggio_mensile.xlsx) e i SIECIC (esecuzioni, fallimenti) in una seconda fase.
+
+## Capitolo «Quando finisce la causa» (10/12/2026)
+- Cosa: righello dei giorni a partire da oggi (data del browser): Milano, Italia, il più veloce, il più lento e un tribunale a scelta tra 140. Nessun dato nuovo: usa `docs/tribunale/data/pagina_v2.json` (trib.o = durata media delle cause ordinarie chiuse nel 2025, Ministero della Giustizia).
+- Programma: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_tribunale.py` (+ `cap2_tribunale.html`, `cap2_tribunale.js`), bozza in `bozze-grafici/fonti-dicembre/capitoli/tribunale/`, anteprima `docs/anteprima/fc-tribunale/`.
+- Numeri del titolo: 701 (Milano) e 2.542 (Vallo della Lucania); 2.542 / 365,25 = 6,96 anni, quindi «quasi 7 anni».

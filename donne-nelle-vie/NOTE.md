@@ -157,3 +157,6 @@ Universo: 4.278 vie e piazze (4.030 codici via del Comune + 248 solo OSM; 2 righ
 - Le 55 righe di `da_verificare_donne.csv` (colonna `tua_decisione`). Prendendo tutti gli incerti per buoni la quota sale a 5,8%; scartandoli resta 4,7%.
 - Se contare le chiese dedicate a sante ("Santa Maria ...") come vie di donne: oggi sono incerte e fuori dal numero fermo.
 - Pubblicare o no `data/strade_classificate_v2.csv` (1,1 MB, tutte le vie con candidati): e ODbL, quindi con attribuzione e stessa licenza.
+
+## Capitolo «La fila per una via» (10 dicembre 2026)
+Programma `scripts/16_attese.py`: dal file `docs/vie/data/strade_classificate_arricchite_v2.csv` tiene le vie a una persona (uomo o donna) con confidenza «sicuro», morta dal 1900 in poi, con data di intitolazione intera (non il segnaposto del 1° gennaio) e dopo la morte: 380 vie (361 a uomini, 19 a donne). L'attesa è anno di intitolazione meno anno di morte: mediana 17 anni (17 anche per le donne), massimo 106 (Gottlieb Daimler), 14 vie oltre i 62 anni. Scrive due file nuovi in `docs/vie/data/`: `vie_attese.json` (17 KB, per la pagina) e `vie_attese.csv` (15 KB, da scaricare). Dell'anno di morte c'è solo l'anno: «lo stesso anno» può voler dire pochi mesi. Il codice del capitolo è in `bozze-grafici/fonti-dicembre/capitoli/scripts/cap_vie.js`.

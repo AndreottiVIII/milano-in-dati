@@ -42,3 +42,10 @@ In ds27 la cittadinanza "n.d."/"Altre nazioni o n.d." è contata tra le stranier
 - Età della madre per quartiere o prima del 2021: non nei dati aperti (si potrebbe chiedere a Servizi Demografici / milanostatistica.comune.milano.it).
 - TFR ufficiale del comune di Milano: non pubblicato da ISTAT; se serve, richiesta al Comune.
 - Nessun modello per standardizzare per età le donne dei quartieri.
+
+## Capitolo «Nove mesi dopo il lockdown» (10/12/2026, prototipo q07 dei capitoli «wow»)
+- Nessun dato nuovo: `docs/nascite/data/nati_mensili_2019_2026.json` (ISTAT, bilancio demografico mensile, comune di Milano, CC BY 4.0), anni 2019-2022.
+- Programma: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai_nascite.py` (`cap_nascite.html`, `cap_nascite.js`).
+- Conti: dicembre 2020 + gennaio 2021 = 719 + 781 = 1.500; un anno prima 861 + 939 = 1.800 (meno 300); un anno dopo 872 + 784 = 1.656. Con febbraio il calo e' 399 (2.250 contro 2.649).
+- VERSIONE CORRETTA: dicembre 2020 (719) e' il dicembre piu' vuoto dei quattro anni; il mese piu' vuoto del 2019-2022 e' aprile 2022 (692), nove mesi dopo luglio 2021, senza lockdown. Il testo lo dice e i limiti dei dati dicono che e' un'associazione e non una prova.
+- Calo atteso senza lockdown: calo medio all'anno dei nati dal 2019 al 2022 (10.535 -> 9.909 = 2,0% l'anno) applicato ai 1.800 nati di dicembre-gennaio dell'anno prima: circa 40 (il prototipo diceva «una cinquantina», stima a occhio).

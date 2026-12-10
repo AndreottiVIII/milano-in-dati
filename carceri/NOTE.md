@@ -38,3 +38,14 @@ Scaricato il 2 novembre 2026. Pagina: `docs/carceri/index.html` (scritta a mano,
 - Capienza dell'IPM Beccaria: non nei PDF.
 - Personale: solo oggi, solo 4 schede (servirebbero 189 schede per il confronto nazionale; i codici scheda non sono elencati in modo semplice).
 - Garante nazionale/Antigone: non cercati a fondo (nessun numero ripreso).
+
+## Capitolo «Tre posti, cinque detenuti» (10/12/2026)
+- Cosa: pianta in scala di una stanza da tre posti (19 m²) con i detenuti dell'istituto riportati a tre posti, scelta tra San Vittore, Bollate e Opera, con la spunta «solo i posti usabili». Nessun dato nuovo: usa `docs/carceri/data/riepilogo.json` (numeri.sch, dalle schede degli istituti del Ministero della giustizia, 1/11/2026).
+- Programma: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_carceri.py` (+ `cap2_carceri.html`, `cap2_carceri.js`), bozza in `bozze-grafici/fonti-dicembre/capitoli/carceri/`, anteprima `docs/anteprima/fc-carceri/`.
+- Regola dei posti, verificata il 10/12/2026:
+  - decreto del Ministero della sanità 5 luglio 1975, art. 2 (G.U. n. 190 del 18 luglio 1975), letto in una trascrizione: stanze da letto di almeno 9 m² per una persona e 14 m² per due. Il decreto NON scrive «5 m² per ogni detenuto in più» né il caso di tre persone;
+  - la regola «9 m² per il primo detenuto e 5 per ciascuno dei successivi, calcolata in base al D.M. 5 luglio 1975» è scritta nell'interrogazione Camera 4-06085 (Giachetti, 7/10/2025);
+  - il Ministero della giustizia, nella risposta all'interrogazione 4-07915 (n. 660 del 14/5/2026, PDF su giustizia.it), scrive che la capienza è calcolata sui posti regolamentari disponibili «secondo parametri normativi rigorosi dettati dal decreto del Ministero della Sanità 5 luglio 1975»;
+  - quindi 19 m² per tre = 9 + 5 + 5 è un nostro conto, dichiarato in pagina.
+- Spazio a testa: Torreggiani (Corte europea, 8/1/2013) riguardava detenuti in tre in 9 m² (3 m² a testa); la Cassazione a sezioni unite (6551/2021) dice che dai 3 m² si tolgono i mobili fissi. Nel capitolo lo spazio a testa è lordo (letti compresi) e lo dice.
+- Con la spunta «solo posti usabili» San Vittore sale a 6,9 detenuti ogni 3 posti (2,8 m² a testa): è la stessa base con cui il Ministero scrive l'indice di affollamento (posti disponibili).

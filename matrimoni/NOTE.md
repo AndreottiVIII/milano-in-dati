@@ -166,3 +166,8 @@ Scaricati in `raw/istat_sepdiv/` (14 file, 1,4 MB circa): serie storiche 2007-20
 - Pre-2007: ISTAT ebiblio non raggiungibile. Possibile via: chiedere a ISTAT (contact.istat.it) o cercare i volumi in biblioteca; dati nazionali di divorzio e separazione prima del 2007 non sono stati cercati nelle serie storiche ISTAT (tavole 1.x e 2.x partono dal 2007).
 - Tipo di rito a cui appartengono i "religiosi" (cattolici 96%: 2024 455 su 474, `matrimoni_rito_per_anno_milano.csv`).
 - Durata del matrimonio alla separazione per Milano (ISTAT la da' solo per Italia: 17 anni, tavola 1.3).
+
+## Capitolo «In chiesa e in Comune, in un giorno» (10/12/2026)
+- Cosa: matrimoni al giorno in chiesa e in Comune, un trattino per matrimonio, sei anni a confronto più un anno scelto con il cursore. Il prototipo con i pallini (griglia di figurine) è stato sostituito da barre a trattini, a due lati, con la stessa scala per tutti gli anni. Nessun dato nuovo: usa `docs/matrimoni/data/matrimoni_v2.json` (rito, Comune di Milano CC BY; civili 2024 = 2.018, corretti come nella pagina).
+- Programma: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_matrimoni.py` (+ `cap2_matrimoni.html`, `cap2_matrimoni.js`), bozza in `bozze-grafici/fonti-dicembre/capitoli/matrimoni/`, anteprima `docs/anteprima/fc-matrimoni/`.
+- Numeri del titolo: 11.929 / 365 = 32,7 (1963, «33»); 474 / 366 = 1,3 (2024, «poco più di una»). Colori della pagina: viola M5 per i religiosi, verde M2 per i civili.
