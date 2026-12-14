@@ -33,3 +33,6 @@ nella pagina quartiere applicare anche i cambi di colore di `PATCH_QUARTIERE`.
   (si ridisegnano all'apertura; i link #r-/#t- lo aprono da soli). Si può rilanciare: salta ciò che è già fatto.
 - `tuo-quartiere/controlla_sito.py`: controlli sulle pagine vere (27 pagine × 375/1280 × con/senza quartiere).
 - Una pagina nuova con dato per quartiere: aggiungerla alla tabella PAG di `docs/tuo-quartiere.js` e a `PAGINE` di applica.py.
+
+## Scelta sulla mappa (14/12/2026)
+Bottone «Non sai il nome? Trovalo sulla mappa»: finestra a tutto schermo con Leaflet (cdnjs) e strade OpenStreetMap, caricati solo all’apertura; confini da `docs/quartiere/data/nil.geojson`. Prove: `controlla_mappa.py`, `controlla_mappa2.py` (server su docs/, porta 8823).

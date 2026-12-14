@@ -137,3 +137,42 @@ Dettagli, fonti e trappole dei dati di ogni filone: `JOURNAL.md`.
 ## Il milanese (/milanese/)
 - Online dal 17/11: nomi dei paesi (finali -ate/-ago/-engo/-ano, ISTAT 2026, origini da Olivieri e altri) e parole del lombardo per lingua d'origine (Wiktionary + Wikizionario, CC BY-SA). Nell'hinterland resta il pezzo breve con il link.
 - Da fare: secondo giro con il Vocabolario milanese-italiano del Cherubini (archive.org, pubblico dominio); Ticino e Adda sulla mappa sono ancora linee a mano; i significati tradotti dall'inglese andrebbero riletti da chi parla milanese.
+
+## Aggiornamento 10-11/12/2026 (giro grafici «wow»)
+
+### Pubblicato
+Otto giri di pubblicazione: d845393, 63e004a, 2e3d841, 3944f60, 0b2df36, af986b3, d5ff32a, 618c7f6.
+- **Correzioni:**
+  - Incroci: vie mancanti per un errore nella chiave del frozenset;
+  - home: anteprima dei link condivisi, controlli dei numeri, ricerca per singolare e plurale;
+  - Temperature al 9/12;
+  - derby e nascite;
+  - Cinema spariti;
+  - zoom sull'iPhone.
+- **Pagine nuove:** europa (Milano tra le città d'Europa, JRC), classifiche, Il tuo quartiere su tutto il sito (`docs/tuo-quartiere.js`).
+- **Capitoli e grafici rifatti:**
+  - peste, prezzi-case, ospedali (studi clinici), costo-vita (pane 1605, affitto sul calendario, forbice casa-cibo);
+  - cinema-spariti (mappa OHM, durata delle sale), metro (tram dal 1876), carceri, tribunale, matrimoni;
+  - bici-auto-mezzi, milano-trema, chilometri-duomo, derby, temperature, nascite, censimenti, comunita, vie, suolo;
+  - area-c, morti, quartieri-che-cambiano, occupazione, stazioni, pollini, rumore, speranza-vita, case-popolari;
+  - olimpiadi, data-center, pensioni, attesa-fermata, scala, eta-palazzi, dopo-il-2019, pioggia, bilancio-comune.
+  - ottavo giro (11/12, 618c7f6): benessere, palazzi, appalti, poverta-educativa, aula, hinterland, tasse, cause-morte, ambrogini, sharing, cinque-per-mille, storia-centro, scuole-domani, consumi, turisti; ritocchi pollini, rumore, eta (titolo Milano-Napoli).
+
+### Dove stanno i materiali
+- Mandati e rapporti degli agenti: `_idee/giro_2026-12-10/`.
+- Regole comuni: `REGOLE_COMUNI.md`, `MANDATO_LAVORI.md`, `MANDATO_CAPITOLI_WOW.md`.
+- Bozze e programmi dei capitoli: `bozze-grafici/fonti-dicembre/capitoli/`, con il metodo patch `fai_*.py` sulla pagina pubblicata.
+
+### Regole nuove di Davide (anche in memoria)
+- Grafici moderni e non banali, a colori, con il colore usato per far risaltare la storia.
+- Niente barre multicolori senza idea, niente clip-art amatoriale.
+- Gli agenti salvano man mano (`AVANZAMENTO.md`).
+
+### Aperto, nessuna urgenza
+- Pagine con prototipi non scelti (non rifare senza un'idea diversa): eta, musei, imprese, beni-culturali, medici-farmacie, parcheggi, verde, consiglio, violenza-politica, rifiuti, arrivi-partenze, alberi, laurea, caldo, storia-case (i12 mai mostrato, debole), infortuni (j10 scartato 11/12), pietre-inciampo, biblioteche.
+- Guardate e lasciate stare dall'Opus del quinto giro: cani (zampette di tre numeri), negozi (dati solo per 15 vie).
+- Altre griglie da 100 quadretti ancora in storia-centro: apertura «Quartiere Duomo: 100 case» e passo 7 (botteghe).
+- Temperature: aggiornamento mensile ancora a mano.
+- Prototipi non scelti, conservati nelle cartelle `grafici-*`.
+- Fonti nuove ancora da usare: `_idee/giro_2026-12-10/fonti-mondo` e `fonti-archivi`.
+- Licenze aperte: SIAE, ISGlobal, REACHOUT/Ookla (condivisione allo stesso modo).

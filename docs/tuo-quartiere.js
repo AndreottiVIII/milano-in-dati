@@ -183,9 +183,106 @@
     '.tq-c .tq-f{display:block;font-size:12px;color:#5f6673;margin-top:2px}',
     '.tq-mio{margin:10px 0 0;padding:9px 12px;border:2px solid ' + INK + ';font-size:14.5px;line-height:1.35}',
     '.tq-mio .tq-salva{font:inherit;font-weight:800;font-size:15px;background:' + INK + ';color:#fff;border:0;border-radius:0;padding:10px 14px;margin:6px 0 0;cursor:pointer;min-height:44px}',
-    '.tq-senza{font-size:13px;color:#5f6673;margin:8px 0 0}'
+    '.tq-senza{font-size:13px;color:#5f6673;margin:8px 0 0}',
+    /* scelta sulla mappa */
+    '.tq-apri-mappa{display:block;font:inherit;font-size:15px;font-weight:700;color:' + INK + ';background:#fff;border:2px solid ' + INK + ';border-radius:0;padding:9px 12px;margin:8px 0 10px;min-height:44px;cursor:pointer;text-align:left}',
+    '.tq-apri-mappa:hover,.tq-apri-mappa:focus-visible{background:#FFD500}',
+    '.tq-riga .tq-apri-mappa{margin:0 0 10px}',
+    '.tq-home .tq-apri-mappa{border-color:#FFD500;background:#FFD500;color:#000}.tq-home .tq-apri-mappa:hover,.tq-home .tq-apri-mappa:focus-visible{background:#fff;border-color:#fff}',
+    '.tq-mp{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:' + INK + ';z-index:3000;overflow:hidden}',
+    '.tq-mp[open]{display:flex;flex-direction:column}',
+    '.tq-mp::backdrop{background:rgba(11,13,18,.6)}',
+    '.tq-mp .tq-mt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px 10px}',
+    '.tq-mp .tq-mt div{flex:1}.tq-mp .tq-mt b{display:block;font-size:20px;line-height:1.15;letter-spacing:-.01em}.tq-mp .tq-mt span{font-size:14px;line-height:1.3;color:#2f3440}',
+    '.tq-mp .tq-x{flex:none;font:700 15px/1 system-ui,Arial,sans-serif;background:#fff;color:' + INK + ';border:2px solid ' + INK + ';border-radius:0;min-height:44px;padding:0 12px;cursor:pointer}',
+    '.tq-mp .tq-mm{flex:1;min-height:0;background:#e9ebef;border-top:1px solid ' + INK + ';border-bottom:1px solid ' + INK + ';font-family:system-ui,Arial,sans-serif}',
+    '.tq-mp .tq-mm .leaflet-tile-pane{filter:grayscale(1) brightness(1.06) contrast(.9)}',
+    '.tq-mp .tq-mm .leaflet-interactive{cursor:pointer}.tq-mp .tq-mm path:focus{outline:none}',
+    '.tq-mp .leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important;border-radius:0!important;font-size:22px;color:' + INK + '}',
+    '.tq-mp .tq-mn{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:104px;text-align:center;font:700 12.5px/1.1 system-ui,Arial,sans-serif;color:#0b3a6f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 5px #fff;pointer-events:none}',
+    '.tq-mp .tq-mm.tq-lontano .tq-mn{display:none}',
+    '.tq-mp .tq-mb{padding:11px 14px calc(12px + env(safe-area-inset-bottom));min-height:72px;box-sizing:border-box;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.3}',
+    '.tq-mp .tq-mb b{display:block;font-size:19px;line-height:1.15}.tq-mp .tq-mb>span{flex:1;min-width:0}',
+    '.tq-mp .tq-ok{flex:none;font:800 16px/1.1 system-ui,Arial,sans-serif;background:' + INK + ';color:#fff;border:0;border-radius:0;min-height:48px;padding:0 18px;cursor:pointer}.tq-mp .tq-ok[hidden]{display:none}',
+    '@media(min-width:760px){.tq-mp{inset:4vh 0 auto;margin:0 auto;width:min(920px,92vw);height:92vh}}'
   ].join('\n');
   document.head.appendChild(css);
+
+  /* ---------- scegliere sulla mappa: per chi non sa come si chiama il suo quartiere ----------
+     Leaflet e i confini si caricano solo alla prima apertura. Primo tocco: il quartiere si accende e la mappa ci si
+     avvicina, così si riconoscono le strade; «Scegli» conferma. dopo(n) riceve il quartiere scelto. */
+  var LF = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
+  var mp = null, mappa = null, forme = {}, scelto = null, dopoScelta = null, attesaL = null;
+  function caricaLeaflet() {
+    if (window.L && window.L.map) return Promise.resolve();
+    if (attesaL) return attesaL;
+    attesaL = new Promise(function (si, no) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = LF + 'css'; document.head.insertBefore(l, css);
+      var s = document.createElement('script'); s.src = LF + 'js'; s.onload = function () { si(); };
+      s.onerror = function () { attesaL = null; no(new Error('leaflet')); }; document.head.appendChild(s);
+    });
+    return attesaL;
+  }
+  function stileForma(id) {
+    return id === scelto ? { color: INK, weight: 3, fillColor: '#FFD500', fillOpacity: .5 } : { color: '#1d64a8', weight: 1.5, fillColor: '#1d64a8', fillOpacity: .07 };
+  }
+  function piede() {
+    var n = NIL[scelto], t = mp.querySelector('.tq-mb>span'), ok = mp.querySelector('.tq-ok');
+    ok.hidden = !n;
+    t.innerHTML = n ? '<b>' + esc(n.nome) + '</b>Municipio ' + n.municipio + (n.residenti != null ? ' · ' + it(n.residenti) + ' residenti' : '')
+      : 'Tocca il punto dove abiti: qui compare il nome del quartiere.';
+  }
+  function accendi(id, avvicina) {
+    var prima = scelto; scelto = id;
+    if (prima && forme[prima]) forme[prima].setStyle(stileForma(prima));
+    var f = forme[id]; if (f) { f.setStyle(stileForma(id)); f.bringToFront(); if (avvicina && mappa.getZoom() < 13) mappa.fitBounds(f.getBounds(), { padding: [30, 30], maxZoom: 15 }); }
+    piede();
+  }
+  function disegnaMappa(gj) {
+    var L = window.L, box = mp.querySelector('.tq-mm');
+    box.textContent = '';
+    mappa = L.map(box, { zoomControl: false, zoomSnap: .5, minZoom: 10 });
+    L.control.zoom({ position: 'bottomright', zoomInTitle: 'Avvicina', zoomOutTitle: 'Allontana' }).addTo(mappa);
+    mappa.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(mappa);
+    var tutti = L.geoJSON(gj, {
+      style: function (f) { return stileForma(f.properties.i); },
+      onEachFeature: function (f, l) { forme[f.properties.i] = l; l.on('click', function () { accendi(f.properties.i, true); }); }
+    }).addTo(mappa);
+    function lontano() { box.classList.toggle('tq-lontano', mappa.getZoom() < 13); }
+    mappa.on('zoomend', lontano);
+    mappa.fitBounds(tutti.getBounds(), { padding: [6, 6] }); lontano();
+    gj.features.forEach(function (f) {
+      var n = NIL[f.properties.i]; if (!n) return;
+      L.marker(forme[n.id].getCenter(), { interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<span class="tq-mn">' + esc(n.nome) + '</span>' }) }).addTo(mappa);
+    });
+  }
+  function chiudiMappa() { if (mp.close) mp.close(); else mp.removeAttribute('open'); document.documentElement.style.overflow = ''; }
+  function apriMappa(parti, dopo) {
+    dopoScelta = dopo;
+    if (!mp) {
+      mp = document.createElement('dialog'); mp.className = 'tq-mp'; mp.setAttribute('aria-label', 'Scegli il quartiere sulla mappa');
+      mp.innerHTML = '<div class="tq-mt"><div><b>Dove abiti?</b><span>Tocca la mappa; avvicinati per vedere le strade.</span></div><button type="button" class="tq-x">Chiudi</button></div>' +
+        '<div class="tq-mm"></div><div class="tq-mb"><span aria-live="polite"></span><button type="button" class="tq-ok" hidden>Scegli</button></div>';
+      document.body.appendChild(mp);
+      mp.querySelector('.tq-x').addEventListener('click', chiudiMappa);
+      mp.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+      mp.querySelector('.tq-ok').addEventListener('click', function () { var n = NIL[scelto]; if (!n) return; chiudiMappa(); dopoScelta(n); });
+    }
+    if (mp.showModal) mp.showModal(); else mp.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+    if (mappa) { mappa.invalidateSize(); accendi(parti || null, false); if (parti && forme[parti]) mappa.fitBounds(forme[parti].getBounds(), { padding: [30, 30], maxZoom: 15 }); return; }
+    var box = mp.querySelector('.tq-mm'); box.innerHTML = '<p style="padding:14px;margin:0">Carico la mappa…</p>'; piede();
+    Promise.all([caricaLeaflet(), carica(), fetch(ROOT + 'quartiere/data/nil.geojson').then(function (r) { if (!r.ok) throw new Error('confini ' + r.status); return r.json(); })])
+      .then(function (a) { if (mappa) return; disegnaMappa(a[2]); if (parti) accendi(parti, true); })
+      .catch(function () { box.innerHTML = '<p style="padding:14px;margin:0">La mappa non si è caricata: controlla la connessione e riprova, oppure chiudi e scrivi il nome.</p>'; });
+  }
+  function bottoneMappa(parti, dopo) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tq-apri-mappa';
+    b.textContent = 'Non sai il nome? Trovalo sulla mappa';
+    b.addEventListener('click', function () { apriMappa(parti(), dopo); });
+    return b;
+  }
 
   /* ---------- il campo per scegliere (si crea subito: menu.js ci aggancia il menu a tendina) ---------- */
   var nCampo = 0;
@@ -199,6 +296,7 @@
       '<p class="tq-priv">Resta solo sul tuo telefono: niente cookie, nessun dato inviato.</p>';
     if (prima) dove.insertBefore(box, prima); else dove.appendChild(box);
     var inp = box.querySelector('input'), dl = box.querySelector('datalist');
+    box.insertBefore(bottoneMappa(function () { return (leggi() || {}).id; }, function (n) { salva(n); inp.value = ''; aggiornaTutto(true); }), dove.id === 'tq-riga' ? box.firstChild : box.querySelector('.tq-priv'));   // nelle pagine sta sopra: sotto lo coprirebbe l'elenco dei nomi
     carica().then(function () {
       dl.innerHTML = S.nil.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, 'it'); })
         .map(function (n) { return '<option value="' + esc(n.nome) + '">'; }).join('');
@@ -360,6 +458,8 @@
   function preparaScheda() {
     var s = leggi();
     if (s && !idDaHash()) { try { history.replaceState(null, '', location.pathname + location.search + '#nil=' + s.id); } catch (e) { /* niente */ } }
+    var cerca = document.getElementById('cerca'), riq = cerca && cerca.closest('.ctl');
+    if (riq) riq.parentNode.insertBefore(bottoneMappa(function () { return idDaHash(); }, function (n) { location.hash = 'nil=' + n.id; }), riq.nextSibling);
     var hl = document.getElementById('hl'); if (!hl) return;
     var dopo = hl.nextElementSibling && hl.nextElementSibling.classList.contains('src') ? hl.nextElementSibling : hl;
     scheda = document.createElement('section'); scheda.id = 'tq-scheda-box';
