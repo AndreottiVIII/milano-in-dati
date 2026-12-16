@@ -1,0 +1,80 @@
+name: Temperature, aggiornamento mensile
+
+# Una volta al mese scarica da ARPA Lombardia (CC0) le letture nuove del sensore 5897 Milano v.Brera, ricalcola i dati della pagina
+# docs/temperature/data/*.json e la tessera "Temperature" in docs/temi.json, e salva con un commit del bot di GitHub.
+# Se un controllo non torna (valori impossibili, giorni mancanti, salti strani, fonte ferma, cambio d'anno...) il programma NON scrive nulla
+# e il giro risulta FALLITO: GitHub manda la mail di errore al proprietario del repo e il rapporto resta scaricabile dal giro.
+# Non rifa' il "testo statico per Google" di temperature/index.html ne' sitemap/ricerca (servono il server locale e il browser):
+# quello si rifa' sul PC con strumenti/dopo_pubblicazione.py temperature, ogni tanto e a ogni cambio d'anno.
+# Serve nel repo: temperature/scripts/aggiorna_mese.py, temperature/scarti_brera.json (con una riga "!temperature/scarti_brera.json" in .gitignore),
+# temperature/splice.json e temperature/scripts/{statistiche,ogni_anno_una_linea}.py (gia' presenti). Non servono i dati grezzi (raw/).
+on:
+  schedule:
+    - cron: "23 6 2 * *"    # il 2 di ogni mese, 06:23 UTC
+    - cron: "23 6 17 * *"   # riserva a meta' mese: se il primo giro salta, la finestra ARPA (~7 mesi) non perde giorni
+  workflow_dispatch:
+
+concurrency:
+  group: temperature-mensile
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installa pandas e numpy (stesse versioni del PC, cosi' i file escono identici)
+        run: python3 -m pip install "pandas==3.1.0" "numpy==2.5.2"
+      - name: Scarica, controlla, ricalcola
+        id: agg
+        run: |
+          set +e
+          python3 -I -X utf8 temperature/scripts/aggiorna_mese.py --applica --lavoro "$RUNNER_TEMP/temp_lavoro"
+          cod=$?
+          echo "codice=$cod" >> "$GITHUB_OUTPUT"
+          # 0 = aggiornato, 10 = niente di nuovo: entrambi non sono errori. 2 = un controllo non torna, 3 = ARPA blocca, 4 = cambio d'anno: giro fallito (mail)
+          if [ "$cod" = 0 ] || [ "$cod" = 10 ]; then exit 0; fi
+          exit $cod
+      - name: Rapporto del giro (scaricabile)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapporto-temperature
+          path: ${{ runner.temp }}/temp_lavoro/rapporto_giro.md
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Salva se i dati sono cambiati
+        id: salva
+        if: steps.agg.outputs.codice == '0'
+        run: |
+          if [ -z "$(git status --porcelain -- docs/temperature/data docs/temi.json)" ]; then
+            echo "Niente da salvare."; echo "cambiato=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          DATA=$(python3 -c "import json;print(json.load(open('docs/temperature/data/meta.json'))['ultimo_giorno'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/temperature/data docs/temi.json
+          git commit -m "Temperature fino al $DATA"
+          fatto=no
+          for prova in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then fatto=si; break; fi
+            echo "Push non riuscito (giro $prova), riprovo."; sleep 10
+          done
+          if [ "$fatto" != si ]; then echo "Push non riuscito."; exit 1; fi
+          echo "cambiato=si" >> "$GITHUB_OUTPUT"
+      - name: Chiedi la pubblicazione del sito
+        if: steps.salva.outputs.cambiato == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
