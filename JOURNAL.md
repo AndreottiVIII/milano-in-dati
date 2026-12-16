@@ -3498,3 +3498,5 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 
 - 16/12/2026: temperature aggiornate da sole. Davide ha scelto GitHub il 2 e il 17 del mese con commit diretto del bot (come ANPR); se un controllo non torna il giro si ferma e arriva la mail di GitHub. File: temperature/scripts/aggiorna_mese.py, temperature/scarti_brera.json, .github/workflows/temperature_mensile.yml; di riserva temperature/Aggiorna_temperature.bat (solo locale). Il testo statico per Google della pagina, sitemap e ricerca si rifanno dal PC ogni tanto e a gennaio (il giro di gennaio si ferma apposta, codice 4). Bozza e prove in _idee/giro_2026-12-16/temperature/.
 - 16/12/2026: pubblicata la pagina Milano a Bruxelles (registro trasparenza UE), approvata da Davide; testo statico temperature rifatto.
+
+- 16/12/2026: tolta da il-sito la frase «con l’aiuto dell’intelligenza artificiale» (decisione di Davide dopo la revisione).
