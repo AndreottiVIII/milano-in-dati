@@ -142,6 +142,7 @@ def serie(anni):
 ANNI = {
     # slug: (primo anno, ultimo anno); None = si usa quello calcolato dai dati.
     # Fonte: descrizioni di docs/temi.json e testo delle pagine.
+    'bruxelles': (2015, 2026),
     'temperature': (1763, None), 'beni-culturali': (2022, 2023), 'elezioni': (1946, None), 'aria': (1971, None),
     'area-c': (2016, None), 'bici-auto-mezzi': (2010, 2024), 'scala': (1778, None), 'violenza-politica': (1919, 2019),
     'neve-e-nebbia': (1952, 2025), 'derby': (1909, None), 'cinema-spariti': (1896, None),
