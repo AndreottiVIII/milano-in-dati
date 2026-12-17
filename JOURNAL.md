@@ -3500,3 +3500,7 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 - 16/12/2026: pubblicata la pagina Milano a Bruxelles (registro trasparenza UE), approvata da Davide; testo statico temperature rifatto.
 
 - 16/12/2026: tolta da il-sito la frase «con l’aiuto dell’intelligenza artificiale» (decisione di Davide dopo la revisione).
+
+- 16/12/2026: sesto giro Opus (grafici fuori regola): 13 prototipi k01-k13 in _idee/giro_2026-12-16/grafici-opus-6/prototipi/, mandati a Davide. Davide: «per ora aspetta»; nessuna scelta fatta, nulla costruito. In sospeso anche: correzioni sicure della revisione (contrasto, rosso solo Milano, mappe in blu) «non ora»; bozza titoli/risposte per le ricerche di Search Console (non decisa). Search Console: chiesta indicizzazione di rumore, classifiche, bruxelles (16/12).
+
+- 17/12/2026: corretti due testi segnalati nel controllo per il giornalista: reati (riquadro rapine: +42% è per abitante, in casi +38%; ora scritto «in rapporto agli abitanti») e sfratti («Nel 2013 erano» → «Nel 2014 erano», il numero era del 2014). Bozza mail al giornalista in _idee/giornalista_2026-12-17/.
