@@ -158,7 +158,7 @@ ANNI = {
     'pendolari': (1991, 2021), 'reati': (2004, 2025), 'permettersi': (2011, 2024), 'case-vuote': (1991, 2023),
     'divisa': (1999, 2025), 'sfratti': (2001, 2025), 'lavoro': (1991, 2023), 'rigenerazione': (2012, 2026),
     'rifiuti': (2010, 2024), 'poverta-educativa': (2004, 2024), 'palazzi': (2011, 2024),
-    'il-tuo-giorno': (1763, None), 'milano-trema': (1065, 2016), 'omicidi': (1983, 2024), 'nascite': (2003, 2025),
+    'il-tuo-giorno': (1763, None), 'milano-trema': (1065, 2016), 'omicidi': (1983, 2025), 'nascite': (2003, 2025),
     'tribunale': (2019, 2025), 'auto': (2007, 2025), 'carceri': (2019, 2026), 'musei': (1996, 2025),
     'aeroporti': (1994, None), 'bici': (2011, None), 'consiglio': (2016, 2026), 'verde': (2011, 2024),
     'imprese': (2000, 2025), 'hinterland': (2001, 2026), 'tasse': (2000, 2025), 'vibrazioni': (2019, 2026),
