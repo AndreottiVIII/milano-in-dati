@@ -83,3 +83,10 @@ Il PDF dello studio di medicina legale (`air.unimi.it`, licenza CC BY) è stato 
 
 ## Come rifare
 Con `python -I -X utf8` e percorsi assoluti, da una cartella fuori da `raw/`: `scripts/scarica.py <raw> <lista.tsv> [pausa]` con `scripts/lista*.tsv`; `01_estrai_1983_2003.py <omicidi>`; `02_estrai_2000_2008.py <omicidi>`; `03_serie.py <omicidi> <milano-in-dati>`; `04_riepilogo.py <omicidi>`.
+
+## Anno per anno 2004-2025 (16/12/2026)
+- Nuovo file `docs/omicidi/data/comune_milano_2004_2025.csv` (anno, omicidi, var_n, var_pct, tasso, italia_omicidi, italia_var_n, italia_var_pct, italia_tasso, fonte), fatto da `scripts/05_anno_su_anno.py` (si rilancia senza problemi; non sostituisce il file 2004-2024).
+- Stessa misura ISTAT (omicidi volontari consumati denunciati, luogo del fatto, `73_67_DF_DCCV_DELITTIPS_1`, voce INTENHOM) della pagina reati, che dal 2/12/2026 ha anche il 2025 (`docs/reati/data/omicidi_2025.json`). Controllo del programma: comune 2004-2024 (21 anni) e Italia 2006-2024 (19 anni) identici nei due file; Italia 2004-2005 solo nel file di questa pagina.
+- 2025: comune 13 (6 nel 2024, +7, +117%), Italia 289 (326 nel 2024, -37, -11,3%). Tasso 2025 = omicidi / popolazione implicita ISTAT 2025 (comune 1.365.702, Italia 58.943.835): 0,95 e 0,49; per gli anni fino al 2024 restano i tassi già pubblicati.
+- Limite da ricordare: il 2025 è un dato recente, può essere aggiornato dall'ISTAT; con 6 o 13 casi le percentuali annuali saltano (comune da -46% a +117% in un anno, Italia da -16% a +9%).
+- Capitolo in pagina: «Anno per anno» (`bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_omicidi.py`, `cap2_omicidi.html/.js`).
