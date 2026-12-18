@@ -20,7 +20,7 @@ data_tim = "%s-%s-%s" % (m.group(3), m.group(2), m.group(1))   # aaaa-mm-gg dal 
 CAMPI = ["REGIONE", "DESCRIZIONE_PROVINCIA", "DESCRIZIONE_COMUNE", "DESC_VIA", "CODE_CAP_GIS", "MEZZO_DI_PAGAMENTO", "ACCESSO", "STATO"]
 assert all(set(CAMPI) <= set(r) for r in tim), "campi TIM cambiati"
 
-# ---------- ISTAT: popolazione residente al 1/1/2026 (stima). La riga con Eta = 999 e' il totale del comune.
+# ---------- ISTAT: popolazione residente al 1/1/2026 (dato ufficiale del 17/12/2026). La riga con Eta = 999 e' il totale del comune.
 z = zipfile.ZipFile(os.path.join(RAW, "POSAS_2026_it_Comuni.zip"))
 txt = z.read(z.namelist()[0]).decode("utf-8-sig")
 titolo = txt.splitlines()[0].strip('"')
@@ -28,8 +28,8 @@ pop, nome = {}, {}
 somma_eta = collections.Counter()
 for r in csv.reader(txt.splitlines()[2:], delimiter=";"):
     if not r or not r[0].isdigit(): continue          # salta la riga di note finale
-    if r[2] == "999": pop[r[0]] = int(r[5]); nome[r[0]] = r[1]
-    else: somma_eta[r[0]] += int(r[5])
+    if r[2] == "999": pop[r[0]] = int(r[-1]); nome[r[0]] = r[1]
+    else: somma_eta[r[0]] += int(r[-1])
 assert all(pop[c] == somma_eta[c] for c in pop), "totale ISTAT diverso dalla somma per eta"
 top = sorted(pop, key=lambda c: -pop[c])[:12]
 C("ISTAT: %s" % titolo)
@@ -109,7 +109,7 @@ Dati scaricati il %s.
 - pagina.json: solo conteggi. I numeri sui telefoni TIM sono calcolati dall'elenco pubblicato da TIM (dati al %s).
   L'elenco TIM non e' ripubblicato: le note legali di TIM (https://www.tim.it/note-legali) non lo permettono senza consenso scritto.
   Qui ci sono solo totali, senza indirizzi e senza righe dell'elenco.
-- Abitanti: ISTAT, popolazione residente al 1 gennaio 2026 (stima), https://demo.istat.it/ .
+- Abitanti: ISTAT, popolazione residente al 1 gennaio 2026 (dato ufficiale del 17 dicembre 2026, CC BY 3.0 IT), https://demo.istat.it/ .
 - I programmi e le note sono nel repository del progetto.
 """ % (scarico["tim"]["data_scarico"], osm["osm3s"]["timestamp_osm_base"][:10], data_tim))
 

@@ -12,7 +12,7 @@ Le note legali di TIM (https://www.tim.it/note-legali) vietano di ripubblicare l
 ## Fonti e date
 - TIM, elenco dei telefoni pubblici caricato dalla pagina https://www.tim.it/assistenza/trova-telefono, file `cabine01072026.json`, dati al 1 luglio 2026, scaricato il 2 novembre 2026. Campi usati: DESCRIZIONE_COMUNE, DESCRIZIONE_PROVINCIA, DESC_VIA (solo per contare indirizzi ripetuti), CODE_CAP_GIS (idem), ACCESSO, STATO. MEZZO_DI_PAGAMENTO e' sempre MONETA.
 - OpenStreetMap via Overpass (`overpass-api.de`), `amenity=telephone` nell'area admin_level 8 con wikidata Q490 (Comune di Milano), dati del 2 novembre 2026 19:50 UTC.
-- ISTAT, popolazione residente al 1 gennaio 2026 (stima), `POSAS_2026_it_Comuni.zip` (https://demo.istat.it/data/posas/POSAS_2026_it_Comuni.zip), gia' scaricato il 1 novembre 2026 per il tema redditi e copiato in `raw/`. Il totale di un comune e' la riga con Eta = 999 (il programma controlla che sia uguale alla somma delle singole eta'). La riga di titolo e quella di note vanno saltate.
+- ISTAT, popolazione residente al 1 gennaio 2026 (dato ufficiale del 17 dicembre 2026, CC BY 3.0 IT; fino al 17/12 era la stima), `POSAS_2026_it_Comuni.zip` (https://demo.istat.it/data/posas/POSAS_2026_it_Comuni.zip), gia' scaricato il 1 novembre 2026 per il tema redditi e copiato in `raw/`. Il totale di un comune e' la riga con Eta = 999 (il programma controlla che sia uguale alla somma delle singole eta'). La riga di titolo e quella di note vanno saltate.
 - Stampa (rilette il 2 novembre 2026): Il Giorno 25/7/2026 e 30/9/2023; Il Post 3/2/2019 e 26/5/2023. Link nella pagina.
 
 ## Programmi
@@ -29,7 +29,7 @@ Le fonti vengono scaricate con un User-Agent onesto (`milano-in-dati/1.0`); se u
 - Nessuna spiegazione del perche' le citta' siano diverse: la pagina dice solo che l'elenco non lo spiega.
 
 ## Numeri (ricalcolati da `build.py`)
-Italia 10.002 righe (9.886 attivo, 116 in rimozione). Milano 627 (624 + 3); accesso: 444 strada, 68 esercizio commerciale, 115 altro. Milano 549 indirizzi distinti, 78 righe che ripetono. 4,60 telefoni ogni 10.000 abitanti (1.362.863 abitanti). Firenze 5,28 e' la prima per abitante. OSM: 273 nodi, 142 con check_date (95 del 2025-2026), 75 con operatore TIM/Telecom Italia.
+Italia 10.002 righe (9.886 attivo, 116 in rimozione). Milano 627 (624 + 3); accesso: 444 strada, 68 esercizio commerciale, 115 altro. Milano 549 indirizzi distinti, 78 righe che ripetono. 4,61 telefoni ogni 10.000 abitanti (1.361.193 abitanti). Firenze 5,30 e' la prima per abitante. OSM: 273 nodi, 142 con check_date (95 del 2025-2026), 75 con operatore TIM/Telecom Italia.
 
 ## Limiti
 Vedi la sezione "Limiti dei dati" della pagina: stato "attivo" dichiarato da TIM; sulle chiamate solo medie nazionali AGCOM riportate dal Post (277 nel 2019, 118 nel 2021 per postazione), niente per Milano; 468 (progetto) e 627 (elenco) non spiegabili insieme; indirizzi ripetuti non verificati; una sola data; confronto 2019 da un articolo; OSM incompleto; elenco TIM non ripubblicabile.

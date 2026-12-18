@@ -3,7 +3,7 @@
 Scaricato il 1-2 novembre 2026. Programmi in `scripts/`, dati grezzi in `raw/` (file non fidati, mai eseguiti), tabelle in `pulito/`. Pagina: `../docs/auto/`.
 
 ## 1. In breve (cosa sorprende)
-1. **Meno auto per abitante di 18 anni fa**: 584 ogni 1.000 abitanti nel 2007 (726.896 auto, 1.245.440 residenti ISTAT), minimo 491 nel 2019, 519 nel 2025 (706.764 auto, 1.362.863 residenti). Le auto sono -2,8%, i residenti +9,4%.
+1. **Meno auto per abitante di 18 anni fa**: 584 ogni 1.000 abitanti nel 2007 (726.896 auto, 1.245.440 residenti ISTAT), minimo 491 nel 2019, 519 nel 2025 (706.764 auto, 1.361.193 residenti, dato ufficiale ISTAT del 17/12/2026). Le auto sono -2,8%, i residenti +9,3%.
 2. **Tra i 10 comuni piu' grandi solo Genova ha meno auto per abitante** (468; Milano 519; Roma 701; Torino 819). Il dato di Torino e Firenze e' gonfiato dal noleggio a lungo termine (provincia di Torino 10,9% di auto in noleggio senza conducente, Firenze 31,7%, Roma 7,6%, Milano 1,4%, Italia 4,0%). Con "uso privato" per 1.000 abitanti (provincia) Milano e' seconda piu' bassa dopo Genova (566 contro 507).
 3. **Le moto crescono ogni anno dal 2007**: 135.923 -> 200.004 (+47%), da 109 a 147 ogni 1.000 abitanti; 28 moto ogni 100 auto (erano 19).
 4. **Carburante (provincia di Milano, autovetture)**: gasolio 32,7% (2019) -> 21,0% (2025); ibride 2,1% -> 13,8%; elettriche 1,4% (25.911). Italia 2025: gasolio 38,4%, ibride 8,7%.
