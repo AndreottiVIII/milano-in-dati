@@ -241,6 +241,42 @@ def main(root):
             v = f'{x["nazionale"]:.1f}'.replace(".", ",")
             if v not in tx[0]:
                 ctrl.append(f"IPM nazionale {x['anno']}: {v} non trovato a pag. 1")
+    # ---------- 7b. IPM Milano 2026 (aggiunto il 18/12/2026): non e' un anno intero, quindi a parte dalla serie annuale ----------
+    # (a) primo semestre 2026: PDF IPM_1sem2026_G.pdf, pagina 23, righe "Presenti alla fine del periodo" e "Presenza media giornaliera nel periodo"
+    # (b) 1 gennaio - 30 novembre 2026 (dati provvisori): Analisi_Servizi_minorili_30.11.2026_G.pdf, Tabella 20, pagina 22
+    ipm26 = dict(
+        semestre=dict(periodo="1 gennaio - 30 giugno 2026", milano=65.3, nazionale=572.6, presenti_fine=63, pag_mi=23,
+                      file="IPM_1sem2026_G.pdf"),
+        provvisorio=dict(periodo="1 gennaio - 30 novembre 2026 (dati provvisori)", milano=62.8, nazionale=570.2, presenti_fine=61,
+                         presenti_fine_nazionale=568, pag=22, file="Analisi_Servizi_minorili_30.11.2026_G.pdf"))
+    try:
+        import pymupdf
+        pagpdf = pymupdf.open(str(root / "raw" / "ipm_2026" / "IPM_1sem2026_G.pdf"))[22]
+        righe_pdf = {}
+        for w in pagpdf.get_text("words"):
+            righe_pdf.setdefault(round(w[1] / 3), []).append(w)
+        def riga(inizio):
+            for y in sorted(righe_pdf):
+                ws = [w[4] for w in sorted(righe_pdf[y], key=lambda w: w[0])]
+                if " ".join(ws).startswith(inizio):
+                    return ws
+        rm, rp = riga("Presenza media giornaliera"), riga("Presenti alla fine")
+        if "I.P.M. di Milano" not in pagpdf.get_text() or rm[-1] != "65,3" or rp[-1] != "63":
+            ctrl.append(f"IPM 1 sem 2026: 65,3 / 63 non trovati nella pagina 23 ({rm[-3:]}, {rp[-3:]})")
+    except Exception as e:  # senza pymupdf il controllo non si puo' fare
+        ctrl.append(f"IPM 1 sem 2026: controllo non eseguito ({e})")
+    t20 = (root / "raw" / "ipm_txt" / "Analisi_30.11.2026_tab20_raw.txt").read_text(encoding="utf8", errors="replace").splitlines()
+    for riga_t, atteso in (("Milano ", "Milano 180 17 197 62,8 61"), ("Totale ", "Totale 1.023 510 1.533 570,2 568")):
+        if atteso not in [x.strip() for x in t20 if x.startswith(riga_t)]:
+            ctrl.append(f"IPM 30/11/2026: riga '{atteso}' non trovata nella Tabella 20")
+    with open(pul / "ipm_milano_2026.csv", "w", newline="", encoding="utf8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["periodo", "ipm_milano_presenza_media_giornaliera", "ipm_italia_presenza_media_giornaliera",
+                    "ipm_milano_presenti_a_fine_periodo", "pagina_pdf", "file_pdf", "nota"])
+        w.writerow([ipm26["semestre"]["periodo"], 65.3, 572.6, 63, 23, ipm26["semestre"]["file"], ""])
+        w.writerow([ipm26["provvisorio"]["periodo"], 62.8, 570.2, 61, 22, ipm26["provvisorio"]["file"],
+                    "dati provvisori; non e' un anno intero, non confrontabile alla lettera con le medie annuali"])
+
     with open(pul / "ipm_milano_media_giornaliera.csv", "w", newline="", encoding="utf8") as fh:
         w = csv.writer(fh)
         w.writerow(["anno", "ipm_milano_presenza_media_giornaliera", "ipm_italia_presenza_media_giornaliera", "pagina_pdf_milano",
@@ -251,7 +287,7 @@ def main(root):
     # ---------- riepilogo ----------
     ri = dict(date=date, ultima=ultima, serie=serie, italia=italia, lombardia=lombardia, rank=rank, sopra100=sopra100,
               n_classifica=len(ult), mediana_occ=round(mediana, 1), classifica=classifica, distr=distr, posiz=pg,
-              schede=sk, posiz_annuale=pgn, eventi=ev, ipm=ipm)
+              schede=sk, posiz_annuale=pgn, eventi=ev, ipm=ipm, ipm2026=ipm26)
     (pul / "riepilogo.json").write_text(json.dumps(ri, ensure_ascii=False), encoding="utf8")
     c0 = (pul / "controlli.txt").read_text(encoding="utf8").splitlines()
     c0 = [c for c in c0 if not c.startswith("ANALISI")]
