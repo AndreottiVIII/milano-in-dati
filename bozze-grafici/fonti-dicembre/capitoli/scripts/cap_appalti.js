@@ -5,7 +5,7 @@ function quadranti(){
   var C=controlli(),box=$('ch-rc'),m=mil(),so=soMi(),lv=lvMi(),pm=pnMi(),pi=pnIt();
   var cw=Math.max(300,Math.floor(box.clientWidth));
   var EX=[
-   {t:'Un solo offerente',d:'gare con bando con una sola impresa in gara (ARIA è la centrale acquisti della Regione): Milano '+pc(m.quota,1)+', atteso '+pc(m.quota_attesa,1),bl:'senza ARIA'},
+   {t:'Un solo offerente',d:'lotti di gare con bando con una sola impresa in gara (ARIA è la centrale acquisti della Regione): Milano '+pc(m.quota,1)+', atteso '+pc(m.quota_attesa,1),bl:'senza ARIA'},
    {t:'Appena sotto la soglia',d:'acquisti senza gara appena sotto la cifra oltre cui serve la gara: Milano '+pc(so.quota,1)+', atteso '+pc(so.quota_attesa,1),bl:'senza i 5 enti più alti'},
    {t:'Lavori senza fine',d:'lavori che dovevano essere finiti da sei mesi, senza una data di fine: Milano '+pc(lv.senza_fine,1)+', atteso '+pc(lv.senza_fine_attesa,1),bl:'nessun caso che pesa da solo'},
    {t:'Lavori del PNRR',d:'lavori pagati con il Piano di ripresa, confronto con l’Italia: Milano '+pc(pm.quota_pnrr,1)+', Italia '+pc(pi.quota_pnrr,1),bl:'senza l’operatore della fibra'}];
@@ -39,7 +39,7 @@ function quadranti(){
   var H=ya+22;
   box.innerHTML=svgOpen(cw,H)+s+'</svg>';
   var ok=C.filter(function(c){return c.a>=1.2}).length===2&&C.filter(function(c){return c.a>=1.2}).every(function(c){return c.b!=null&&c.b<1.1});
-  $('t-rc').textContent=ok?'Due controlli su quattro mettono Milano sopra l’atteso. Togliendo un solo caso, tornano vicini o sotto':'Quattro controlli su Milano: due sembrano alti ('+rx(C[0].a)+' e '+rx(C[3].a)+'), ma scendono a '+rx(C[0].b)+' e '+rx(C[3].b)+' togliendo un solo caso.';
+  $('t-rc').textContent=ok?'Due controlli su quattro mettono Milano nettamente sopra l’atteso. Togliendo un solo caso, tornano vicini o sotto':'Quattro controlli su Milano: due sembrano alti ('+rx(C[0].a)+' e '+rx(C[3].a)+'), ma scendono a '+rx(C[0].b)+' e '+rx(C[3].b)+' togliendo un solo caso.';
   var fib=pm.lavori_pnrr_di_operatore_fibra,tot=pm.lavori_pnrr;
   $('nt-rc').innerHTML='Il caso più netto è il PNRR: <b>'+f0(100*fib/tot)+' lavori PNRR su 100 di Milano sono di un solo operatore della fibra ottica</b>, con sede in città ma attivo in tutta Italia. Senza di lui Milano ha meno lavori PNRR della media italiana. Un valore fuori dalla norma è un punto da guardare negli atti, non la prova di una colpa di nessuno.';
   $('pp-rc').innerHTML='<p><b>Atteso.</b> Quanto si avrebbe se gli enti di Milano si comportassero come la media italiana, per lo stesso tipo di appalto.</p>'+
