@@ -4,8 +4,8 @@ Uso (percorsi assoluti, si puo' rilanciare):
   python -I -X utf8 analizza.py <medici-farmacie> <milano-in-dati>
 
 Legge:
-  raw/comune_mmg/*.csv, raw/comune_pls/*.csv   (Comune di Milano, ds234 e ds235, file del 29/10/2026)
-  raw/salute_gov/FRM_FARMA_5_20261031.csv      (Ministero della Salute, elenco farmacie con date di validita')
+  raw/comune_mmg/*.csv, raw/comune_pls/*.csv   (Comune di Milano, ds234 e ds235, file del 17/12/2026)
+  raw/salute_gov/FRM_FARMA_5_20261218.csv      (Ministero della Salute, elenco farmacie con date di validita')
   <milano-in-dati>/citta-15-minuti/raw/comune_milano/farmacie/*.csv (ds501, elenco regionale delle farmacie con coordinate)
   <milano-in-dati>/citta-15-minuti/raw/comune_milano/nil_vigenti/ds964_nil_wm.geojson (88 NIL)
   <milano-in-dati>/citta-15-minuti/out/civici_tempi.csv (minuti a piedi dal civico alla farmacia / al medico piu' vicini, fase 2 di citta-15-minuti)
@@ -25,7 +25,7 @@ M, P = sys.argv[1], sys.argv[2]
 RAW, PU = os.path.join(M, "raw"), os.path.join(M, "pulito")
 os.makedirs(PU, exist_ok=True)
 C15 = os.path.join(P, "citta-15-minuti")
-OGGI_MEDICI = pd.Timestamp("2026-10-29")      # data dei file dei medici
+OGGI_MEDICI = pd.Timestamp("2026-12-17")      # data dei file dei medici
 LOG = []
 def log(*a):
     s = " ".join(str(x) for x in a); print(s); LOG.append(s)
@@ -70,11 +70,17 @@ def carica_medici(cartella, pref):
     att = att.sort_values(["idMedico", "ambulatorioPrincipale"], ascending=[True, False]).drop_duplicates("idMedico")
     # NIL mancanti (coordinate sbagliate nel file): si cerca l'indirizzo tra i civici
     mancanti = att[att.ID_NIL.isna()]
+    non_trovati = []
     for k, r in mancanti.iterrows():
         t = trova(idx, f"{r.via}, {r.civico}")
-        assert t is not None, ("indirizzo non trovato", r.via, r.civico)
-        att.loc[k, "ID_NIL"] = t[2]
-    log(pref, "righe", n_righe, "medici distinti", n_medici, "attivi", len(att), "NIL recuperati dall'indirizzo", len(mancanti))
+        if t is None:
+            # 17/12/2026: 'Via Don Pecchio 3' non e' tra i civici di Milano e le coordinate cadono fuori dal confine:
+            # il medico resta nel totale della citta' (e' nell'elenco del Comune) ma in nessun quartiere (ID_NIL = 0)
+            non_trovati.append(f"{r.via} {r.civico}"); att.loc[k, "ID_NIL"] = 0
+        else:
+            att.loc[k, "ID_NIL"] = t[2]
+    log(pref, "righe", n_righe, "medici distinti", n_medici, "attivi", len(att), "NIL recuperati dall'indirizzo", len(mancanti) - len(non_trovati), "senza quartiere", non_trovati)
+    R[pref + "_nil_recuperati_dall_indirizzo"] = int(len(mancanti) - len(non_trovati)); R[pref + "_senza_quartiere"] = len(non_trovati)
     att["ID_NIL"] = att.ID_NIL.astype(int)
     att["eta"] = ((OGGI_MEDICI - att.nascita).dt.days / 365.2425)
     att["eta_int"] = np.floor(att.eta).astype(int)
@@ -129,7 +135,7 @@ R["farmacie_elenco_regionale"] = int(len(fc)); R["farmacie_elenco_regionale_data
 log("farmacie ds501", len(fc), "NIL coerenti col poligono")
 farm_nil = fc.groupby("ID_NIL").size()
 
-sg = pd.read_csv(os.path.join(RAW, "salute_gov", "FRM_FARMA_5_20261031.csv"), sep=";", dtype=str, keep_default_na=False)
+sg = pd.read_csv(os.path.join(RAW, "salute_gov", "FRM_FARMA_5_20261218.csv"), sep=";", dtype=str, keep_default_na=False)
 mi = sg[(sg.comune == "MILANO") & (sg.sigla_provincia == "MI")].copy()
 mi["ini"] = pd.to_datetime(mi.data_inizio_validita, format="%d/%m/%Y")
 mi["fine"] = pd.to_datetime(mi.data_fine_validita.replace("-", None), format="%d/%m/%Y")
@@ -148,7 +154,7 @@ log("codici farmacia Ministero (Milano)", len(g), "buchi tra righe dello stesso 
 R["farmacie_ministero_buchi"] = buchi
 serie = []
 for y in range(2005, 2027):
-    t = pd.Timestamp(f"{y}-12-31") if y < 2026 else pd.Timestamp("2026-10-31")
+    t = pd.Timestamp(f"{y}-12-31") if y < 2026 else pd.Timestamp("2026-12-18")
     aperte = int(((g.inizio <= t) & (g.fine.isna() | (g.fine >= t))).sum())
     nuovi = int(((g.inizio.dt.year == y) & (g.inizio > pd.Timestamp("2005-01-01"))).sum())
     chiusi = int((g.fine.dt.year == y).sum())
@@ -233,9 +239,10 @@ nt = nt.round(4)
 nt.to_csv(os.path.join(PU, "nil_medici_farmacie.csv"), index=False)
 
 # controlli di coerenza
-assert nt.mmg_attivi.sum() == int((~mmg.sede_servizio).sum()), (nt.mmg_attivi.sum(), len(mmg))
-R["mmg_localizzati"] = int(nt.mmg_attivi.sum())
-assert nt.pls_attivi.sum() == len(pls)
+# i medici senza quartiere (ID_NIL = 0) contano nel totale della citta' ma non in nessun NIL
+assert nt.mmg_attivi.sum() == int((~mmg.sede_servizio).sum()) - R["mmg_senza_quartiere"], (nt.mmg_attivi.sum(), len(mmg))
+R["mmg_localizzati"] = int((~mmg.sede_servizio).sum())
+assert nt.pls_attivi.sum() == len(pls) - R["pls_senza_quartiere"]
 assert nt.farmacie.sum() == len(fc)
 assert nt.residenti_2025.sum() == R["residenti_2025"]
 log("controlli: somme per NIL = totali (MMG, PLS, farmacie, residenti)")
@@ -248,7 +255,7 @@ log("NIL senza MMG", len(R["nil_con_zero_mmg"]), "senza PLS", len(R["nil_con_zer
 R["mmg_per_1000_14piu_citta"] = round(1000 * R["mmg_localizzati"] / R["residenti_14piu_2025"], 3)
 R["mmg_titolari_per_1000_14piu_citta"] = round(1000 * R["mmg_titolari"] / R["residenti_14piu_2025"], 3)
 R["residenti_14piu_per_mmg"] = round(R["residenti_14piu_2025"] / R["mmg_localizzati"], 1)
-R["residenti_14piu_per_mmg_tutti_999"] = round(R["residenti_14piu_2025"] / R["mmg_attivi"], 1)
+R["residenti_14piu_per_mmg_tutti_attivi"] = round(R["residenti_14piu_2025"] / R["mmg_attivi"], 1)
 R["residenti_14piu_per_mmg_titolare"] = round(R["residenti_14piu_2025"] / R["mmg_titolari"], 1)
 R["pls_per_1000_bambini_citta"] = round(1000 * R["pls_attivi"] / R["residenti_0_13_2025"], 3)
 R["bambini_0_13_per_pls"] = round(R["residenti_0_13_2025"] / R["pls_attivi"], 1)

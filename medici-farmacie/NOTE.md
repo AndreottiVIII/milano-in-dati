@@ -46,3 +46,9 @@ Con A = percorso assoluto di `medici-farmacie`, P = di `milano-in-dati`, D = `..
 - Nessun confronto dei pediatri con un secondo elenco.
 - ISTAT / Health for All (medici per provincia) non cercati.
 - Parafarmacie, dispensari, guardia medica: fuori perimetro.
+
+## Aggiornamento del 18/12/2026 (elenchi del Comune del 17/12/2026)
+- Dati nuovi (cartelle `raw\`, non nel repo): `comune_mmg\20261217_mmg_final.csv`, `comune_pls\20261217_pls_final.csv` (ds234 e ds235, licenza del dataset CC BY-NC; i singoli file riportano CC BY-SA 3.0 IT: la pagina segue la più restrittiva e lo dice), `salute_gov\FRM_FARMA_5_20261218.csv` (427 aperte, invariate). I file nuovi hanno due colonne in più (`sedeIscrizione`, `descrizioneIscrizione`), non usate.
+- `analizza.py` e `pagina.py` aggiornati ai nomi nuovi e alla data dell'età (17/12/2026). Un medico (via Don Pecchio 3) ha coordinate fuori dal confine di Milano e l'indirizzo non è tra i civici: resta nel totale della città (699 localizzati) ma ha `ID_NIL = 0`, in nessun quartiere (`mmg_senza_quartiere` nel riepilogo). Gli altri 4 senza quartiere sono recuperati dall'indirizzo.
+- `pagina.py` non riscrive più `docs\medici-farmacie\index.html` se esiste (la pagina pubblicata è stata rifatta a mano; `pagina_template.html` è superato). Il blocco `<!--statico-->` e le meta di condivisione si rifanno con `strumenti\statico.py` e `strumenti\anteprime_link.py`.
+- Numeri: medici attivi 999 -> 710 (titolari 677 -> 670, provvisori 322 -> 40; quasi tutti i 302 provvisori in meno hanno `attivo = 0`; a Sacco non ce n'è più nessuno), localizzati 708 -> 699, residenti 14+ per medico 1.775 -> 1.797, quartieri con <= 1.500 per medico 23 -> 24, titolari che compiono 70 anni entro il 2031: 190 su 677 -> 183 su 670, pediatri 118 -> 115, bambini per pediatra 1.210 -> 1.241. Farmacie e minuti a piedi invariati.
