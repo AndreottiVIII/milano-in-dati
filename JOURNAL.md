@@ -3513,3 +3513,5 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 - 18/12/2026: pubblicato il giro di controllo prima del Corriere (dati nuovi carceri, medici, reati, omicidi, senza dimora, classifiche; correzioni di testo su ~30 pagine; 12 dei 13 grafici nuovi: aria rimandato perché il suo script non tiene le correzioni del 18/12).
 
 - 18/12/2026 sera: giro Corriere pubblicato (64d42b9). In sospeso per la prossima sessione: tre notizie nuove (abitanti, bus ATM, inflazione), grafico aria k13, minori. Dettagli in STATO_PROGETTO.md.
+
+- 18/12/2026 sera: pubblicate le tre notizie (abitanti 2026 su hinterland, comunita, censimenti; sinistri bus ATM su metro; inflazione novembre su costo-vita) e il grafico aria k13 (commit 304cc01, deploy e Validatore ok, dal vivo ok). Home e temi: 19,7 -> 19,4 su 100 stranieri. Da fare dopo l'uscita: ricalcolare le altre pagine che usano 1.362.863 (elenco in STATO_PROGETTO.md).

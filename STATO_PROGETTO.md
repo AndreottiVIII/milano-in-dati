@@ -187,10 +187,13 @@ Otto giri di pubblicazione: d845393, 63e004a, 2e3d841, 3944f60, 0b2df36, af986b3
 - Correzioni A/B dei riquadri su ~30 pagine (rapporti in _idee/corriere_2026-12-18/riquadri1, riquadri2, mail, notizie, fonti).
 - 12 dei 13 grafici k01-k13 (grafici-opus-6). Home compatta su computer; scelta del quartiere su mappa.
 
-### Da fare (Davide: «mettile», dopo)
-1. Tre notizie nuove sul sito (verificate in _idee/corriere_2026-12-18/fuori_dati/RAPPORTO.md):
-   - Milano perde abitanti: 1.361.193 al 1/1/2026, −4.505 (−0,33%), unica grande città in calo; stranieri −3.812 (ISTAT POSAS/STRASA del 17/12) → pagine hinterland/comunita/censimenti.
-   - Bus ATM: 22 sinistri con colpa ogni milione di km nel 2025 (15,3 nel 2024, massimo dal 2008; ds2953 del Comune + Carta della Mobilità ATM 2026) → pagina metro o nuova.
-   - Inflazione Milano +4,9% a novembre 2026 (ds2976/ds1499) → pagina costo-vita (oggi ferma a settembre).
-2. Grafico aria (k13): non pubblicato perché fai_aria.py/cap_aria.js sovrascrivono titolo e nota corretti il 18/12 (t-bul, nt-bul) e cercano la vecchia frase sul benzene: ritoccare e pubblicare.
+### Pubblicato dopo (commit 304cc01, verificato dal vivo su 6 pagine e home a 375 e 1280 px)
+- Tre notizie nuove: abitanti 2026 (hinterland, comunita, censimenti: Milano 1.361.193, −4.505, stranieri 19,4 su 100, grafico nuovo sulle grandi città), sinistri dei bus ATM (metro: numero in alto e capitolo nuovo), inflazione di novembre +4,9% (costo-vita: capitolo nuovo, prezzi in euro a ottobre 2026).
+- Grafico aria k13 («volte il limite di legge»), con le correzioni del 18/12.
+- Home, temi, fonti, novità, ricerca e immagini di condivisione (home, il-sito, hinterland, costo-vita) aggiornati.
+
+### Da fare dopo l'uscita
+1. Pagine con 1.362.863 come abitanti di Milano da ricalcolare con 1.361.193 (e i tassi per abitante): auto (csv, riepilogo.json, lombardia.json, index.html), catasto (catasto.json, grandi_citta_2025.csv), ospedali (macchine.json, macchine_confronto_citta_2026.csv), bonifiche (comuni.csv), data-center (comuni_mappa.json), telefoni-pubblici (pagina.json), nascite (nati_mensili_2019_2026.json, residenti_fine_2025). Elenco completo in _idee/corriere_2026-12-18/tre_notizie/abitanti/RAPPORTO.md. Non toccare tasse e fonti.json (1.365.698 al 1/1/2025, giusto).
+2. Costo-vita: i grafici casa-cibo sulle otto aree restano a dicembre 2025 (indice per provincia, cambia base nel 2026); costo-vita/NOTE.md e STATO.md dicono ancora «settembre 2026».
 3. Minori: script del quiz con testi vecchi (corretto solo mazzo.json); etichette che escono dal bordo a 375 px in olimpiadi e prezzi-case (già prima); il-tuo-giorno non si aggiorna col bot (rilanciare il-tuo-giorno/scripts/11_temperature_dalla_serie.py).
+4. Novità in home: hinterland e aria non compaiono (nessun capitolo nuovo: il grafico è dentro un capitolo che c'era già).
