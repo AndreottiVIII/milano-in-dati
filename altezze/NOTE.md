@@ -24,4 +24,6 @@ Pagina nuova (proposta P2 del rapporto del 13/11/2026). Bozza in `bozze-grafici/
 - Torre UniCredit: 199,4 m nel 2012 (un elemento di 6 m²), 139,4 m nel 2020. Torre Diamante 119,3 m nei dati. Torre Libeskind a 0 m nel 2020 (cantiere).
 - Torre Velasca 99,7 m (2012) e 100,1 m (2020): la soglia dei 100 m è fragile.
 - Circa 0,5% delle unità cade fuori dai confini dei quartieri.
-- 8 -> 14 gruppi sopra i 100 m: i nuovi sono CityLife (Isozaki, Hadid), Solaria e un edificio a Porta Romana senza nome verificato.
+- 8 -> 13 gruppi sopra i 100 m: i nuovi sono CityLife (Isozaki, Hadid) e Solaria.
+- Refuso del Comune corretto il 19/12/2026 in `03_riassunti.py` (lista REFUSI): nel DBT 2020 EDIFC_25529 porzione 01 (vicino a piazzale Lodi, NIL Porta Romana) ha UN_VOL_AV 117,85 m, ma quota cima 132,54 - quota piede 114,7 = 17,85 m e nel 2012 è 17,9 m. Prima contava come gruppo nuovo sopra i 100 m (14 gruppi, 4 nuovi); ora 13 e 3, e sopra i 60 m 67 invece di 68. Porta Romana: media 15,2 -> 15,1 m. Riga nei limiti della pagina.
+- Da guardare (non corretto): nel 2012 un gruppo da 120,5 m allo Scalo Romana che nel 2020 non c'è più.

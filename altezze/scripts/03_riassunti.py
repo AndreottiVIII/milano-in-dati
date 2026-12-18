@@ -22,6 +22,15 @@ def assegna(v):
     return q
 
 
+# Refusi del Comune, corretti (19/12/2026). 2020, EDIFC_25529 porzione 01, vicino a piazzale Lodi (quartiere Porta Romana):
+# UN_VOL_AV = 117,85 m, ma nello stesso database quota della cima 132,54 m s.l.m. meno quota del piede 114,7 m = 17,85 m,
+# e nel DBT 2012 lo stesso edificio e' alto 17,9 m: un «1» in piu'. Era contato tra i gruppi sopra i 100 m (14 -> 13, nuovi 4 -> 3).
+REFUSI = [(2020, 'EDIFC_25529', '01', 117.85, 17.85)]
+for a_, id_, por_, vecchia, giusta in REFUSI:
+    m_ = (d[a_]['id'] == id_) & (d[a_]['por'] == por_) & (np.abs(d[a_]['h'] - vecchia) < 0.005)
+    assert m_.sum() == 1, (id_, int(m_.sum()))
+    d[a_]['h'][m_] = giusta
+
 for a in d:
     d[a]['q'] = assegna(d[a])
 U = d

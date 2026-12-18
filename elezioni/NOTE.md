@@ -171,3 +171,10 @@ Ogni voce nomina file e campo.
 - Tabella di corrispondenza circoscrizione (1–20) ↔ zona (1–9) per i confronti a cavallo del 1999.
 - Sezione → NIL: partire da ds939 (per civico) e ripetere con gli altri stradari (ds1614, ds1862, ds2169, ds2741, ds2922, ds2973) per vedere se la sezione cambia NIL negli anni; poi decidere la regola per le 345 sezioni a cavallo.
 - Valutare SIEL (ds23) per controllare i totali delle elezioni 1979–2000.
+
+## 9. Capitolo «Il seggio che vota come tutta Milano» (19/12/2026, anteprima)
+
+- Metodo e controlli: `_idee/idee_2026-12-19/seggio/RAPPORTO.md`. Programmi in `_idee/idee_2026-12-19/seggio/script/` (s01-s04 calcoli, `s05_dati_sito.py` scrive i dati per il sito, `prova_pagina.py` controlla l'anteprima).
+- Dati nuovi: `docs/elezioni/data/seggio_mappa.json` (318 KB: forme ricostruite, scarti, tabelle) e `seggio_gioco.json` (327 KB: stradario 2024 compresso a intervalli di civici + scarti per elezione).
+- Pagina: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai_elezioni.py` (+ `cap_elezioni.html/js`) -> anteprima `docs/anteprima/fc-elezioni/`.
+- Pari merito dichiarato in pagina: sezione 1245 (3,892) e 1420 (3,896); quartiere della 1245 = Greco-Segnano (60% dei civici).
