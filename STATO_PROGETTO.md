@@ -176,3 +176,21 @@ Otto giri di pubblicazione: d845393, 63e004a, 2e3d841, 3944f60, 0b2df36, af986b3
 - Prototipi non scelti, conservati nelle cartelle `grafici-*`.
 - Fonti nuove ancora da usare: `_idee/giro_2026-12-10/fonti-mondo` e `fonti-archivi`.
 - Licenze aperte: SIAE, ISGlobal, REACHOUT/Ookla (condivisione allo stesso modo).
+
+## Aggiornamento 18/12/2026 sera (uscita sul Corriere il 19/12)
+
+### Azioni per Davide
+- Nessuna. Da decidere più avanti: in case-energia gli altri grafici usano ancora la scala A-G verde-rosso (il nuovo è blu/arancio).
+
+### Pubblicato oggi (commit 64d42b9, verificato dal vivo su 18 pagine)
+- Dati nuovi: carceri (30/11 e schede 17/12), medici-farmacie (elenchi 17/12), reati e omicidi (ISTAT 2025), senza-dimora (conteggio ISTAT 26/1/2026), classifiche (Sole 24 Ore 2026: 5ª).
+- Correzioni A/B dei riquadri su ~30 pagine (rapporti in _idee/corriere_2026-12-18/riquadri1, riquadri2, mail, notizie, fonti).
+- 12 dei 13 grafici k01-k13 (grafici-opus-6). Home compatta su computer; scelta del quartiere su mappa.
+
+### Da fare (Davide: «mettile», dopo)
+1. Tre notizie nuove sul sito (verificate in _idee/corriere_2026-12-18/fuori_dati/RAPPORTO.md):
+   - Milano perde abitanti: 1.361.193 al 1/1/2026, −4.505 (−0,33%), unica grande città in calo; stranieri −3.812 (ISTAT POSAS/STRASA del 17/12) → pagine hinterland/comunita/censimenti.
+   - Bus ATM: 22 sinistri con colpa ogni milione di km nel 2025 (15,3 nel 2024, massimo dal 2008; ds2953 del Comune + Carta della Mobilità ATM 2026) → pagina metro o nuova.
+   - Inflazione Milano +4,9% a novembre 2026 (ds2976/ds1499) → pagina costo-vita (oggi ferma a settembre).
+2. Grafico aria (k13): non pubblicato perché fai_aria.py/cap_aria.js sovrascrivono titolo e nota corretti il 18/12 (t-bul, nt-bul) e cercano la vecchia frase sul benzene: ritoccare e pubblicare.
+3. Minori: script del quiz con testi vecchi (corretto solo mazzo.json); etichette che escono dal bordo a 375 px in olimpiadi e prezzi-case (già prima); il-tuo-giorno non si aggiorna col bot (rilanciare il-tuo-giorno/scripts/11_temperature_dalla_serie.py).

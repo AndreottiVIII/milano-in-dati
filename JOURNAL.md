@@ -3511,3 +3511,5 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 - 18/12/2026: domani (19/12) il sito esce sul Corriere. Regola di Davide: «imperativo non rompere il sito». Fino a dopo l uscita solo correzioni di numeri verificate e piccole; i prototipi k01-k13 scelti si costruiscono in anteprima e si pubblicano dopo l articolo. Giro di controllo con 5 agenti in _idee/corriere_2026-12-18/.
 
 - 18/12/2026: pubblicato il giro di controllo prima del Corriere (dati nuovi carceri, medici, reati, omicidi, senza dimora, classifiche; correzioni di testo su ~30 pagine; 12 dei 13 grafici nuovi: aria rimandato perché il suo script non tiene le correzioni del 18/12).
+
+- 18/12/2026 sera: giro Corriere pubblicato (64d42b9). In sospeso per la prossima sessione: tre notizie nuove (abitanti, bus ATM, inflazione), grafico aria k13, minori. Dettagli in STATO_PROGETTO.md.
