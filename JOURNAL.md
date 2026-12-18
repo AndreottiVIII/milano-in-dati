@@ -3505,3 +3505,5 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 
 - 17/12/2026: corretti due testi segnalati nel controllo per il giornalista: reati (riquadro rapine: +42% è per abitante, in casi +38%; ora scritto «in rapporto agli abitanti») e sfratti («Nel 2013 erano» → «Nel 2014 erano», il numero era del 2014). Bozza mail al giornalista in _idee/giornalista_2026-12-17/.
 17/12/2026: pubblicato nella pagina omicidi il capitolo Anno per anno (comune 2004-2025, variazione sull'anno prima, Italia) e il riquadro 2025 (13 contro 6), approvati da Davide.
+
+- 18/12/2026: home su computer più compatta (chiesto da Davide: troppo grande). Con un quartiere scelto, sopra 1100 px il riquadro nero si allarga (testata 1fr 1fr) e i 4 numeri stanno su una riga; sopra 800 px padding e caratteri più piccoli. Testata 30% più bassa a 1700 px (523 -> 370 px); telefono identico. Solo docs/tuo-quartiere.js. Prove in _idee/giro_2026-12-16/home-compatta/.

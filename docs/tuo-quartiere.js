@@ -162,6 +162,9 @@
     '.tq-home .tq-az a{color:#fff;font-size:15px;font-weight:700}',
     '.tq-home .tq-btn{color:#fff;font-size:14px}',
     '.tq-home .tq-priv{color:#cfd3da;margin:0}',
+    /* computer: con un quartiere scelto il riquadro nero si allarga e i 4 numeri stanno su una riga (prima, in 2x2, allungavano anche il titolo rosso) */
+    '@media(min-width:800px){.quartiere.tq-home{padding:18px 18px 16px;gap:10px}.tq-home .t{font-size:34px}.tq-home .tq-cells{gap:6px}.tq-home .tq-cell{padding:7px 8px 8px}.tq-home .tq-cell .tq-n{font-size:21px}.tq-home .tq-sal{font-size:14px}}',
+    '@media(min-width:1100px){.hero.tq-con{grid-template-columns:1fr 1fr}.tq-home .tq-cells{grid-template-columns:repeat(4,minmax(0,1fr))}.tq-home .tq-cell .tq-e{min-height:2.5em}}',
     '.tq-home .tq-scegli label{color:#fff;font-size:15px;font-weight:400}',
     '.tq-home .tq-scegli input{border-color:#fff}',
     '.tessera .tq-t{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;line-height:1.25}',
@@ -406,6 +409,7 @@
     if (!tile) return;
     var s = leggi(), corpo = tile.querySelector('.tq-corpo');
     if (!s) {
+      if (tile.parentNode && tile.parentNode.classList) tile.parentNode.classList.remove('tq-con');
       corpo.innerHTML = '<span class="k">Parti da qui</span><span class="t">Il tuo quartiere</span>';
       tileCampo.hidden = false; tileGo.hidden = false;
       tessere(); return;
@@ -413,6 +417,7 @@
     tileCampo.hidden = true; tileGo.hidden = true;
     if (!S) { corpo.innerHTML = '<span class="k">Il tuo quartiere</span><span class="t">' + esc(s.nome) + '</span>'; return; }
     var n = NIL[s.id]; if (!n) { togli(); disegnaHome(); return; }
+    if (tile.parentNode && tile.parentNode.classList) tile.parentNode.classList.add('tq-con');
     var h = '<span class="k">Il tuo quartiere</span><span class="t">' + esc(n.nome) + '</span>' +
       '<span class="d">' + (n.residenti != null ? it(n.residenti) + ' residenti · ' : '') + 'Municipio ' + n.municipio + '</span>';
     var celle = [], usati = {};
