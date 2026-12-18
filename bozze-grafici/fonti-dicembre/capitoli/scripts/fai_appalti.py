@@ -21,7 +21,7 @@ h = sost(h, '<p class="note">Per ogni controllo si confronta Milano con l’atte
          '<p class="note">Per ogni controllo si confronta Milano con l’atteso: <b>la riga nera è «come l’atteso»</b>. Più il pallino rosso sta a destra della riga, più il caso merita un’occhiata agli atti. Spesso, però, c’è un solo caso grande che spiega quasi tutto: il cerchio vuoto mostra il controllo senza quel caso.</p>')
 # 3. elenco per chi non ha JavaScript
 h = sost(h, '<li><a href="#t-rc">Quattro controlli su Milano: due sembrano alti, ma togliendo un solo caso scendono vicino all’atteso o sotto</a></li>',
-         '<li><a href="#t-rc">Due controlli su quattro mettono Milano sopra l’atteso. Togliendo un solo caso, tornano vicini o sotto</a></li>')
+         '<li><a href="#t-rc">Due controlli su quattro mettono Milano nettamente sopra l’atteso. Togliendo un solo caso, tornano vicini o sotto</a></li>')
 # 4. disegno: la funzione vecchia (barre) -> funzione nuova
 a = h.index('/* ---------- i quattro controlli: barre su scala doppia a ogni tacca ---------- */'); b = h.index('/* ---------- tabella ---------- */')
 assert 'function quadranti()' in h[a:b]
