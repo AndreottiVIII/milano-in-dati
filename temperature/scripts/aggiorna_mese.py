@@ -181,6 +181,11 @@ def testo_tessera(finora):
     r = next(x for x in finora['righe'] if x['var'] == 'tmedia')
     mm, gg = finora['a'].split('-')
     data = f"{int(gg)} {MESI[int(mm) - 1]} {finora['anno']}"
+    # mesi senza dati per piu' di meta' dei giorni (nel 2026: marzo): la media li esclude, la tessera lo dice
+    manc = finora.get('mesi_con_giorni_mancanti') or {}
+    senza = [MESI[int(k) - 1] for k in sorted(manc, key=int) if manc[k] >= 15]
+    if senza:
+        data += ', ' + (' e '.join([', '.join(senza[:-1]), senza[-1]]) if len(senza) > 1 else senza[0]) + (' esclusi' if len(senza) > 1 else ' escluso')
     val = f"{it(r['valore'])} °C"
     if r['rank_alto'] == 1:
         t = (f"di media dal 1° gennaio al {data}: a pari giorni, è l’anno più caldo dal 1763 a Brera "
