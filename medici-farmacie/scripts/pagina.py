@@ -33,10 +33,10 @@ geom = {int(f["properties"]["ID_NIL"]): shape(f["geometry"]) for f in geo["featu
 assert len(nt) == 88 and set(geom) == set(nt.id_nil)
 
 # controlli sui totali
-check("MMG attivi", R["mmg_attivi"], 999); check("MMG titolari + provvisori", R["mmg_titolari"] + R["mmg_provvisori"], R["mmg_attivi"])
-check("MMG localizzati = somma NIL", int(nt.mmg_attivi.sum()), R["mmg_localizzati"])
+check("MMG attivi", R["mmg_attivi"], 710); check("MMG titolari + provvisori", R["mmg_titolari"] + R["mmg_provvisori"], R["mmg_attivi"])
+check("MMG localizzati = somma NIL + senza quartiere", int(nt.mmg_attivi.sum()) + R["mmg_senza_quartiere"], R["mmg_localizzati"])
 check("MMG localizzati = attivi - sedi di servizio", R["mmg_attivi"] - R["mmg_provvisori_in_sedi_di_servizio"], R["mmg_localizzati"])
-check("PLS = somma NIL", int(nt.pls_attivi.sum()), R["pls_attivi"])
+check("PLS = somma NIL + senza quartiere", int(nt.pls_attivi.sum()) + R["pls_senza_quartiere"], R["pls_attivi"])
 check("farmacie = somma NIL", int(nt.farmacie.sum()), R["farmacie_elenco_regionale"])
 check("residenti = somma NIL", int(nt.residenti_2025.sum()), R["residenti_2025"])
 check("fasce di eta' titolari = totale", sum(R["mmg_eta_titolari"][k] for k in ("meno_di_50", "50_59", "60_64", "65_69", "70_piu")), R["mmg_titolari"])
@@ -100,24 +100,26 @@ json.dump({"campi": ["lon", "lat", "nome", "indirizzo", "id_nil"], "fonte": "Ele
 uscite = pd.read_csv(os.path.join(PU, "medici_uscite_per_anno.csv"))
 ut = uscite[uscite.gruppo == "MMG titolari"]
 riep = dict(R)
-riep["meta"] = {"scaricato_medici": "2026-10-29 (file del Comune, ds234 e ds235)", "scaricato_farmacie_ministero": "2026-11-02", "farmacie_elenco_regionale": "2026-10-29 (citta-15-minuti)",
+riep["meta"] = {"scaricato_medici": "2026-12-18 (file del Comune del 2026-12-17, ds234 e ds235)", "scaricato_farmacie_ministero": "2026-12-18 (file del Ministero del 2026-12-18)", "farmacie_elenco_regionale": "2026-10-29 (citta-15-minuti)",
                 "scaricato_ats": "2026-11-02", "residenti_anno": 2025, "massimale_mmg": 1500, "nil": 88, "soglia_residenti_confronti": 5000, "minuti_per_metro_m": 75,
                 "pagina_generata_da": "medici-farmacie/scripts/pagina.py"}
 riep["uscite_mmg_titolari"] = [{"anno": int(r.anno), "compiono_70": int(r.compiono_70_anni_nell_anno), "cumulato": int(r.gia_70_o_piu_o_compiono_70_nell_anno_cumulato)} for r in ut.itertuples()]
 riep["municipi"] = mu.to_dict("records")
 riep["origine"] = {
-    "mmg_*": "raw/comune_mmg/20261029_mmg_final.csv (Comune di Milano ds234, CC BY-NC); attivi = campo attivo=1; un medico = una riga (ambulatorio principale); titolare = tipoMedico 'MMG', provvisorio = 'Incaricato provvisorio di Assistenza Primaria'",
-    "pls_*": "raw/comune_pls/20261029_pls_final.csv (Comune di Milano ds235, CC BY-NC); stesse regole",
+    "mmg_*": "raw/comune_mmg/20261217_mmg_final.csv (Comune di Milano ds234, CC BY-NC); attivi = campo attivo=1; un medico = una riga (ambulatorio principale); titolare = tipoMedico 'MMG', provvisorio = 'Incaricato provvisorio di Assistenza Primaria'",
+    "pls_*": "raw/comune_pls/20261217_pls_final.csv (Comune di Milano ds235, CC BY-NC); stesse regole",
     "mmg_provvisori_in_sedi_di_servizio": "analizza.py: provvisori con sede in un indirizzo (campi via+civico) che ne ospita 5 o piu'",
-    "eta": "campo dataNascita (solo per calcolare l'eta' al 29/10/2026: non e' ripubblicato); fasce e anni in pulito/medici_eta_citta.csv e medici_uscite_per_anno.csv",
+    "eta": "campo dataNascita (solo per calcolare l'eta' al 17/12/2026: non e' ripubblicato); fasce e anni in pulito/medici_eta_citta.csv e medici_uscite_per_anno.csv",
     "residenti": "popolazione/pulito/residenti_nil_anno_eta_genere.csv (Comune di Milano ds27, residenti al 31/12 per eta' singola); 14 e piu' / 0-13",
     "farmacie_elenco_regionale": "citta-15-minuti/raw/comune_milano/farmacie (ds501, CC0, 15/10/2026): 422 punti con coordinate",
-    "farmacie_serie": "raw/salute_gov/FRM_FARMA_5_20261031.csv (Ministero della Salute, IODL v2.0): righe di Milano (comune=MILANO, provincia MI) con data_inizio_validita e data_fine_validita, unite per cod_farmacia",
+    "farmacie_serie": "raw/salute_gov/FRM_FARMA_5_20261218.csv (Ministero della Salute, IODL v2.0): righe di Milano (comune=MILANO, provincia MI) con data_inizio_validita e data_fine_validita, unite per cod_farmacia",
     "cammino_*": "citta-15-minuti/out/civici_tempi.csv: min_farmacie, min_medici (rete pedonale OpenStreetMap, 4,5 km/h), 46.885 civici residenziali pesati con i residenti 2025 del quartiere",
     "posti_carenti_2022": "raw/ats_carenti/ambiti_carenti_AP_bandi_regione.pdf (bandi.regione.lombardia.it, ATS Milano)"}
 json.dump(riep, open(os.path.join(OUT, "riepilogo.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1, default=str)
 
-shutil.copy(os.path.join(M, "scripts", "pagina_template.html"), os.path.join(DOCS, "medici-farmacie", "index.html"))
+# index.html NON si riscrive: la pagina pubblicata e' stata rifatta a mano dopo il modello (pagina_template.html e' superato)
+if not os.path.exists(os.path.join(DOCS, "medici-farmacie", "index.html")):
+    shutil.copy(os.path.join(M, "scripts", "pagina_template.html"), os.path.join(DOCS, "medici-farmacie", "index.html"))
 print("\nFILE:")
 tot = 0
 for f in sorted(os.listdir(OUT)):
