@@ -3507,3 +3507,7 @@ Area C: anello dei varchi sostituito da barre ordinate accanto alla mappa
 17/12/2026: pubblicato nella pagina omicidi il capitolo Anno per anno (comune 2004-2025, variazione sull'anno prima, Italia) e il riquadro 2025 (13 contro 6), approvati da Davide.
 
 - 18/12/2026: home su computer più compatta (chiesto da Davide: troppo grande). Con un quartiere scelto, sopra 1100 px il riquadro nero si allarga (testata 1fr 1fr) e i 4 numeri stanno su una riga; sopra 800 px padding e caratteri più piccoli. Testata 30% più bassa a 1700 px (523 -> 370 px); telefono identico. Solo docs/tuo-quartiere.js. Prove in _idee/giro_2026-12-16/home-compatta/.
+
+- 18/12/2026: domani (19/12) il sito esce sul Corriere. Regola di Davide: «imperativo non rompere il sito». Fino a dopo l uscita solo correzioni di numeri verificate e piccole; i prototipi k01-k13 scelti si costruiscono in anteprima e si pubblicano dopo l articolo. Giro di controllo con 5 agenti in _idee/corriere_2026-12-18/.
+
+- 18/12/2026: pubblicato il giro di controllo prima del Corriere (dati nuovi carceri, medici, reati, omicidi, senza dimora, classifiche; correzioni di testo su ~30 pagine; 12 dei 13 grafici nuovi: aria rimandato perché il suo script non tiene le correzioni del 18/12).
