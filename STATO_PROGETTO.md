@@ -192,8 +192,12 @@ Otto giri di pubblicazione: d845393, 63e004a, 2e3d841, 3944f60, 0b2df36, af986b3
 - Grafico aria k13 («volte il limite di legge»), con le correzioni del 18/12.
 - Home, temi, fonti, novità, ricerca e immagini di condivisione (home, il-sito, hinterland, costo-vita) aggiornati.
 
+### Pubblicato dopo (commit bd589f7, verificato dal vivo su 7 pagine e home a 375 e 1280 px)
+- Abitanti ufficiali ISTAT al 1/1/2026 (Milano 1.361.193, prima la stima 1.362.863; CC BY 3.0 IT) in sette pagine: auto, catasto, ospedali (grandi macchine), bonifiche, data-center, telefoni-pubblici, nascite. Tassi per abitante ricalcolati; tutte le variazioni sotto l'1%; nessuna classifica ribaltata (solo bonifiche: Milano dal 10° all'11° posto per un decimale, pari merito con Vimodrone). Programmi e rapporto in _idee/corriere_2026-12-18/tre_notizie/sette/ (RAPPORTO.md, originali/ con i file di prima).
+- Correzione di testo: ospedali scriveva «abitanti al 1° gennaio 2025» ma i dati erano già al 1/1/2026.
+
 ### Da fare dopo l'uscita
-1. Pagine con 1.362.863 come abitanti di Milano da ricalcolare con 1.361.193 (e i tassi per abitante): auto (csv, riepilogo.json, lombardia.json, index.html), catasto (catasto.json, grandi_citta_2025.csv), ospedali (macchine.json, macchine_confronto_citta_2026.csv), bonifiche (comuni.csv), data-center (comuni_mappa.json), telefoni-pubblici (pagina.json), nascite (nati_mensili_2019_2026.json, residenti_fine_2025). Elenco completo in _idee/corriere_2026-12-18/tre_notizie/abitanti/RAPPORTO.md. Non toccare tasse e fonti.json (1.365.698 al 1/1/2025, giusto).
+1. FATTO (commit bd589f7, 18/12/2026): le pagine con 1.362.863 sono state ricalcolate con 1.361.193 (vedi «Pubblicato dopo (bd589f7)»). Restano con la stima, per scelta, solo i vecchi file hinterland (gruppi.json, pagina_comuni.json, comuni.csv, comuni.json, riepilogo.json: nessuna pagina li legge più).
 2. Costo-vita: i grafici casa-cibo sulle otto aree restano a dicembre 2025 (indice per provincia, cambia base nel 2026); costo-vita/NOTE.md e STATO.md dicono ancora «settembre 2026».
 3. Minori: script del quiz con testi vecchi (corretto solo mazzo.json); etichette che escono dal bordo a 375 px in olimpiadi e prezzi-case (già prima); il-tuo-giorno non si aggiorna col bot (rilanciare il-tuo-giorno/scripts/11_temperature_dalla_serie.py).
 4. Novità in home: hinterland e aria non compaiono (nessun capitolo nuovo: il grafico è dentro un capitolo che c'era già).
