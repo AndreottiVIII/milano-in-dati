@@ -17,3 +17,9 @@ Pagina: bozza in `bozze-grafici/senza-dimora-v2/index.html`, anteprima in `docs/
 ## Da sapere
 - "Resto di Milano" = residenti nelle sezioni normali (totale meno la sezione fittizia).
 - Messina 94 -> 513 e Bari 1.430 -> 584 in due anni: cambiano le iscrizioni, non le persone. Confronto tra città da prendere con cautela.
+
+## Conteggio di una notte, 26 gennaio 2026 (18/12/2026)
+- Fonte: ISTAT, «Le persone senza dimora: il conteggio nei 14 Comuni centro di area metropolitana. Primi risultati gennaio 2026», comunicato del 25/3/2026 (https://www.istat.it/comunicato-stampa/le-persone-senza-dimora-il-conteggio-nei-14-comuni-centro-di-area-metropolitana-primi-risultati/), CC BY 4.0. PDF del report: `_idee/corriere_2026-12-18/fonti/raw/senza-dimora/` nella cartella principale.
+- `scripts/conteggio_notte_2026.py <pdf>` legge il Prospetto 1 (serve pypdf) -> `docs/senza-dimora/data/conteggio_notte_2026.json` e `.csv`. Controlli: 14 comuni, struttura + strada = totale, somma = 10.037, quota in strada come stampata.
+- Milano: 1.641 persone di almeno 18 anni (1.040 nelle strutture di accoglienza notturna, 601 in strada, 36,6%), 2ª dopo Roma (2.621). Posti letto 1.348.
+- Misura diversa dagli iscritti in anagrafe (10.038 a fine 2023): solo maggiorenni, solo chi quella notte era in strada o in dormitorio, anche non iscritti. Non confrontabile con il 2011 (lo scrive l'ISTAT). Nella pagina: un riquadro, una riga nei limiti, una nel metodo, la nota 1 del primo grafico, «Dati fino a» corretto (26/1/2026 conteggio; 31/12/2024 iscritti; sezioni e città 31/12/2023).
