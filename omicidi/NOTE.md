@@ -90,3 +90,11 @@ Con `python -I -X utf8` e percorsi assoluti, da una cartella fuori da `raw/`: `s
 - 2025: comune 13 (6 nel 2024, +7, +117%), Italia 289 (326 nel 2024, -37, -11,3%). Tasso 2025 = omicidi / popolazione implicita ISTAT 2025 (comune 1.365.702, Italia 58.943.835): 0,95 e 0,49; per gli anni fino al 2024 restano i tassi già pubblicati.
 - Limite da ricordare: il 2025 è un dato recente, può essere aggiornato dall'ISTAT; con 6 o 13 casi le percentuali annuali saltano (comune da -46% a +117% in un anno, Italia da -16% a +9%).
 - Capitolo in pagina: «Anno per anno» (`bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_omicidi.py`, `cap2_omicidi.html/.js`).
+
+## Area milanese 2025 (18/12/2026)
+- Nuovo `scripts/06_area_2025.py <omicidi> <milano-in-dati> [file_2025]` -> `docs/omicidi/data/area_milanese_italia_1983_2025.csv` (nuovo; il file 1983-2024 resta, lo usa anche `quiz/`). La pagina usa il nuovo file.
+- Fonte 2025: ISTAT `73_67_DF_DCCV_DELITTIPS_1`, INTENHOM e ATTEMPHOM, Italia, Milano, Monza e Brianza, Lodi, 2022-2025 (`.../A.ITC45+IT108+ITC49+IT.CRIMEN.INTENHOM+ATTEMPHOM..?startPeriod=2022`), scaricato il 18/12/2026; da copiare in `raw/istat_delitti_province_ids/df1_HOM_aree_milanesi_2022_2025.csv` (copia: `_idee/corriere_2026-12-18/fonti/raw/istat/delittips_omicidi_area.csv`). Residenti al 1/1/2025 e 1/1/2026: `raw/istat_popolazione/pop_2019_ult.csv` (già scaricato).
+- Controlli: 2022-2024 identici al file pubblicato; popolazione media e tasso 2024 tornano; tassi a 5 anni già pubblicati invariati.
+- 2025: 28 omicidi (23 Milano + 2 Monza e Brianza + 3 Lodi; 18 nel 2024), tentati 62, tasso 0,64 (popolazione media 4.361.998). Italia 289, 0,49. L'area è sopra l'Italia: anni sotto la media 34 su 43 (2019 uguale).
+- Pagina: il periodo recente è ora gli ultimi cinque anni (2021-25): media dei tassi 0,48 contro 2,24 del 1990-92, -79% (calcolato sui tassi scritti, come in `pagina.py`; sui valori pieni -78,5); Italia 0,54 contro 3,03, -82%. Il titolo non dice più «quanto in tutta Italia». Media annua 2021-25: 21 omicidi. Comune: media 8,4 l'anno nel 2019-2025 (59 / 7). Le variazioni anno per anno sono ricalcolate dai casi (2018: -45%, non -46%).
+- Restano al 2018-24 il confronto tra province e al 2021-24 quello tra grandi comuni (il 2025 c'è solo per l'area, il comune e l'Italia).

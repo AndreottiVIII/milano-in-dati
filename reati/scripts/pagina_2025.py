@@ -338,7 +338,11 @@ for y in YEARS:
     hom['italia'][y] = n_('IT', y, 'INTENHOM')
 hom.update({'tasso_comune': r1(r2('015146', ULT, 'INTENHOM')), 'tasso_italia': r1(r2('IT', ULT, 'INTENHOM')), 'tasso_prov': r1(r2('ITC45', ULT, 'INTENHOM')),
             'rapporto_comune_italia': round(r2('015146', ULT, 'INTENHOM') / r2('IT', ULT, 'INTENHOM'), 2),
-            'rapporto_comune_italia_prima': round(r2('015146', ULT - 1, 'INTENHOM') / r2('IT', ULT - 1, 'INTENHOM'), 2)})
+            'rapporto_comune_italia_prima': round(r2('015146', ULT - 1, 'INTENHOM') / r2('IT', ULT - 1, 'INTENHOM'), 2),
+            # tassi con 2 decimali (18/12/2026): la nota della pagina li scrive cosi', perche' arrotondare a 1 decimale
+            # il valore gia' arrotondato a 2 sbaglia (0,9519 -> 0,95 -> 0,9 invece di 1,0)
+            'tasso2': {'comune': {y: r2('015146', y, 'INTENHOM') for y in (ULT - 1, ULT)},
+                       'italia': {y: r2('IT', y, 'INTENHOM') for y in (ULT - 1, ULT)}}})
 o = vecchio('omicidi.json')
 check('2i. omicidi 2004-2024 uguali', hom['rapporto_comune_italia_prima'] == o['rapporto_comune_italia_2024'] and all(hom['comune'][y] == o['comune'][str(y)] for y in range(2004, 2025)) and all(hom['italia'][y] == o['italia'][str(y)] for y in VECCHI))
 mx = max(hom['comune'].values())
