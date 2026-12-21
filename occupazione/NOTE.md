@@ -53,3 +53,6 @@ Campione (giovani e lavoro da casa ballano), residenti e non posti di lavoro, ta
 
 ## Controlli sulla bozza (10/11/2026)
 A 375 e 1000 px con Edge: nessun errore in console, nessun testo fuori dagli svg, nessun scorrimento laterale, nessun testo sotto i 12 px, nessun testo sovrapposto a un altro negli svg.
+
+## Aggiornamento 21/12/2026 (ISTAT, Lombardia 3o trimestre 2026)
+Disoccupazione 15-74 anni, Lombardia, 3o trimestre 2026: 3,11% (2o: 2,88%). Fonte: ISTAT TAXDISOCCU1_8, `raw/lavoro_disoccupazione_prov.csv`. Per le province ISTAT non da' il trimestre: Milano provincia resta al 2025 (2,99%). Programma: `scripts/05b_lombardia_2026q3.py`.

@@ -60,3 +60,6 @@ Programma: `scripts/orti.py` (`python -I -X utf8 verde/scripts/orti.py <milano-i
 - **Giardini condivisi (ds2187)**: 13 aree, 4,41 ettari; solo 5 toccano una colonia del Politecnico; non sono orti e non entrano nei 133 ettari.
 - **Metodo**: punto = punto interno del contorno (`representative_point`), assegnato al quartiere (ds964) in cui cade; mai nomi di persone (il campo NOME della colonia non è usato); punto grande come 2,4 + 3 x radice(ettari) px.
 - **Non fatto**: il CREA (Zenodo 5773844, 2007 e 2014: orti comunitari 82 -> 71 ha, -14%) non è usato: metodo diverso, non confrontabile con la mappa del 2017.
+
+## Aggiornamento 21/12/2026 (ISTAT, verde urbano per abitante)
+Serie ISTAT dei m2 di verde urbano per abitante sostituita con quella rivista (ISTAT Ambiente urbano, `raw/ambiente_verde_disp.csv`, dato AVURSQM, 2011-2024): ISTAT ha ritoccato quasi tutti gli anni (2023: 18,8 -> 18,7) e aggiunto il 2024 (18,9). Prima la serie veniva dal Comune (ds2926). Non toccati i campi `istat_pct_*` (la pagina non li usa; la tavola nuova AVUSURSQM ha valori diversi). Programma: `scripts/aggiorna_istat_verde_2024.py`.

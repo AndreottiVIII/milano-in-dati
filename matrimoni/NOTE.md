@@ -171,3 +171,6 @@ Scaricati in `raw/istat_sepdiv/` (14 file, 1,4 MB circa): serie storiche 2007-20
 - Cosa: matrimoni al giorno in chiesa e in Comune, un trattino per matrimonio, sei anni a confronto più un anno scelto con il cursore. Il prototipo con i pallini (griglia di figurine) è stato sostituito da barre a trattini, a due lati, con la stessa scala per tutti gli anni. Nessun dato nuovo: usa `docs/matrimoni/data/matrimoni_v2.json` (rito, Comune di Milano CC BY; civili 2024 = 2.018, corretti come nella pagina).
 - Programma: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_matrimoni.py` (+ `cap2_matrimoni.html`, `cap2_matrimoni.js`), bozza in `bozze-grafici/fonti-dicembre/capitoli/matrimoni/`, anteprima `docs/anteprima/fc-matrimoni/`.
 - Numeri del titolo: 11.929 / 365 = 32,7 (1963, «33»); 474 / 366 = 1,3 (2024, «poco più di una»). Colori della pagina: viola M5 per i religiosi, verde M2 per i civili.
+
+## Aggiornamento 21/12/2026 (ISTAT, nuzialita' provincia 2025)
+Aggiunta la nuzialita' ISTAT della provincia di Milano (matrimoni per 1.000 abitanti): 2,2 (2022), 2,3 (2023), 2,1 (2024), 2,0 (2025). File `raw/matrimoni_ind1.csv` (DATA_TYPE NUPTRATE_FROM2017, territorio ITC45). Sulla pagina e' una nota sotto il grafico del tasso, accanto ai dati del Comune (non confrontabili punto per punto). Programma: `scripts/aggiungi_nuzialita_2025.py`.
