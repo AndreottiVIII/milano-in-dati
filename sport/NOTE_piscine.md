@@ -1,0 +1,2 @@
+# Piscine Milanosport 2010-2019 (capitolo della pagina sport)
+Fonte: dieci dataset del Comune (ds713, ds714, ds715, ds293, ds483, ds482, ds481, ds480, ds292, ds1491), CC BY, scaricati e uniformati da _idee/fonti_2026-12-21/bozze/comune/script/s01 e s04. `piscine_dati.py` scrive i due file in docs/sport/data/ e rifà la pioggia estiva (1/6-31/8, giorno di pioggia >= 1 mm) dai file della pagina pioggia. Capitolo: bozze-grafici/fonti-dicembre/capitoli/scripts/fai_sport.py.

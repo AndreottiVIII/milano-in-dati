@@ -115,6 +115,7 @@
     { path: 'appalti/', label: 'Appalti pubblici', tema: 'soldi', d: 'cinque cose da guardare negli appalti degli enti milanesi, 2019-2025' },
     { path: 'bilancio-comune/', label: 'Bilancio del Comune', tema: 'soldi', d: 'dove vanno i soldi del Comune e da dove arrivano, dal 2015 a oggi; le multe dal 1998' },
     { path: 'infortuni/', label: 'Chi si fa male al lavoro', tema: 'soldi', d: 'infortuni sul lavoro in provincia di Milano dal 2010' },
+    { path: 'dehors/', label: 'I dehors del Covid', tema: 'soldi', d: 'i tavolini all\'aperto dati a bar e ristoranti nel 2020 e 2021, e cosa resta oggi: dove, quanti metri quadri, quanta carreggiata, quanto incassa il Comune' },
     { path: 'cinque-per-mille/', label: 'Dove va il 5 per mille', tema: 'soldi', d: 'quanto del 5 per mille va agli enti con sede a Milano, chi lo prende e come è cambiato dal 2019 al 2025' },
     { path: 'grandi-aziende/', label: 'Le grandi aziende stanno a Milano', tema: 'soldi', d: 'le sedi con 250 addetti o più, per settore e per comune, e quanto produce ogni addetto' },
     { path: 'occupazione/', label: 'Il lavoro che c’è', tema: 'soldi', d: 'chi lavora, quanto durano i contratti, donne e uomini, giovani' },

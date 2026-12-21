@@ -23,3 +23,10 @@ Pagina: bozza in `bozze-grafici/senza-dimora-v2/index.html`, anteprima in `docs/
 - `scripts/conteggio_notte_2026.py <pdf>` legge il Prospetto 1 (serve pypdf) -> `docs/senza-dimora/data/conteggio_notte_2026.json` e `.csv`. Controlli: 14 comuni, struttura + strada = totale, somma = 10.037, quota in strada come stampata.
 - Milano: 1.641 persone di almeno 18 anni (1.040 nelle strutture di accoglienza notturna, 601 in strada, 36,6%), 2ª dopo Roma (2.621). Posti letto 1.348.
 - Misura diversa dagli iscritti in anagrafe (10.038 a fine 2023): solo maggiorenni, solo chi quella notte era in strada o in dormitorio, anche non iscritti. Non confrontabile con il 2011 (lo scrive l'ISTAT). Nella pagina: un riquadro, una riga nei limiti, una nel metodo, la nota 1 del primo grafico, «Dati fino a» corretto (26/1/2026 conteggio; 31/12/2024 iscritti; sezioni e città 31/12/2023).
+
+## La città per chi cammina (21/12/2026, capitolo in anteprima)
+- Fonte: Comune di Milano, bagni ds630, vedovelle ds502, panchine ds2748, cestini ds3036 (CC BY); strade OpenStreetMap (ODbL). Minuti a piedi col metodo della pagina «La città dei 15 minuti» (conti in `_idee/fonti_2026-12-21/bozze/comune/script/s03_cammina_conti.py`).
+- `scripts/cammina_dati_sito.py` -> `docs/senza-dimora/data/cammina.json` (62 KB: curve, conteggi, 87 quartieri con contorni, 210 bagni, 724 vedovelle).
+- Capitolo: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai_cammina.py` (+ cap_cammina.html/.js) -> anteprima `docs/anteprima/fc-senza-dimora/`.
+- Numeri: 210 bagni, 89 chiusi nov-feb (121 aperti); oltre 15 min: 13% -> 27%; entro 5 min panchina 94%, bagno 12% d'inverno; 29 quartieri (>=3.000 ab., 502.143 residenti) senza bagno aperto d'inverno; Affori 6,9 -> 23,6 min.
+- Nota: «131 bagni mobili su 155 in un parco» viene dal conto s03 (rapporto), non è nel file del sito.
