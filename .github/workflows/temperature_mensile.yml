@@ -1,4 +1,4 @@
-name: Temperature, aggiornamento mensile
+name: Temperature e ultima nevicata, aggiornamento del 2 e del 17
 
 # Una volta al mese scarica da ARPA Lombardia (CC0) le letture nuove del sensore 5897 Milano v.Brera, ricalcola i dati della pagina
 # docs/temperature/data/*.json e la tessera "Temperature" in docs/temi.json, e salva con un commit del bot di GitHub.
@@ -8,6 +8,15 @@ name: Temperature, aggiornamento mensile
 # quello si rifa' sul PC con strumenti/dopo_pubblicazione.py temperature, ogni tanto e a ogni cambio d'anno.
 # Serve nel repo: temperature/scripts/aggiorna_mese.py, temperature/scarti_brera.json (con una riga "!temperature/scarti_brera.json" in .gitignore),
 # temperature/splice.json e temperature/scripts/{statistiche,ogni_anno_una_linea}.py (gia' presenti). Non servono i dati grezzi (raw/).
+#
+# AGGIUNTA (21/12/2026): nello stesso giro, DOPO le temperature, si aggiorna «L'ultima nevicata a Milano» della pagina Neve e nebbia:
+# neve-e-nebbia/scripts/aggiorna_ultima_nevicata.py scarica i rapporti METAR di Linate e Malpensa dall'Iowa Environmental Mesonet
+# (gli ultimi 120 giorni, 2 richieste) e ricalcola docs/neve-e-nebbia/data/ultima_nevicata.json; commit separato del bot, solo se il file cambia.
+# Il passo neve e' INDIPENDENTE: se salta (IEM non risponde, risposta strana, push non riuscito) il giro delle temperature non fallisce per colpa sua
+# (continue-on-error) e il file neve resta com'era; la pagina continua a mostrare «dati fino al ...» e avvisa solo se i dati hanno piu' di 20 giorni.
+# Se invece falliscono le temperature, il passo neve parte lo stesso (if: always()). Il giro e' fallito solo per colpa delle temperature.
+# Dipendenze neve: solo la libreria standard di Python (nessun pip). Serve nel repo: neve-e-nebbia/scripts/{aggiorna_ultima_nevicata,iem_giorni}.py
+# (gia' ammessi da .gitignore: «!**/scripts/**») e il primo stato docs/neve-e-nebbia/data/ultima_nevicata.json.
 on:
   schedule:
     - cron: "23 6 2 * *"    # il 2 di ogni mese, 06:23 UTC
@@ -25,7 +34,7 @@ permissions:
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,8 +81,34 @@ jobs:
           done
           if [ "$fatto" != si ]; then echo "Push non riuscito."; exit 1; fi
           echo "cambiato=si" >> "$GITHUB_OUTPUT"
+      # ---- Ultima nevicata (neve e nebbia): passo indipendente, un suo errore non fa fallire le temperature ----
+      - name: Ultima nevicata, scarica i METAR e ricalcola
+        id: neve
+        if: always()
+        continue-on-error: true
+        run: python3 -I -X utf8 neve-e-nebbia/scripts/aggiorna_ultima_nevicata.py docs/neve-e-nebbia/data/ultima_nevicata.json
+      - name: Ultima nevicata, salva se il file e' cambiato
+        id: salva_neve
+        if: always() && steps.neve.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if [ -z "$(git status --porcelain -- docs/neve-e-nebbia/data/ultima_nevicata.json)" ]; then
+            echo "Niente da salvare."; echo "cambiato=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          DATA=$(python3 -c "import json;print(json.load(open('docs/neve-e-nebbia/data/ultima_nevicata.json'))['dati_fino_al'])")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/neve-e-nebbia/data/ultima_nevicata.json
+          git commit -m "Ultima nevicata a Milano: dati fino al $DATA"
+          fatto=no
+          for prova in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then fatto=si; break; fi
+            echo "Push non riuscito (giro $prova), riprovo."; sleep 10
+          done
+          if [ "$fatto" != si ]; then echo "Push non riuscito."; exit 1; fi
+          echo "cambiato=si" >> "$GITHUB_OUTPUT"
       - name: Chiedi la pubblicazione del sito
-        if: steps.salva.outputs.cambiato == 'si'
+        if: always() && (steps.salva.outputs.cambiato == 'si' || steps.salva_neve.outputs.cambiato == 'si')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}

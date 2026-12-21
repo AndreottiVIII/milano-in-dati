@@ -56,10 +56,11 @@ inv["complete"] = inv["winter_complete_isd"].eq("si")
 assert (inv.loc[inv.complete, "pct_days_ge4h"] >= MIN_PCT).all() and (inv.loc[~inv.complete, "pct_days_ge4h"] < MIN_PCT).all()
 assert (inv["snow_days_heavy"] <= inv["snow_days_strict"]).all()
 
+FINE = day[day.station == "LINATE"]["date"].max()     # ultimo giorno nei dati
 # ---- inverni.json
 INV, ANN = {}, {}
 for s in STAZ:
-    x = inv[(inv.station == s) & (inv.winter >= DA)].sort_values("winter")
+    x = inv[(inv.station == s) & (inv.winter >= DA) & (inv.winter.astype(str) + "-03-31" <= FINE)].sort_values("winter")   # niente inverno ancora in corso
     INV[s] = [dict(w=int(r.winter), n=r.snow_days_strict, h=r.snow_days_heavy, wide=r.snow_days_wide, syn=r.snow_days_synoptic,
                    gs=r.snow_days_gsod_flag, pct=round(r.pct_days_ge4h), c=int(r.complete), t=r.brera_tmean_nov_mar)
               for r in x.itertuples()]
@@ -68,6 +69,13 @@ for s in STAZ:
                    gs=r.fog_days_gsod_flag, pct=round(r.pct), c=int(r.complete)) for r in y.itertuples()]
     for r in ANN[s]:
         r["code"] = r.pop("c_")
+        if r["y"] >= 2025:                       # dal 25/08/2025 niente dati NOAA: le colonne «ore sinottiche» e GSOD sono parziali, si tolgono
+            r["syn"] = None
+            r["gs"] = None
+            r["code"] = None
+        if str(r["y"]) + "-12-31" > FINE:        # anno in corso: i conti sono parziali (e manca il mese della nebbia)
+            r["c"] = 0
+            r["inc"] = 1
 
 
 # ---- correlazione neve-temperatura (solo associazione), inverni completi
@@ -158,13 +166,15 @@ BANDE = [
          txt="Nel 2005-06 cambia la codifica: compare il testo METAR completo e il codice di nebbia comprende anche la nebbia a banchi (BCFG, MIFG) con visibilità sopra 1 km. Il conteggio per codice sale, quello con visibilità sotto 1 km no."),
     dict(id="F", da=frac(2018, 1), a=2026.0, st=["LINATE"], brev="METAR automatici (AUTO)",
          txt="Dal 2018 a Linate compaiono METAR con la sigla AUTO (1% nel 2018, 23% nel 2020, poi 1-5%), quasi tutti di notte, e il codice automatico del tempo presente."),
+    dict(id="G", da=frac(2025, 9), a=2027.0, st=["LINATE", "MALPENSA"], brev="altra fonte (METAR)",
+         txt="Dal 25 agosto 2025 l'archivio NOAA non è più aggiornato: i giorni successivi sono contati dai rapporti METAR raccolti dall'Iowa Environmental Mesonet. Neve: neve in atto nel testo del rapporto, anche mista a pioggia (rispetto al codice può dare in media mezzo giorno in più a inverno); nebbia: FG con visibilità sotto 1 km nello stesso rapporto."),
 ]
 last = day.groupby("station")["date"].max().to_dict()
 first = day.groupby("station")["date"].min().to_dict()
 excl_w = {s: [r["w"] for r in INV[s] if not r["c"]] for s in STAZ}
 excl_y = {s: [r["y"] for r in ANN[s] if not r["c"]] for s in STAZ}
 meta = dict(
-    scaricato="2026-10-30", ultimo_giorno=last["LINATE"], primo_giorno=first, soglia_completo=MIN_PCT, anno_da=DA,
+    scaricato="2026-10-30", noaa_ultimo_giorno="2025-08-24", ultimo_giorno=last["LINATE"], metar_da="2025-08-25", primo_giorno=first, soglia_completo=MIN_PCT, anno_da=DA,
     bande=BANDE, inverni_esclusi=excl_w, anni_esclusi=excl_y,
     n_inverni_completi={s: sum(1 for r in INV[s] if r["c"]) for s in STAZ},
     n_anni_completi={s: sum(1 for r in ANN[s] if r["c"]) for s in STAZ},

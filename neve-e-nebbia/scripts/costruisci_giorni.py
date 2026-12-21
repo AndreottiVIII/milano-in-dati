@@ -1,6 +1,6 @@
 """Unisce ISD giornaliero (pulito/isd) + GSOD (raw/noaa/gsod) -> pulito/giorni_neve_nebbia.csv,
 inverni_neve_nebbia.csv (Nov-Mar, etichetta = anno di gennaio), totali_annuali.csv, completezza_per_anno.csv.
-Uso: python -I costruisci_giorni.py <cartella_strand>"""
+Uso: python -I costruisci_giorni.py <cartella_strand> [serie_unica.csv]"""
 import sys, os, glob
 import pandas as pd, numpy as np
 
@@ -87,7 +87,8 @@ out["year"] = out["dt"].dt.year
 out["month"] = out["dt"].dt.month
 out["winter"] = np.where(out["month"] >= 11, out["year"] + 1, out["year"])
 inv = out[out["month"].isin([11, 12, 1, 2, 3])].copy()
-br = pd.read_csv(os.path.join(os.path.dirname(base), "temperature", "serie", "serie_unica.csv"), parse_dates=["date"], usecols=["date", "tmean"])
+SERIE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(base), "temperature", "serie", "serie_unica.csv")   # 2o argomento facoltativo: percorso della serie di Brera
+br = pd.read_csv(SERIE, parse_dates=["date"], usecols=["date", "tmean"])
 br["month"] = br["date"].dt.month
 brw = br[br["month"].isin([11, 12, 1, 2, 3])].copy()
 brw["winter"] = np.where(brw["month"] >= 11, brw["date"].dt.year + 1, brw["date"].dt.year)

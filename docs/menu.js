@@ -62,6 +62,7 @@
     { path: 'aria/', label: 'Aria', tema: 'clima', d: 'le centraline di Milano, inquinante per inquinante' },
     { path: 'data-center/', label: 'I data center attorno a Milano', tema: 'clima', d: 'dove sono i data center, quanta potenza hanno e quanti ne arrivano' },
     { path: 'europa/', label: 'Milano tra le città d’Europa', tema: 'clima', d: 'caldo, aria, CO2 e verde contro le grandi città europee' },
+    { path: 'natale/', label: 'Natale a Milano', tema: 'clima', d: 'che tempo ha fatto a Milano il 25 dicembre dal 1763, e quante volte ha nevicato a Natale' },
     { path: 'neve-e-nebbia/', label: 'Neve e nebbia', tema: 'clima', d: 'quanti giorni di neve e di nebbia dagli anni Cinquanta' },
     { path: 'verde/', label: 'Parchi e verde', tema: 'clima', d: 'quanto verde pubblico ha ogni quartiere e quanto è lontano' },
     { path: 'pollini/', label: 'Pollini', tema: 'clima', d: 'le stagioni delle allergie nella pianura attorno a Milano' },
