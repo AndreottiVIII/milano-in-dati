@@ -93,7 +93,7 @@
     { path: 'sfratti/', label: 'Gli sfratti', tema: 'casa', d: 'ordini di sfratto dal 2001, Milano contro le altre città' },
     { path: 'fondi-quartieri/', label: 'Soldi per i quartieri popolari', tema: 'casa', d: 'PNRR e fondi europei per le case popolari e i quartieri: quanto, dove, a che punto' },
     { path: 'anno-covid/', label: 'L’anno del Covid', tema: 'persone', d: 'cosa ha fatto il 2020 a Milano, dai morti al metrò, e quanto ci ha messo a tornare' },
-    { path: 'benessere/', label: 'Benessere ISTAT', tema: 'persone', d: 'dove la Città metropolitana va meglio e peggio, 67 indicatori' },
+    { path: 'benessere/', label: 'Benessere ISTAT', tema: 'persone', d: 'dove la Città metropolitana va meglio e peggio, 76 indicatori' },
     { path: 'censimenti/', label: 'Censimenti', tema: 'persone', d: 'come è cambiata Milano dal 1861, quartiere per quartiere dal 1991' },
     { path: 'arrivi-partenze/', label: 'Chi arriva e chi lascia', tema: 'persone', d: 'trasferimenti di residenza dal 2002: chi entra e chi esce da Milano' },
     { path: 'come-stanno/', label: 'Come stanno i milanesi', tema: 'persone', d: 'su chi possono contare, che voto danno alla propria vita e quanti vivono da soli, contro Lombardia e Italia' },
