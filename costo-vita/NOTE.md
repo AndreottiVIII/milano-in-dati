@@ -175,3 +175,7 @@ Nota: il prezzo "alle 8" e' quello in vigore, comunicato dal gestore: un impiant
 - Retribuzioni contrattuali ISTAT (indici per settore) e ore lavorate Eurostat per un vero salario orario.
 - Altri affitti: Immobiliare.it / Idealista (non aperti) e canoni concordati del Comune.
 - Spesa delle famiglie milanesi (ds120, 2007-2013) per capire quanto pesano pane o carne nel bilancio: non usato.
+
+## Capitolo «Il pieno, pompa per pompa» (pubblicato il 21/12/2026)
+- Dati: `costo-vita/scripts/benzina_pieno_dati.py` -> `docs/costo-vita/data/benzina_pieno.json`, `benzina_pompe_2026-12-20.csv`, `benzina_forbice_mensile_2015_2026.csv` (MIMIT, IODL 2.0). Costruzione: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai5_costo-vita.py` (+ `cap5_costo-vita.html`, `.js`).
+- Il pieno è di **40 litri**, come il primo capitolo della pagina (scelta di Davide, 21/12/2026; la bozza usava 50). Il numero sta in un solo posto, `LITRI` nel programma dei dati (campo `litri` del json), e il capitolo lo legge da lì. Differenza tra la pompa più economica (1,769 €) e la più cara (2,129 €): 14,4 € su 40 litri, scritto «14 €».
