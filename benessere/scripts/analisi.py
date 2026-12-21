@@ -88,7 +88,7 @@ for _, ind in IND.iterrows():
              ultima_tra_14=(r14.idxmax() if sign else (rv14.idxmax())),
              prima_tra_107=(r107.idxmin() if sign else rv107.idxmin()),
              ultima_tra_107=(r107.idxmax() if sign else rv107.idxmax()),
-             fonte='bes_lungo.csv: codice %s, anno %d, ed. 2025 (Istat, Bes dei territori, CC BY 4.0)' % (cod, y))
+             fonte='bes_lungo.csv: codice %s, anno %d, ed. 2026 (Istat, Bes dei territori, CC BY 4.0)' % (cod, y))
     if sign:
         r['percentile_107'] = (len(col) - r107['Milano']) / (len(col) - 1) * 100
         r['percentile_14'] = (len(r14) - r14['Milano']) / (len(r14) - 1) * 100

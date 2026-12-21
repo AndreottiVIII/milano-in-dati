@@ -49,3 +49,6 @@ In ds27 la cittadinanza "n.d."/"Altre nazioni o n.d." è contata tra le stranier
 - Conti: dicembre 2020 + gennaio 2021 = 719 + 781 = 1.500; un anno prima 861 + 939 = 1.800 (meno 300); un anno dopo 872 + 784 = 1.656. Con febbraio il calo e' 399 (2.250 contro 2.649).
 - VERSIONE CORRETTA: dicembre 2020 (719) e' il dicembre piu' vuoto dei quattro anni; il mese piu' vuoto del 2019-2022 e' aprile 2022 (692), nove mesi dopo luglio 2021, senza lockdown. Il testo lo dice e i limiti dei dati dicono che e' un'associazione e non una prova.
 - Calo atteso senza lockdown: calo medio all'anno dei nati dal 2019 al 2022 (10.535 -> 9.909 = 2,0% l'anno) applicato ai 1.800 nati di dicembre-gennaio dell'anno prima: circa 40 (il prototipo diceva «una cinquantina», stima a occhio).
+
+## Aggiornamento del 21/12/2026: figli per donna ISTAT 2025
+- `scripts/08_fecondita_revisione_2026-12.py` ricarica `fecondita_5.csv` (IstatData, 25_326_DF_DCIS_FECONDITA1_5, 2020-2025): 54 valori, 4 rivisti nel 2025 (stima): provincia di Milano 1,13 -> 1,12; Italia straniere 1,74 -> 1,76; Lombardia italiane 1,05 -> 1,04 e straniere 1,82 -> 1,83. Italia totale 1,14 e provincia di Milano italiane 1,06 / straniere 1,51 invariate. Il titolo della pagina resta sul 2024 (1,13; Italia 1,18): il 2025 e' una stima e nel grafico e' tratteggiato.

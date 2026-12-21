@@ -2,7 +2,7 @@
 Uso: python -I -X utf8 scripts/03_costruisci.py
 Scrive in ../docs/cause-morte/data/: riepilogo.json (tutti i numeri della pagina) e alcuni CSV scaricabili.
 Territori: Milano = città metropolitana (codice ISTAT ITC45), Lombardia (ITC4), Italia (IT), per residenza del defunto.
-Anni: 2010-2023. Prima del 2010 la «provincia di Milano» dei dati ISTAT comprende Monza e Brianza (3,8 milioni di abitanti
+Anni: 2010-2024 (il 2024 aggiunto il 21/12/2026 con 06_aggiungi_2024.py). Prima del 2010 la «provincia di Milano» dei dati ISTAT comprende Monza e Brianza (3,8 milioni di abitanti
 contro 3,0): le due serie non si confrontano e il 2003-2009 non è usato."""
 import csv, json, os, sys
 
@@ -10,7 +10,8 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(BASE, 'raw')
 OUT = os.path.join(os.path.dirname(BASE), 'docs', 'cause-morte', 'data')
 os.makedirs(OUT, exist_ok=True)
-ANNI = list(range(2010, 2024))
+ANNO_ETA = 2024   # anno dei morti per eta' (demo.istat.it)
+ANNI = list(range(2010, 2025))
 AREE = {'mi': 'ITC45', 'lo': 'ITC4', 'it': 'IT'}
 SESSI = {'1': 'M', '2': 'F', '9': 'T'}
 
@@ -78,20 +79,20 @@ def serie(d, codici, sesso, nd=2):
     return out
 
 
-def eta_2023():
-    """Morti 2023 per classe di età e sesso (ISTAT, demo.istat.it, decessi da anagrafe, provincia di Milano)."""
+def eta_anno():
+    """Morti dell'ultimo anno (ANNO_ETA) per classe di età e sesso (ISTAT, demo.istat.it, decessi da anagrafe, provincia di Milano)."""
     fn = os.path.join(RAW, 'demo_decessi_tassi_Milano.csv')
     righe = list(csv.reader(open(fn, encoding='utf-8')))[2:]
     classi = ['0-4', '5-9', '10-14', '15-19', '20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55-59',
               '60-64', '65-69', '70-74', '75-79', '80-84', '85-89', '90-94', '95 e più']
     d = {'M': {}, 'F': {}}
     for r in righe:
-        if len(r) < 7 or r[2] != '2023':
+        if len(r) < 7 or r[2] != str(ANNO_ETA):
             continue
         sx = {'Maschi': 'M', 'Femmine': 'F'}.get(r[3])
         if sx and r[4] in classi:
             d[sx][r[4]] = int(r[5])
-    E = {'anno': 2023, 'classi': [c.replace(' e più', '+') for c in classi], 'M': [d['M'][c] for c in classi], 'F': [d['F'][c] for c in classi]}
+    E = {'anno': ANNO_ETA, 'classi': [c.replace(' e più', '+') for c in classi], 'M': [d['M'][c] for c in classi], 'F': [d['F'][c] for c in classi]}
     E['totale'] = sum(E['M']) + sum(E['F'])
 
     def mediana(v):
@@ -128,7 +129,7 @@ def scrivi_csv(R):
                     for i, a in enumerate(R['anni']):
                         if v[s][i] is not None:
                             w.writerow([tn, nomi[gid], a, {'T': 'tutti', 'M': 'uomini', 'F': 'donne'}[s], v[s][i]])
-    fn3 = os.path.join(OUT, 'morti_per_eta_2023.csv')
+    fn3 = os.path.join(OUT, 'morti_per_eta_%d.csv' % ANNO_ETA)
     with open(fn3, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f, delimiter=';')
         w.writerow(['classe_eta', 'uomini', 'donne'])
@@ -136,7 +137,7 @@ def scrivi_csv(R):
             w.writerow([c, m, d])
     R['file'] = [['morti_per_causa_milano.csv', 'Morti per causa a Milano, anno per anno, con i tassi'],
                  ['tassi_standardizzati_territori.csv', 'Tassi a parità di età: Milano, Lombardia, Italia'],
-                 ['morti_per_eta_2023.csv', 'Morti del 2023 per età e sesso']]
+                 ['morti_per_eta_%d.csv' % ANNO_ETA, 'Morti del %d per età e sesso' % ANNO_ETA]]
 
 
 def main():
@@ -161,7 +162,7 @@ def main():
             if any(v is not None for s in 'TMF' for v in sd[s]):
                 R[k]['st'][gid] = sd
         print(k, 'gruppi con tasso standardizzato:', len(R[k]['st']))
-    R['eta'] = eta_2023()
+    R['eta'] = eta_anno()
     scrivi_csv(R)
     json.dump(R, open(os.path.join(OUT, 'riepilogo.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('scritto riepilogo.json', os.path.getsize(os.path.join(OUT, 'riepilogo.json')))

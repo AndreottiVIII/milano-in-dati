@@ -44,6 +44,7 @@ for r in pos:
             g = 'derivata'   # direzione ricavata da noi, non scritta da Istat
         esclusi.append(dict(n=r['indicatore'], g=g))
 
+domini = [d for d in domini if any(i['d'] == d for i in ind)]   # solo i temi con almeno una misura nel grafico (dal 2026 c'e' il tema Benessere soggettivo, senza direzione Istat)
 ordine = {d: i for i, d in enumerate(domini)}
 ind.sort(key=lambda i: (ordine[i['d']], i['r'] / i['k']))
 out = dict(n_tot=len(pos), n=len(ind), domini=domini, ind=ind, esclusi=esclusi)

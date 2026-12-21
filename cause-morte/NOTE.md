@@ -34,3 +34,8 @@ Il 30/11, dopo molte richieste ravvicinate, `esploradati.istat.it` ha smesso di 
 - Lombardia, uomini 25-34: 1995 180,8 morti ogni 100.000, di cui Aids 84,6 (47%); 1999 94,1 / 7,0: il 90% del calo sono morti per Aids in meno (Italia 88%).
 - Overdose DCSA: per regione online solo dal 2005 (rapporti dal 2014); anni Novanta solo totale Italia (1.080 nel 1998, 1.002 nel 1999, Relazione al Parlamento 1999). ISTAT «dipendenza da droghe» (5_3) inutilizzabile come serie: nel 2007 si dimezza e raddoppiano gli avvelenamenti accidentali (17_1_4).
 - HFA e CMORTE differiscono fino al 7,8% sui morti per Aids degli uomini 2003-2023 (HFA rivista).
+
+## Aggiornamento del 21/12/2026: anno 2024
+- `scripts/06_aggiungi_2024.py` aggiunge il 2024 alle tavole RES_1 (richiesta con `startPeriod=2023` per ITC45, ITC4 e IT, scaricate il 21/12/2026) e controlla il 2023: 0 valori diversi su 515 (Milano), 780 (Lombardia), 801 (Italia) righe. `03_costruisci.py` ora va dal 2010 al 2024 e prende i morti per eta' del 2024 (`demo_decessi_tassi_Milano.csv` arriva al 2024; file `morti_per_eta_2024.csv` al posto di `..._2023.csv`).
+- Milano 2024: 31.729 morti (2023: 32.509); tumori 9.159 (28,9%), cuore e vasi 8.764 (27,6%); tasso a parita' di eta' 710 ogni 100.000 (2010: 879, -19%); strade 93, Covid 336; eta' mediana alla morte 82,6 (uomini) e 87,2 (donne).
+- La parte sui trentenni e sull'Aids (Health for All, 1990-2023) non e' toccata.

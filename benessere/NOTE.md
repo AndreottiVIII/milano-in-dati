@@ -120,3 +120,11 @@ Il dominio più debole è **Ambiente** (6 indicatori su 9 nell'ultimo terzo; 13�
 ## 8. Come ripetere tutto
 
 Vedi STATO.md (6 programmi, nessuno scarica più di una volta se i file ci sono).
+
+## Aggiornamento del 21/12/2026: edizione 2026 (IstatData)
+- Edizione 2026 del Bes dei territori (aggiornata da ISTAT il 16/12/2026): 76 indicatori (9 nuovi: reddito disponibile equivalente mediano, parenti/amici/vicini su cui contare, sicurezza percepita al buio, rischio di criminalita' percepito, soddisfazione per la vita (nuovo tema Benessere soggettivo, BES_08), erosione dello spazio rurale per dispersione urbana e per abbandono), 12 temi, 107 province, serie 2004-2025. Nessun indicatore sparito.
+- Fonte: IstatData, flusso DF_BES_TERRIT_0T (SDMX, CSV), tutte le province, solo sesso totale: una richiesta per tema (`..BES_xx..T.?startPeriod=2004`, BES_01...BES_12; una sola richiesta per tutti i temi risponde 500). Nomi di territori e definizioni dalla struttura dati BES_TERRIT 1.1 (`raw/ed2026/codelists.json`). Il file Excel dell'edizione 2026 non e' stato cercato: la pagina ISTAT linka solo il Quadro di corrispondenza 2026.
+- `scripts/build_ed2026.py` sostituisce `build.py` per l'edizione 2026 (stesso formato in uscita; direzione degli indicatori invariata, scritta da ISTAT per l'edizione 2025; i 9 nuovi restano senza direzione). Poi `analisi.py`, `pagina.py`, `strisce.py`, `v2_dati.py`. Prima di lanciarlo: copiare `pulito/indicatori.csv`, `pulito/bes_lungo.csv`, `pulito/controlli_confronto.json` dell'edizione 2025 in `pulito/indicatori_ed2025.csv`, `pulito/bes_lungo_ed2025.csv`, `pulito/controlli_confronto_ed2025.json`.
+- Confronto 2025 -> 2026: 97,9% delle celle uguali (111.208 confrontate); per Milano 29 su 828 diverse (`pulito/confronto_ed2025_ed2026.csv`).
+- Mobilita' dei laureati (11RIC025): 33,4 (2023) -> 15,5 (2024). La definizione ISTAT e' identica (scheda metadati 2025 e 2026); il 2023 e' 33,0 nell'edizione 2026 (era 33,4); nel 2024 cala ovunque (Italia -6,2 -> -8,4, Lombardia 14,1 -> 4,9). Resta nel confronto; il perche' non e' verificato.
+- Posizioni 2026 (ultimo anno): graduatoria 3a su 14 (68,2), 34 misure su 55 nel terzo migliore, 8 nel terzo peggiore, prima in Italia in 5; sale in classifica dal 2019 in 20 misure su 48, scende in 21.
