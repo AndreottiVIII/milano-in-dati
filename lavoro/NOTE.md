@@ -55,3 +55,6 @@ Verifiche aritmetiche (`out/controlli.txt`): nessun valore mancante o negativo; 
 
 ## File
 `out/`: `sezioni_lavoro.csv`, `lavoro_NIL.csv`, `lavoro_comune.csv`, `micro_condizione_1991_2001.csv`, `analisi.json`, `analisi.txt`, `controlli.txt`. Pagina: `docs/lavoro/index.html` + `data/` (dati.json, nil.geojson, riepilogo.json, nil_lavoro.csv, comune_lavoro.csv; 200 KB circa).
+
+## Aggiornamento 21/12/2026 (ISTAT, laureati 2025)
+Laureati 25-49 anni, comune di Milano, 2025: 233.285 su 460.059 = 50,7% (2024: 49,9%, torna uguale a quello in pagina). Fonte: ISTAT DF_DCSS_ISTR_LAV_PEN_2_TV_1, `raw/censimento_istruzione.csv` (solo il comune; Citta' metropolitana, Lombardia e Italia non hanno ancora il 2025). Il grafico resta 2018-2024; il 2025 e' in `laureati.json` sotto `milano_2025` e nel titolo, riquadro e nota. Programma: `scripts/06_laureati_2025.py`.
