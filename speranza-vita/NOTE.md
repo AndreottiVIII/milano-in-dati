@@ -54,3 +54,7 @@ Scaricato il 1 novembre 2026. Programmi in `scripts/` (si lanciano con `python -
 - Nessuna e0 per NIL con l'eta' reale dei decessi (non esiste); nessun confronto con l'atlante ATS 2005 in numeri (valori nei grafici, copyright Zadig).
 - Nessuna analisi per cause; nessun anno prima del 2012; nessuna scheda "Municipio x reddito".
 - Possibile richiesta formale al Servizio statistica del Comune (milanostatistica.comune.milano.it) o all'ATS per i decessi per NIL x classi di eta': l'unica via per una e0 senza modello (decisione di Davide).
+
+## Aggiornamento del 21/12/2026: Bes dei territori, edizione 2026
+- `scripts/aggiorna_bes_2026.py` rilegge `bes_0T.csv` (IstatData, DF_BES_TERRIT_0T, edizione 2026, 01SAL001 per provincia di Milano, Lombardia, Italia, uomini/donne/totale) e riscrive le colonne `bes_*` di `docs/speranza-vita/data/citta_anno.csv` (2012-2024). Cambiano 4 celle del 2024 (+0,1: Italia 83,4 -> 83,5 totale, 81,4 -> 81,5 uomini, 85,5 -> 85,6 donne; provincia di Milano uomini 82,7 -> 82,8); la provincia di Milano totale 2024 resta 84,7. Il 2025 (provincia 84,8, Italia 83,7) non e' aggiunto: la serie della citta' si ferma al 2024.
+- Controllo con le tavole di mortalita' (Lombardia e Italia, 2012-2024): scarto massimo 0,05 anni.

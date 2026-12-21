@@ -29,7 +29,7 @@ ctrl = json.load(open(os.path.join(P, 'controlli_confronto.json'), encoding='utf
 
 ISTAT = ['istat', 'istat_testo']
 DOM_ORDINE = ['Salute', 'Istruzione e formazione', 'Lavoro e conciliazione dei tempi di vita', 'Benessere economico',
-              'Relazioni sociali', 'Politica e istituzioni', 'Sicurezza', 'Paesaggio e patrimonio culturale', 'Ambiente',
+              'Relazioni sociali', 'Politica e istituzioni', 'Sicurezza', 'Benessere soggettivo', 'Paesaggio e patrimonio culturale', 'Ambiente',
               'Innovazione, ricerca e creatività', 'Qualità dei servizi']
 
 
@@ -161,10 +161,10 @@ grad_out = [dict(cm=r.citta_metropolitana, perc=num(r.percentile_medio_107, 1), 
                  rango_medio=num(r.rango_medio_14, 1)) for r in grad.itertuples()]
 
 riep = dict(
-    meta=dict(edizione=2025, scaricato='2026-11-01', licenza='Creative Commons Attribuzione 4.0 (CC BY 4.0)',
+    meta=dict(edizione=2026, scaricato='2026-12-21', licenza='Creative Commons Attribuzione 4.0 (CC BY 4.0)',
               link_reati=os.path.exists(os.path.join(DOCS, 'reati', 'index.html')),
-              n_indicatori=int(len(ind)), n_domini=11, n_province=107, n_cm=14, anni='2004-2024',
-              rev_uguali_pct=round(100 * 96236 / 103413, 1),
+              n_indicatori=int(len(ind)), n_domini=int(ind.dominio.nunique()), n_province=107, n_cm=14, anni='2004-2025',
+              rev_uguali_pct=ctrl['pct_uguali'],
               confronto_appendice=ctrl['confronto_appendice_report_cm2024']['celle_confrontate'],
               confronto_appendice_ok=ctrl['confronto_appendice_report_cm2024']['entro_arrotondamento_o_0_5pct']),
     pol=pol_count, conteggi=conteggi, graduatoria=grad_out, primi=primi, ultimi=ultimi, borseggio=borsegg, rapina=rapina,
