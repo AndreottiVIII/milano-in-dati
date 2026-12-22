@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Milano in dati · Il venerdì degli scioperi</title>
+<meta name="description" content="Dal 2014 i giorni di sciopero che hanno toccato metro, tram e bus di Milano: quanti sono di venerdì, quando cadono nell’anno e se c’era sciopero nel giorno che scegli.">
+<meta name="theme-color" content="#E30613">
+<script src="../menu.js" defer></script><script>document.documentElement.classList.add("js")</script>
+<style>
+{{CSS}}
+/* scioperi */
+.ch{max-width:460px}
+@media(min-width:640px){.hl{grid-template-columns:repeat(4,1fr)}}
+.chiedi{background:#0b3a6f;color:#fff;padding:14px 14px 12px;margin:14px 0 0}
+.chiedi label{display:block;font-size:1.3rem;line-height:1.15;font-weight:800;margin:0 0 10px}
+.chiedi input{display:block;font:inherit;font-size:1.1rem;padding:8px 10px;border:0;border-radius:0;width:100%;max-width:260px;min-height:46px;background:#fff;color:var(--ink)}
+.chiedi input:focus-visible{outline:3px solid var(--m3);outline-offset:2px}
+.risp{margin:12px 0 0;min-height:7.2em}
+.risp b{display:block;font-size:2.6rem;line-height:1;font-weight:850;color:var(--m3);letter-spacing:-.02em}
+.risp span{display:block;margin-top:5px;font-size:1.05rem;line-height:1.3}
+.risp small{display:block;margin-top:6px;font-size:.85rem;line-height:1.3;color:#cfe2f3}
+.chiedi .piede{margin:8px 0 0;font-size:.78rem;line-height:1.3;color:#cfe2f3;border-top:1px solid #4f93cf;padding-top:8px}
+.anni{max-width:460px}
+.anni button{font-size:.95rem;line-height:1.2;padding:8px 4px}
+#g-giorni{touch-action:pan-y}
+.ultimi{width:100%;max-width:460px;border-collapse:collapse;font-size:.95rem;margin:.4em 0 0}
+.ultimi td{padding:8px 6px;border-bottom:1px solid var(--grid)}
+.ultimi td.g{width:5.6em;text-align:center;font-weight:800;background:#0b3a6f;color:#fff}
+.ultimi td.g.no{background:#cfe2f3;color:var(--ink)}
+.ultimi td.t{text-align:right;font-size:.82rem;color:var(--mut);white-space:nowrap}
+.chiave span[hidden]{display:none}
+.js .statico{display:none}
+</style>
+</head>
+<body><main>
+
+<h1>Il venerdì degli scioperi</h1>
+<p class="lead">Dal 2014 uno sciopero ha toccato metro, tram e bus di Milano in {{N}} giorni. {{VEN}} erano venerdì: più di tutti gli altri giorni della settimana messi insieme.</p>
+<!--statico-->{{STATICO}}<!--/statico-->
+
+<div class="chiedi">
+  <label for="d">C’era sciopero quel giorno?</label>
+  <input type="date" id="d" min="2014-01-01" max="{{AL_ISO}}" value="{{ULTIMO_ISO}}">
+  <div class="risp" id="risp" aria-live="polite"><span>Scegli una data.</span></div>
+  <p class="piede">Vale per i mezzi ATM, dal 1° gennaio 2014 al {{AL}}. «Sì» vuol dire sciopero proclamato e non revocato: non dice quante corse sono saltate.</p>
+</div>
+
+<div class="hl">
+  <a href="#t-giorni" data-vista="sett" style="--c:#0b3a6f"><b class="n">{{PCT}}<small>%</small></b><p>dei giorni di sciopero dei mezzi è un <b>venerdì</b>: {{VEN}} su {{N}}.</p><span class="vai">↓ il grafico</span></a>
+  <a href="#t-anni" style="--c:#1d64a8"><b class="n">{{MEDIA_DOPO}}</b><p>giorni l’anno di sciopero dei mezzi <b>dal 2021</b>. Dal 2014 al 2020 erano {{MEDIA_PRIMA}}.</p><span class="vai">↓ il grafico</span></a>
+  <a href="#t-ultimi" style="--c:#4f93cf"><b class="n">{{SERIE}}</b><p>gli <b>ultimi giorni di sciopero</b> di fila caduti tutti di venerdì.</p><span class="vai">↓ quali</span></a>
+  <a href="#t-giorni" data-vista="anno" style="--c:#FFD500"><b class="n">{{AGOSTO}}</b><p>giorni di sciopero dei mezzi ad <b>agosto</b>, in tredici anni.</p><span class="vai">↓ il grafico</span></a>
+</div>
+<p class="src"><b>Dati al {{AL}}.</b> Ministero delle Infrastrutture e dei Trasporti, elenco degli scioperi. Quali scioperi toccano i mezzi ATM lo abbiamo deciso noi: <a href="#metodo">come</a>.</p>
+
+<!-- ============ 1 ============ -->
+<h2 id="quando" data-capitolo="Quando">Quando si sciopera</h2>
+<p class="cap-sub">Ogni trattino è un giorno di sciopero dei mezzi. Gli stessi trattini si possono mettere in fila per giorno della settimana o lungo l’anno.</p>
+<div class="fig">
+  <h3 id="t-giorni">La colonna del venerdì si riempie da sola</h3>
+  <div class="anni" role="group" aria-label="Come mettere in fila i giorni">
+    <button type="button" data-v="sett" aria-pressed="true">Che giorno è</button>
+    <button type="button" data-v="anno" aria-pressed="false">Quando nell’anno</button>
+  </div>
+  <p class="leggi" id="l-giorni"></p>
+  <div class="chiave"><span><i style="background:#E30613"></i>sciopero dell’ATM</span><span><i style="background:#1d64a8"></i>nazionale o generale</span><span id="k-fr" hidden><i style="background:#fff2b3"></i>franchigia: non si può</span></div>
+  <div class="ch"><svg id="g-giorni" role="img" aria-label="I {{N}} giorni di sciopero dei mezzi di Milano dal 2014, uno per trattino"></svg></div>
+  <div class="tabs" id="tab-giorni"></div>
+  <p class="nota" id="n-giorni"></p>
+  <p class="src">Fonte: Ministero delle Infrastrutture e dei Trasporti, <a href="https://scioperi.mit.gov.it/scioperi">elenco degli scioperi</a>, dati al {{AL}}. Franchigie: <a href="https://www.filtcgil.it/documenti/146-tpl.pdf">accordo nazionale del trasporto pubblico locale</a>, 28 febbraio 2018, art. 4. Elaborazione Milano in dati.</p>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="confronto" data-capitolo="ATM e treni">L’ATM, i treni, l’Italia</h2>
+<p class="cap-sub">Lo stesso conto fatto per quattro elenchi.</p>
+<div class="fig">
+  <h3 id="t-confronto">All’ATM il venerdì pesa più che sui treni e che in tutta Italia</h3>
+  <p class="sub">Su 100 scioperi di ogni riga, quanti cadono in ciascun giorno. Per Milano e Trenord si contano i giorni; per l’Italia le singole proclamazioni.</p>
+  <p class="leggi">Come si legge: ogni riga fa 100. Più la casella è scura, più quel giorno pesa. Tocca una casella per i numeri.</p>
+  <div class="ch"><svg id="g-confronto" role="group" aria-label="Quota di ogni giorno della settimana negli scioperi: mezzi di Milano, solo ATM, Trenord, Italia"></svg></div>
+  <div class="tabs" id="tab-confronto"></div>
+  <p class="nota">Sui treni Trenord il giorno con più scioperi non è il venerdì ma la <b>domenica</b>: {{TN_DOM}} giorni su {{TN}}.</p>
+  <p class="src">Fonte: Ministero delle Infrastrutture e dei Trasporti, elenco degli scioperi, {{AL}}. Trenord: solo gli scioperi che la nominano. Elaborazione Milano in dati.</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="anni" data-capitolo="Anno per anno">Anno per anno</h2>
+<p class="cap-sub">Quanti giorni si sono fatti, e quanti sono stati annunciati e poi cancellati.</p>
+<div class="fig">
+  <h3 id="t-anni">Dal 2021 i giorni di sciopero sono più del doppio di prima</h3>
+  <p class="sub">Giorni di sciopero dei mezzi ATM per anno. Il {{ANNO}} arriva al {{AL_BREVE}}.</p>
+  <p class="leggi">Come si legge: la parte scura sono i giorni in cui lo sciopero c’è stato; quella chiara i giorni annunciati e poi revocati, sospesi o spostati. Le righe nere sono le medie dei giorni fatti. Tocca una colonna.</p>
+  <div class="chiave"><span><i style="background:#1d64a8"></i>sciopero fatto</span><span><i style="background:#8fbbe3"></i>annunciato, poi saltato</span><span><i class="l" style="background:#0b0d12"></i>media</span></div>
+  <div class="ch"><svg id="g-anni" role="group" aria-label="Giorni di sciopero dei mezzi per anno, fatti e saltati"></svg></div>
+  <div class="tabs" id="tab-anni"></div>
+  <p class="nota">In tutto, {{SALTATI}} giorni sono stati annunciati e poi sono saltati. Nel {{ANNO}} gli scioperi dell’ATM da sola sono stati {{ATM_ANNO}}, il numero più alto della serie.</p>
+  <p class="src">Fonte: Ministero delle Infrastrutture e dei Trasporti, elenco degli scioperi, {{AL}}. Elaborazione Milano in dati.</p>
+</div>
+
+<!-- ============ 4 ============ -->
+<div class="fig">
+  <h3 id="t-ultimi">Gli ultimi dieci giorni di sciopero: tutti di venerdì</h3>
+  <p class="sub">{{FRASE_SERIE}}</p>
+  <table class="ultimi">{{ULTIMI}}</table>
+  <p class="src">Fonte: Ministero delle Infrastrutture e dei Trasporti, elenco degli scioperi, {{AL}}. Elaborazione Milano in dati.</p>
+</div>
+<p class="nota">Quanto si aspetta un mezzo in un giorno normale è nella pagina <a href="../attesa-fermata/">L’attesa alla fermata</a>.</p>
+
+<div class="fondo">
+<details id="limiti"><summary>Limiti dei dati</summary><div class="in"><ul>
+<li><b>Proclamato non vuol dire riuscito.</b> L’elenco dice che uno sciopero è stato annunciato e non revocato. Non dice quanti hanno aderito né quante corse sono saltate.</li>
+<li><b>La scelta dei giorni è nostra.</b> L’elenco non ha una voce «tocca i mezzi di Milano»: abbiamo letto categorie e note. Gli scioperi generali delle sigle piccole contano come quelli dei grandi sindacati, anche se spesso fermano poco.</li>
+<li><b>Tre giorni in dubbio, non contati:</b> il 1° novembre 2021 (sciopero generale di 15 giorni di una sigla piccola, cominciato quando nei trasporti non si poteva scioperare), il 16 dicembre 2021 (generale che escludeva sette aziende di trasporto senza nominarle) e il 1° maggio 2026 (generale che non nomina il trasporto locale). La casella in alto risponde «Forse».</li>
+<li><b>Un’ora vale come un giorno intero.</b> Uno sciopero di 4 ore e uno di 24 contano uguale; il 27 luglio 2019 l’ATM ne ebbe uno di un’ora, tra le 3 e le 4 di notte.</li>
+<li><b>Scioperi su più giorni.</b> Pochi scioperi generali di sigle piccole durano diversi giorni: si conta solo il primo.</li>
+<li><b>Scioperi che cominciano la sera.</b> Nei treni spesso si parte alle 21 del giorno prima: contano per il giorno dopo, quello con più ore di stop.</li>
+<li><b>Treni e Italia non sono contati allo stesso modo.</b> Per Trenord ci sono solo le righe che la nominano, non tutti gli scioperi nazionali dei treni. Per l’Italia si contano le proclamazioni e non i giorni, perché uno sciopero c’è quasi ogni giorno da qualche parte.</li>
+<li><b>Franchigie.</b> Le date sono quelle dell’accordo del 2018 (17 dicembre - 7 gennaio, 27 giugno - 4 luglio, 28 luglio - 3 settembre, 30 ottobre - 5 novembre, oltre ai giorni di Pasqua e delle elezioni). Restano possibili gli scioperi senza preavviso per la sicurezza. Altri documenti riportano per l’estate date un po’ diverse.</li>
+<li><b>Periodo.</b> L’elenco parte dal 2014. La pagina è ferma al {{AL}}: uno sciopero proclamato o revocato dopo non c’è.</li>
+</ul></div></details>
+<details id="parole"><summary>Parole usate</summary><div class="in"><dl class="par">
+<dt>ATM</dt><dd>L’Azienda Trasporti Milanesi: metro, tram, bus e filobus di Milano.</dd>
+<dt>Proclamare uno sciopero</dt><dd>Il sindacato lo annuncia in anticipo, con data e orari.</dd>
+<dt>Revocato, sospeso, differito</dt><dd>Lo sciopero annunciato viene cancellato o spostato, dal sindacato o da un’autorità.</dd>
+<dt>Sciopero generale</dt><dd>Riguarda tutti i lavori, pubblici e privati. Spesso include i trasporti, a volte li esclude.</dd>
+<dt>Trasporto pubblico locale</dt><dd>Bus, tram, metro e ferrovie locali di tutta Italia.</dd>
+<dt>Franchigia</dt><dd>Un periodo dell’anno in cui nei trasporti non si può scioperare perché viaggia molta gente.</dd>
+</dl></div></details>
+<details id="metodo"><summary>Come è fatto</summary><div class="in"><ul>
+<li>Si scarica tutto l’elenco del Ministero dal 2014: {{PROCL}} proclamazioni, di cui {{EFF}} fatte.</li>
+<li>Si tengono tre tipi di sciopero: quelli dell’ATM; quelli nazionali del trasporto pubblico locale; quelli generali o di tutti i trasporti che non escludono il trasporto locale e non lo limitano a un elenco di aziende senza ATM.</li>
+<li>Poche righe ambigue sono state decise a mano leggendo il testo intero.</li>
+<li>Negli scioperi degli aerei «ATM» vuol dire un’altra cosa (la gestione del traffico aereo): non contano.</li>
+<li>Un giorno conta una volta sola, anche se scioperano più sindacati. Se uno sciopero va dalla sera alla sera dopo, il giorno è il secondo.</li>
+<li>«Saltato» è un giorno con almeno uno sciopero annunciato e nessuno fatto.</li>
+</ul></div></details>
+<details id="download"><summary>File</summary><div class="in"><ul>
+<li><a href="data/conteggi.json">I conteggi dei grafici</a> (JSON): per giorno della settimana, per mese e per anno.</li>
+<li>L’elenco delle date non si scarica da qui: il Ministero non dichiara una licenza. Si consulta sul <a href="https://scioperi.mit.gov.it/scioperi">suo sito</a>.</li>
+</ul></div></details>
+</div>
+<footer>
+<p><b>Fonti e licenze.</b> Ministero delle Infrastrutture e dei Trasporti, Osservatorio sui conflitti sindacali, <a href="https://scioperi.mit.gov.it/scioperi">Elenco scioperi</a>, scaricato il {{AL}}. Il sito non dichiara una licenza: qui sono riportati conteggi e date di fatti pubblici, con la fonte. Franchigie: Accordo nazionale del 28 febbraio 2018 sul diritto di sciopero nel trasporto pubblico locale, ritenuto idoneo dalla Commissione di garanzia (delibera 18/138).</p>
+<p>Programmi e note: <a href="https://github.com/AndreottiVIII/milano-in-dati">github.com/AndreottiVIII/milano-in-dati</a>.</p>
+</footer>
+</main>
+<script>
+{{TIPJS}}
+{{GRAFICI}}
+</script>
+</body></html>
