@@ -21,3 +21,10 @@ Regola: se una fonte risponde e quanto e' aggiornato il dato sono due cose diver
 - Esito di un giorno solo: errori transitori (timeout, connessione) possono sparire al controllo successivo. TomTom: "certificato non valido" visto dal programma (puo' dipendere dall'archivio certificati di Python su questo PC), non verificato con altri strumenti.
 - ds47 (codice nel testo di una pagina) non e' stato trovato nel catalogo; un codice corrisponde a piu' dataset e non e' collegato.
 - Ripresentare "dato aggiornato a" per ogni fonte e' stato fatto solo per 23 righe su ~155 con link.
+
+## Rilancio del 22/12/2026
+- `pagina.py --aggiorna --porta <porta libera>` riscarica tutte le pagine: senza `--aggiorna` legge la cache, che può essere vecchia di settimane.
+- Il programma toglie i riquadri «Come citarci» e Instagram (li aggiunge menu.js) e legge fonti e limiti anche dentro `<details><summary>`.
+- Le licenze scritte a mano per le righe nuove stanno in `licenze.json` («modifiche» e «aggiunte»); gli editori nuovi in `regole.py`.
+- `correzioni.json` -> «togli» senza tipo di licenza cancella tutte le righe di quell'editore, anche quelle aggiunte dopo alla pagina: meglio `editore|tipo`.
+- Dopo il rilancio va lanciato a mano `stato.py` per i link nuovi (non fatto il 22/12).

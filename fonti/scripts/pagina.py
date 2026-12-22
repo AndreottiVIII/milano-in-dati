@@ -136,6 +136,9 @@ def sezione(h):
 def leggi_pagina(path):
     root = dom.parse(Path(path).read_text(encoding="utf-8", errors="replace"))
     body = next((n for n in root.iter() if n.tag == "body"), root)
+    # i riquadri che menu.js aggiunge a ogni pagina ("Come citarci", Instagram) non sono fonti
+    for x in [n for n in body.iter() if n.attrs.get("id") in ("mid-cita", "mid-social")]:
+        x.parent.children.remove(x)
     h1 = next((n for n in body.iter() if n.tag == "h1"), None)
     titolo = dom.clean(h1.text()) if h1 else ""
     # --- testo delle fonti: footer + sezioni "Fonti..." / "Licenze..."
@@ -143,6 +146,9 @@ def leggi_pagina(path):
     for n in body.iter():
         if n.tag == "footer":
             blocchi.append(taglia_coda(testo_con_link(n)))
+    for n in body.iter():  # fonti in un riquadro che si apre (<details><summary>Fonti e licenze</summary>)
+        if n.tag == "summary" and SEZ_FONTI.match(dom.clean(n.text())) and not any(a.tag == "footer" for a in _antenati(n)):
+            blocchi.append(taglia_coda(dom.clean(n.text()) + ". " + testo_con_link(n.parent)))
     for n in body.iter():
         if n.tag in ("h2", "h3", "h4") and SEZ_FONTI.match(dom.clean(n.text())):
             if any(a.tag == "footer" for a in _antenati(n)):
@@ -208,6 +214,9 @@ def estrai_limiti(body):
         tit = dom.clean(h.text())
         if R.LIMITI_TITOLO.search(tit) and not re.match(r"^Fonti e licenz", tit):
             out += voci(sezione(h))
+    for n in body.iter():  # limiti in un riquadro che si apre (<details><summary>Limiti dei dati</summary>)
+        if n.tag == "summary" and R.LIMITI_TITOLO.search(dom.clean(n.text())) and not re.match(r"^Fonti", dom.clean(n.text())):
+            out += voci([n.parent])
     if not out:  # riquadri "Prima di leggere" / avvisi
         for n in body.iter():
             if n.tag in ("div", "p") and set(n.cls) & {"warm", "warn"}:

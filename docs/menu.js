@@ -61,7 +61,7 @@
     { path: 'alberi/', label: 'Alberi della città', tema: 'clima', d: 'gli alberi del Comune quartiere per quartiere' },
     { path: 'natura/', label: 'Gli animali e le piante di Milano', tema: 'clima', d: 'le segnalazioni di animali e piante: quali specie, in che mese, in quale quartiere, chi è arrivato da fuori' },
     { path: 'aria/', label: 'Aria', tema: 'clima', d: 'le centraline di Milano, inquinante per inquinante' },
-    { path: 'cielo/', label: 'Il cielo di Milano', tema: 'clima', d: 'le eclissi di Sole viste dal Duomo dal 1763 al 2100 e quante stelle restano di notte' },
+    { path: 'cielo/', label: 'Il cielo di Milano', tema: 'clima', d: 'le eclissi di Sole viste dal Duomo dal 1763 al 2100, quante stelle restano di notte e quando si vedono le costellazioni' },
     { path: 'data-center/', label: 'I data center attorno a Milano', tema: 'clima', d: 'dove sono i data center, quanta potenza hanno e quanti ne arrivano' },
     { path: 'milano-agricola/', label: 'Milano agricola', tema: 'clima', d: 'riso e vigne: i campi dentro la città, i comuni del riso, la vendemmia e il vino' },
     { path: 'europa/', label: 'Milano tra le città d’Europa', tema: 'clima', d: 'caldo, aria, CO2 e verde contro le grandi città europee' },

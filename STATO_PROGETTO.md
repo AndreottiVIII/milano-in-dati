@@ -201,3 +201,17 @@ Otto giri di pubblicazione: d845393, 63e004a, 2e3d841, 3944f60, 0b2df36, af986b3
 2. Costo-vita: i grafici casa-cibo sulle otto aree restano a dicembre 2025 (indice per provincia, cambia base nel 2026); costo-vita/NOTE.md e STATO.md dicono ancora «settembre 2026».
 3. Minori: script del quiz con testi vecchi (corretto solo mazzo.json); etichette che escono dal bordo a 375 px in olimpiadi e prezzi-case (già prima); il-tuo-giorno non si aggiorna col bot (rilanciare il-tuo-giorno/scripts/11_temperature_dalla_serie.py).
 4. Novità in home: hinterland e aria non compaiono (nessun capitolo nuovo: il grafico è dentro un capitolo che c'era già).
+
+## Aggiornamento 21-22/12/2026 (fonti nuove, 12 pagine nuove)
+Online e verificate dal vivo (commit 266c4fe, 1828069, 0cd99b1, 224ca21, ca9115a, 420c554, 2676202, cb9a29a):
+- Pagine nuove: dehors, natale, vento, caldaie, milano-agricola, centri-commerciali, chiesa, cielo (con motore delle costellazioni), merci, scioperi, acqua-sotto, sole.
+- Capitoli nuovi: cammina (senza-dimora), piscine (sport), benzina pieno 40 l (costo-vita), San Siro (derby), sportelli (negozi), screening colon (ospedali), gemelli (nascite), risposte e ultimo giorno a Brera e inverni (temperature), ultima nevicata e 1985 (neve-e-nebbia), Feste grigie (natale), clima/gradi giorno (caldaie), fiere (turisti), Milano in Europa (reati), notti piattaforme (affitti-brevi), punti di ricarica (case-energia). Frase su risaie corretta in suolo.
+- Bot: temperature_mensile.yml aggiorna anche l'ultima nevicata (2 e 17 del mese). Nessun aggiornamento quotidiano (scelta di Davide).
+- Search Console: neve-e-nebbia e temperature le più viste; chiesta reindicizzazione il 22/12.
+
+Da fare (non ancora deciso):
+- Fatto il 22/12, solo in locale (da mandare online): pagina Fonti rigenerata (166 pagine, 130 editori), rimandi natale→sole, caldaie e fogne→acqua-sotto, matrimoni e scuole→chiesa, costellazioni nella descrizione del cielo.
+- Pagina Fonti: rilanciare fonti/scripts/stato.py per controllare i link nuovi (ora risultano non controllati).
+- Natale: rifare i numeri dopo il 25/12 (passi in natale/NOTE.md).
+- Spazio: _idee/fonti_2026-12-22/raw/ngram (2,9 GB) cancellabile solo su ordine di Davide.
+- Errore vecchio di controllo.py su /milanese/ (grafico radiale in #ch-nord).
