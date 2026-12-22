@@ -50,3 +50,9 @@ Scarico: User-Agent `milano-in-dati/1.0`, nessun login, nessuna email, 1 secondo
 ## File prodotti (docs/case-energia/data/)
 
 `riepilogo.json`, `tuacasa.json`, `nil.geojson`, `classi_per_epoca.csv`, `classi_per_anno.csv`, `quartieri.csv`, `riscaldamento.csv`, `riscaldamento_per_anno.csv`, `colonnine_per_anno.csv`, `teleriscaldamento_abitanti.csv`. Nessun indirizzo, nessun attestato singolo.
+
+## Capitolo sui punti di ricarica in Europa (22/12/2026, pubblicato)
+- Montaggio: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai3_case-energia.py` (parte dalla pagina pubblicata senza il capitolo).
+- Fonte: Eurostat `road_if_rchtot` (punti di ricarica per provincia, «statistiche in sviluppo») e `demo_r_pjanaggr3`, CC BY 4.0, scaricati il 22/12/2026 (copie in `case-energia/raw/`).
+- Come rifare i dati: `python -I -X utf8 case-energia/scripts/dati_ricarica.py` -> `docs/case-energia/data/ricarica_europa.json`, `ricarica_europa.csv`.
+- Si scrive «punto di ricarica» (una presa), non «colonnina». Limiti: serie dal 2023, solo punti pubblici, provincia e non comune.

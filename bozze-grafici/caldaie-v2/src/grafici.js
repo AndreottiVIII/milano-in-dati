@@ -69,6 +69,7 @@ function pagina(D){
   grafRete(D);
   grafPunti(D,NOMI);grafEdifici(D);
   grafMappa(D,NOMI);grafClassifica(D,gq);
+  grafGradi();
 }
 
 /* ---------- 1a: condensazione ---------- */
@@ -367,5 +368,35 @@ function grafClassifica(D,gq){
   $('t-classifica').textContent=corto(T[0].n)+', '+corto(T[1].n)+' e '+corto(T[2].n)+' hanno '+f0(tre)+' delle '+f0(tot)+' caldaie a gasolio registrate';
   $('n-classifica').innerHTML='Contando solo quelle con un controllo dal 2024: '+T.slice().sort(function(a,b){return b.gasolio_2024-a.gasolio_2024}).slice(0,4).map(function(q){return corto(q.n)+' '+f0(q.gasolio_2024)}).join(', ')+'. Per '+f0(tot-reg)+' caldaie non si è trovato il quartiere.';
   tabella($('tab-classifica'),['Quartiere','Registrate','Controllo dal 2024'],gq.filter(function(q){return q.gasolio}).map(function(q){return [lungo(q.n),f0(q.gasolio),f0(q.gasolio_2024)]}).concat([['Quartiere non trovato',f0(tot-reg),f0(D.num.gasolio_dal_2024-in2024)]]));
+}
+/* ---------- 5: il clima ---------- */
+var GRADI=/*GRADI*/null;
+function grafGradi(){
+  if(!GRADI)return;
+  var G=GRADI,svg=$('g-gradi'),W=343,H=290,L=34,R=78,T=10,B=26,a0=G.anni[0],a1=G.anni[G.anni.length-1];
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var X=function(a){return L+(a-a0)/(a1-a0)*(W-L-R)},Y=function(v){return T+(450-v)/450*(H-T-B)},g=el('g',{},svg);
+  [0,100,200,300,400].forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v===100?INK:v?GR:'#9aa1ad','stroke-width':v===100?1.3:1},g);tx(g,L-5,Y(v)+4,v,{'text-anchor':'end',fill:v===100?INK:MUT,'font-weight':v===100?700:400})});
+  [1980,1990,2000,2010,2025].forEach(function(a){tx(g,X(a),H-6,a,{'text-anchor':'middle',fill:MUT})});
+  var ult={};
+  [['hdd','#0072BC','scaldare'],['cdd','#F58220','raffrescare']].forEach(function(s){
+    var ind=G[s[0]].map(function(v){return 100*v/G.base[s[0]]});
+    ind.forEach(function(v,i){el('circle',{cx:X(G.anni[i]),cy:Y(v),r:2.8,fill:s[1],'fill-opacity':.5},g)});
+    var d='';
+    for(var i=5;i<ind.length;i++){var m=0;for(var j=i-5;j<=i;j++)m+=ind[j];d+=(i>5?'L':'M')+X(G.anni[i]).toFixed(1)+','+Y(m/6).toFixed(1)}
+    el('path',{d:d,fill:'none',stroke:s[1],'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+    var u=100*G.oggi[s[0]]/G.base[s[0]];ult[s[0]]=Math.round(u);
+    tx(g,X(a1)+7,Y(u),Math.round(u),{'font-weight':800,fill:INK,'font-size':15});
+    tx(g,X(a1)+7,Y(u)+17,s[2],{fill:'#3b414c'});
+  });
+  perAnno(svg,W,H,L,R,T,B,a0,a1,X,function(a){
+    var i=a-a0;
+    return [String(a),[{c:'#0072BC',v:f0(100*G.hdd[i]/G.base.hdd),l:'scaldare ('+f0(G.hdd[i])+' gradi giorno)'},{c:'#F58220',v:f0(100*G.cdd[i]/G.base.cdd),l:'raffrescare ('+f0(G.cdd[i])+')'}]];
+  });
+  $('c-gradi').innerHTML='<div style="--c:#0072BC"><b>'+ult.hdd+'</b><span>freddo da scaldare in un anno dal 2020, contro 100 negli anni Ottanta</span></div>'+
+    '<div style="--c:#F58220"><b>'+ult.cdd+'</b><span>caldo da raffrescare in un anno dal 2020, contro 100 negli anni Ottanta</span></div>';
+  $('t-gradi').textContent='Rispetto agli anni Ottanta il freddo da scaldare è calato di circa un quarto, il caldo da raffrescare è triplicato';
+  $('n-gradi').innerHTML='In gradi giorno: il freddo da scaldare passa da <b>'+f0(G.base.hdd)+'</b> in media negli anni Ottanta a <b>'+f0(G.oggi.hdd)+'</b> dal 2020; il caldo da raffrescare da <b>'+f0(G.base.cdd)+'</b> a <b>'+f0(G.oggi.cdd)+'</b>. Il freddo resta molto più grande del caldo. Sono un bisogno calcolato dalle temperature, non i consumi delle caldaie.';
+  tabella($('tab-gradi'),['Anno','Scaldare','Raffrescare'],G.anni.map(function(a,i){return [String(a),f0(G.hdd[i]),f0(G.cdd[i])]}).reverse());
 }
 })();

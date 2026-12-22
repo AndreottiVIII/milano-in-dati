@@ -134,3 +134,11 @@ Due cose in più che cambiano la lettura. (1) Il divario con l'Italia è quasi t
 - Controlli del programma: 2024 identico al file pubblicato per tutte le 106 province (tasso e posto), Milano+Monza 2024 = 3º; le 10 province 2025 già in pagina hanno lo stesso tasso; Milano+Monza 6.276,2 (2024) e 6.327,8 (2025) uguali a `serie_totale_2025.json`.
 - 2025: Milano 1ª (7.031,9), Firenze 6.377,1, Roma 6.097,7, Bologna 6.083,0; con Monza sommata 6.327,8 = 2ª dietro Firenze (3ª nel 2024). Milano con Monza per anno: 1ª nel 2011 e nel 2023, 3ª nel 2024, 2ª nel 2025.
 - `pagina_2025.py`: aggiunto in `omicidi_2025.json` il campo `tasso2` (tasso degli omicidi con due decimali, 2024 e 2025, comune e Italia). La nota della pagina scriveva 0,9 per il comune nel 2025 (0,9519 arrotondato due volte) e «nel 2024 era 0,8», che era il rapporto con l'Italia: ora «0,95 ... 0,49» e «nel 2024 Milano era sotto l'Italia, 0,44 contro 0,55». Rieseguito il 18/12 in una copia con i dati della cartella principale: tutti gli altri file in `docs/reati/data/` identici byte per byte.
+
+## Capitolo «Milano in Europa» (22/12/2026, pubblicato)
+- Montaggio: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai_reati.py` (parte dalla pagina pubblicata senza il capitolo).
+- Titolo del grafico (22/12/2026): «Milano è quarta su 101 grandi province europee per furti denunciati»; i limiti sulla Spagna restano scritti nella pagina.
+- Fonte: Eurostat `crim_gen_reg` e `demo_r_pjanaggr3`, CC BY 4.0, scaricati il 22/12/2026 (copie in `reati/raw/`).
+- Come rifare i dati: `python -I -X utf8 reati/scripts/dati_reati_europa.py` -> `docs/reati/data/europa.json`, `europa_province_2023.csv`.
+- Metodo: province NUTS 3 con almeno 1 milione di abitanti, reati / abitanti al 1 gennaio * 100.000, anno 2023.
+- Limiti: ogni paese registra a modo suo; Parigi, Bruxelles e le città tedesche sono la sola città; dati spagnoli sui furti dubbi; la voce ICCS0502 (furti) non comprende i furti con effrazione (ICCS0501).

@@ -57,6 +57,7 @@
   var SEZIONI = [
     { path: 'acqua-del-sindaco/', label: 'Acqua del sindaco', tema: 'clima', d: 'com\'è l\'acqua del rubinetto nella tua zona' },
     { path: 'fogne/', label: 'Acqua e fogne', tema: 'clima', d: 'dove va l’acqua che scarichi: depuratori, fiumi, piene del Seveso e quanto si paga' },
+    { path: 'acqua-sotto/', label: 'L’acqua sotto Milano', tema: 'clima', d: 'i pozzi nella falda, quelli delle pompe di calore e che cosa c’è in quell’acqua' },
     { path: 'alberi/', label: 'Alberi della città', tema: 'clima', d: 'gli alberi del Comune quartiere per quartiere' },
     { path: 'natura/', label: 'Gli animali e le piante di Milano', tema: 'clima', d: 'le segnalazioni di animali e piante: quali specie, in che mese, in quale quartiere, chi è arrivato da fuori' },
     { path: 'aria/', label: 'Aria', tema: 'clima', d: 'le centraline di Milano, inquinante per inquinante' },
@@ -72,6 +73,7 @@
     { path: 'consumi/', label: 'Quanta corrente, quanta acqua', tema: 'clima', d: 'la corrente di Milano giorno per giorno, il caldo e l’acqua' },
     { path: 'milano-trema/', label: 'Quante volte Milano ha tremato', tema: 'clima', d: 'i terremoti sentiti in città dal 1065 al 2016' },
     { path: 'pioggia/', label: 'Quanto piove', tema: 'clima', d: 'la pioggia a Milano dal 1858, i giorni record e i pluviometri che sbagliano' },
+    { path: 'sole/', label: 'Quanto sole prende Milano', tema: 'clima', d: 'quanti giorni sereni e grigi ha Milano, e che cielo c’era il giorno che scegli' },
     { path: 'suolo/', label: 'Quanto suolo si consuma', tema: 'clima', d: 'il suolo cementato dal 2006, quartiere per quartiere e nella Città metropolitana' },
     { path: 'vibrazioni/', label: 'Il respiro di Milano', tema: 'clima', d: 'il sismografo sente il ritmo della città: la notte, il mattino, Ferragosto e il lockdown' },
     { path: 'rifiuti/', label: 'Rifiuti e differenziata', tema: 'clima', d: 'quanti rifiuti fa Milano, quanto ricicla e quanto costa, dal 2010' },

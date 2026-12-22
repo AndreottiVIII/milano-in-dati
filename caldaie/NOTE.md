@@ -37,3 +37,6 @@ Per riscaricarle: `_idee/fonti_2026-12-22/script/scarica_soda.py d7i4-7rpy <cart
 
 ## Da tenere d'occhio
 Il numero in home (`docs/temi.json`) è scritto a mano. Ricontrollare ogni tanto se il divieto del gasolio è stato approvato.
+
+## Capitolo sul clima (22/12/2026, pubblicato)
+`python -I -X utf8 caldaie/scripts/fai_gradi.py` -> `bozze-grafici/caldaie-v2/data/gradi.json`, poi `fai_pagina.py` li scrive dentro la pagina. Fonte: Eurostat nrg_chddr2_a (CC BY 4.0), copia in `caldaie/raw/`. Sono gradi giorno, non consumi: non scrivere che le caldaie consumano meno per questo.

@@ -24,3 +24,6 @@ Pagina nuova in anteprima: bozza `bozze-grafici/natale-v2/` (src/ + fai_pagina.p
 
 ## Dopo Natale 2026
 Quando NOAA o IEM avranno il dicembre 2026: `scarica_metar.py 2026`, poi in `fai_dati.py` il blocco METAR vale per tutti i giorni dopo il 24/8/2025 (da generalizzare se si aggiungono più inverni), poi rifare i passi 2-4. Le temperature arrivano da sole quando la pagina Temperature si aggiorna oltre il 1/1/2027.
+
+## Capitolo «Feste grigie» (22/12/2026, pubblicato)
+Dati del cielo: `python -I -X utf8 sole/scripts/fai_dati.py` -> `bozze-grafici/natale-v2/data/cielo.json`, poi `fai_pagina.py` li scrive dentro la pagina. Fonte ARPA Lombardia, radiazione globale (CC0); metodo in `sole/NOTE.md`.

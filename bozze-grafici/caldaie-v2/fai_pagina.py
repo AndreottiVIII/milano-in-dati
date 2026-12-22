@@ -8,6 +8,8 @@ Q = os.path.dirname(os.path.abspath(__file__))
 S = lambda n: open(os.path.join(Q, 'src', n), encoding='utf-8').read()
 J = json.load(open(os.path.join(Q, 'data', 'caldaie.json'), encoding='utf-8'))
 N = J['num']
+# capitolo sul clima: gradi giorno (python -I -X utf8 caldaie/scripts/fai_gradi.py), scritti dentro la pagina
+GRADI = json.load(open(os.path.join(Q, 'data', 'gradi.json'), encoding='utf-8'))
 
 
 def f0(v):
@@ -30,12 +32,13 @@ righe = [
     ('t-punti', '<strong>%s</strong> caldaie a gasolio registrate; %s hanno un controllo dal 2024.' % (f0(N['gasolio']), f0(N['gasolio_dal_2024']))),
     ('t-classifica', '<strong>%d</strong> caldaie a gasolio registrate nel quartiere %s, il primo; poi %s (%d) e %s (%d).' % (gq[0]['gasolio'], gq[0]['n'], gq[1]['n'], gq[1]['gasolio'], gq[2]['n'], gq[2]['gasolio'])),
 ]
+righe.append(('t-gradi', 'Caldo da raffrescare: <strong>%s</strong> contro 100 negli anni Ottanta; freddo da scaldare: %s.' % tuple(f0(100 * GRADI['oggi'][k] / GRADI['base'][k]) for k in ('cdd', 'hdd'))))
 tab = ''.join('<tr><td>%s</td><td>%d</td><td>%d</td></tr>' % (q['n'], q['gasolio'], q['gasolio_2024']) for q in gq[:10])
 statico = ('<div class="statico"><ul>' + ''.join('<li><a href="#%s">%s</a></li>' % r for r in righe) + '</ul>'
            '<table><tr><th>Quartiere</th><th>Caldaie a gasolio registrate</th><th>Con un controllo dal 2024</th></tr>' + tab + '</table>'
            '<p>I grafici richiedono JavaScript.</p></div>')
 h = S('pagina.html')
-for k, v in (('{{CSS}}', S('stile.css')), ('{{TIPJS}}', S('tip.js')), ('{{GRAFICI}}', S('grafici.js')), ('{{STATICO}}', statico)):
+for k, v in (('{{CSS}}', S('stile.css')), ('{{TIPJS}}', S('tip.js')), ('{{GRAFICI}}', S('grafici.js').replace('/*GRADI*/null', json.dumps(GRADI, separators=(',', ':')))), ('{{STATICO}}', statico)):
     h = h.replace(k, v)
 open(os.path.join(Q, 'index.html'), 'w', encoding='utf-8', newline='\n').write(h)
 print('index.html', len(h.encode('utf-8')), 'byte')

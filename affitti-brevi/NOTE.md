@@ -161,3 +161,9 @@ Fonte affitti: `docs\prezzi-case\data\zone_ultimo_semestre.csv`, campo `loc_cent
 - Non ho letto `calendar.csv.gz` (solo disponibilita', niente prezzi) ne' i testi delle recensioni.
 - Non ho confrontato con OpenStreetMap o altri portali.
 - Da decidere con Davide: se chiedere a Inside Airbnb i dati d'archivio (serve una richiesta formale: non l'ho fatta); se usare le abitazioni 2021 o 2023 come denominatore; se riportare i prezzi solo da giugno/settembre.
+
+## Capitolo «Le notti delle piattaforme» (22/12/2026, pubblicato)
+- Montaggio: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai_affitti-brevi.py` (parte dalla pagina pubblicata senza il capitolo).
+- Fonte: Eurostat `tour_ce_oan3` (guest nights: persone per notti) e `demo_r_pjanaggr3`, CC BY 4.0, scaricati il 22/12/2026 (copie in `affitti-brevi/raw/`).
+- Come rifare i dati: `python -I -X utf8 affitti-brevi/scripts/dati_piattaforme.py` -> `docs/affitti-brevi/data/piattaforme.json`, `piattaforme_citta.csv`.
+- Limiti: solo quattro piattaforme; provincia e non comune; Parigi è la sola città; le 16 città sono una scelta (21 province su 71 con oltre un milione di abitanti crescono più di Milano).

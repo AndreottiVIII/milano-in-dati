@@ -164,3 +164,10 @@ Spesa in milioni di euro (viaggiatori stranieri con destinazione il comune): 200
 - I dataset regionali dal 2011 al 2022 ("Flussi turistici della Regione") e "dal 2022" non si aprono: da riprovare più avanti.
 - Da decidere con Davide: se la pagina deve usare solo il comune (consigliato: ds211-ds220, CC BY) o aggiungere la provincia (stagionalità con albergo/extra); se mostrare la spesa BdI (stime, campione piccolo); come trattare il 2025 per la rottura ISTAT; se citare "Altri Paesi del Medio Oriente" come "Golfo" (non è esatto).
 - Non ho confrontato con il numero di passeggeri degli aeroporti (`ds526`, scaricato).
+
+## Capitolo «Il calendario delle fiere» (22/12/2026, pubblicato)
+- Montaggio: `bozze-grafici/fonti-dicembre/capitoli/scripts/fai2_turisti.py` (parte dalla pagina pubblicata senza il capitolo).
+- Fonte: Regione Lombardia, calendario fiere internazionali, nazionali e regionali (dataset evp6-cunn), CC0, scaricato il 22/12/2026 (`turisti/raw/lombardia_fiere_evp6-cunn.csv`).
+- Come rifare i dati: `python -I -X utf8 turisti/scripts/dati_fiere.py` -> `docs/turisti/data/fiere.json`, `fiere_per_anno.csv`, `fiere_per_mese.csv`.
+- Metodo: località RHO o MILANO; righe identiche contate una volta (11 su tutta la Lombardia, tra cui Made in Steel a ogni edizione); esclusa CPHI 2020 (durata di un anno). Notti per mese da `docs/turisti/data/dati.json`, medie 2016-2019 e 2022-2025.
+- Limiti: il calendario non è completo (manca per esempio il Micam di febbraio 2025, tenuto a Rho dal 23 al 25).
