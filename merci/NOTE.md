@@ -21,7 +21,7 @@ I testi e i grafici stanno in `bozze-grafici/merci-v2/src/`. Il programma dei da
 
 ## Metodo
 - Veicoli: viaggi con arrivo in una zona di Milano e partenza fuori da Milano, giorno feriale medio 2016 (stima della Regione). N1 fino a 3,5 t, N2 3,5-12 t, N3 oltre 12 t. Totale 32.277; i viaggi interni a Milano (2.784) sono esclusi.
-- Distanze: in linea d'aria tra il centro della zona di partenza e quello della zona «Milano 1-...». Le partenze senza zona (province e regioni vicine, porti, terminal, aeroporti, estero) stanno nel mucchio «da fuori».
+- Distanze: in linea d'aria tra il centro della zona di partenza e quello della zona «Milano 1-...». Le partenze senza zona (province e regioni vicine, porti, terminal, aeroporti, estero) stanno nella fascia «da fuori».
 - La zona chiamata «0» nel file delle forme è l'area di Linate (l'aeroporto è tra le partenze senza zona): in grigio sulla mappa. È una deduzione dalla posizione.
 - Tipi di merce: media 2023-2025 delle scaricate in provincia (NUTS 3 ITC4C).
 - Europa: tutte le province NUTS 3 con il dato 2025 (1.206), trasporto nazionale di ogni Paese. Nomi abbreviati o tradotti a mano nel programma.

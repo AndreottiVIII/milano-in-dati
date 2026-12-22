@@ -145,9 +145,9 @@ footer{margin:2em 0 0;font-size:.78rem;color:var(--mut)}
 <div class="fig">
   <h3 id="t-mucchi">Quanto da lontano arrivano</h3>
   <p class="sub">Veicoli merci che entrano a Milano in un giorno feriale del 2016, per distanza della zona di partenza dal centro, in km in linea d’aria.</p>
-  <p class="leggi">Come si legge: ogni pallino sono 100 veicoli al giorno. In blu scuro i camion oltre 12 tonnellate. «Da fuori»: altre regioni, estero, porti, terminal e aeroporti. Tocca un mucchio.</p>
-  <div class="chiave"><span><i class="c" style="background:#8fbbe3"></i>furgoni e camion fino a 12 t</span><span><i class="c" style="background:#0b3a6f"></i>camion oltre 12 t</span></div>
-  <div class="ch"><svg id="g-mucchi" role="group" aria-label="Veicoli merci per distanza di partenza, a mucchi di pallini"></svg></div>
+  <p class="leggi">Come si legge: ogni riga è una fascia di distanza, la barra parte da zero e il numero in fondo è il totale. «Da fuori»: altre regioni, estero, porti, terminal e aeroporti. Tocca una barra.</p>
+  <div class="chiave"><span><i style="background:#8fbbe3"></i>furgoni e camion fino a 12 t</span><span><i style="background:#0b3a6f"></i>camion oltre 12 t</span></div>
+  <div class="ch"><svg id="g-mucchi" role="group" aria-label="Veicoli merci per distanza di partenza, a barre divise tra veicoli fino a 12 tonnellate e camion oltre"></svg></div>
   <div class="tabs" id="tab-mucchi"></div>
   <p class="nota" id="n-mucchi"></p>
   <p class="src">Fonte: Regione Lombardia, matrice 2016 (CC0). Distanze calcolate da Milano in dati tra i centri delle zone.</p>
@@ -403,28 +403,28 @@ function mappa(D){
   tabella($('tab-mappa'),['Zona (comuni)','Veicoli al giorno','Oltre 12 t','km'],cima.filter(function(z){return Math.round(somma(z.v))>0}).map(function(z){return [z.c.join(', '),f0(somma(z.v)),f0(z.v[2]),f0(z.d)]}));
 }
 
-/* ---------- 2: i mucchi di pallini per distanza ---------- */
+/* ---------- 2: barre per distanza di partenza ---------- */
 function mucchi(D){
-  var svg=$('g-mucchi'),W=343,B=D.bande,cw=W/B.length,passo=8.4,r=3.6,per=5;
-  var righe=Math.max.apply(null,B.map(function(b){return Math.ceil(Math.round(b[1]/100)/per)}));
-  var T=44,H=T+righe*passo+40,base=T+righe*passo;
+  var svg=$('g-mucchi'),W=343,B=D.bande,L=82,R=46,RH=31,HB=19,T=20,SEP=30,QUI=4;
+  var mx=Math.max.apply(null,B.map(function(b){return b[1]})),H=T+B.length*RH+SEP;
+  var X=function(v){return v/mx*(W-L-R)};
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  tx(svg,0,13,'km dal centro',{fill:MUT});
+  tx(svg,W,13,'veicoli al giorno',{'text-anchor':'end',fill:MUT});
   B.forEach(function(b,i){
-    var x0=i*cw,g=el('g',{},svg),tot=Math.round(b[1]/100),pes=Math.min(tot,Math.round(b[2]/100));
-    el('rect',{x:x0,y:0,width:cw,height:H,fill:'transparent'},g);
-    for(var j=0;j<tot;j++){
-      el('circle',{cx:x0+cw/2+(j%per-(per-1)/2)*passo,cy:base-passo/2-Math.floor(j/per)*passo,r:r,fill:j<pes?BL5:BL2},g);
-    }
-    tx(g,x0+cw/2,base-Math.ceil(tot/per)*passo-6,f0(b[1]),{'text-anchor':'middle','font-weight':800,fill:INK});
-    tx(g,x0+cw/2,base+18,b[0],{'text-anchor':'middle',fill:INK});
-    var nome=b[0]==='da fuori'?'Da fuori':b[0]==='oltre 50'?'Oltre 50 km, in Lombardia':'Tra '+b[0].replace('-',' e ')+' km';
-    agganciaTip(g,nome,[{c:BL2,v:f0(b[1]),l:'veicoli al giorno'},{c:BL5,v:f0(b[2]),l:'oltre 12 t ('+f0(100*b[2]/b[1])+'%)'}]);
+    var y=T+i*RH+(i<QUI?0:SEP),g=el('g',{},svg),leg=b[1]-b[2],nome=b[0]==='da fuori'?'da fuori':b[0]+' km';
+    el('rect',{x:0,y:y,width:W,height:RH,fill:'transparent'},g);
+    tx(g,L-8,y+RH/2+5,nome,{'text-anchor':'end',fill:INK,'font-size':13});
+    el('rect',{x:L,y:y+(RH-HB)/2,width:X(leg),height:HB,fill:BL2},g);
+    el('rect',{x:L+X(leg),y:y+(RH-HB)/2,width:X(b[2]),height:HB,fill:BL5},g);
+    tx(g,L+X(b[1])+6,y+RH/2+5,f0(b[1]),{'font-weight':800,fill:INK,'font-size':13});
+    var titolo=b[0]==='da fuori'?'Da fuori':b[0]==='oltre 50'?'Oltre 50 km, in Lombardia':'Tra '+b[0].replace('-',' e ')+' km';
+    agganciaTip(g,titolo,[{v:f0(b[1]),l:'veicoli al giorno'},{c:BL2,v:f0(leg),l:'furgoni e camion fino a 12 t'},{c:BL5,v:f0(b[2]),l:'camion oltre 12 t ('+f0(100*b[2]/b[1])+'%)'}]);
   });
-  el('line',{x1:0,x2:W,y1:base+2,y2:base+2,stroke:ASSE},svg);
-  tx(svg,cw*2.5,base+34,'km dal centro di Milano',{'text-anchor':'middle',fill:MUT});
-  var x40=cw*4;
-  el('line',{x1:x40,x2:x40,y1:4,y2:base+2,stroke:INK,'stroke-width':1,'stroke-dasharray':'3 3'},svg);
-  tx(svg,x40-6,15,'← entro 40 km: '+f0(100*D.entro40/D.tot)+'%',{'text-anchor':'end','font-weight':800,fill:INK,'font-size':13});
+  el('line',{x1:L,x2:L,y1:T,y2:H,stroke:ASSE},svg);
+  var y40=T+QUI*RH+4;
+  el('line',{x1:0,x2:W,y1:y40,y2:y40,stroke:INK,'stroke-width':1,'stroke-dasharray':'3 3'},svg);
+  tx(svg,W,y40+18,'↑ entro 40 km: '+f0(100*D.entro40/D.tot)+'%',{'text-anchor':'end','font-weight':800,fill:INK,'font-size':13});
   var vic=B.slice(0,4),tv=somma(vic.map(function(b){return b[1]})),pv=somma(vic.map(function(b){return b[2]}));
   var fu=B[B.length-1];
   $('t-mucchi').textContent='Da vicino arrivano soprattutto furgoni e camion piccoli, da lontano i camion pesanti';
