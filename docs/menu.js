@@ -196,6 +196,7 @@
     { path: 'vie/', label: 'Donne nelle vie', tema: 'cultura', d: 'quante strade portano il nome di una donna' },
     { path: 'luoghi-cercati/', label: 'Luoghi più cercati', tema: 'cultura', d: 'cosa legge il mondo su Milano, da Wikipedia' },
     { path: 'milanese/', label: 'Il milanese', tema: 'cultura', d: 'le lingue di prima nei nomi dei paesi e nelle parole del lombardo' },
+    { path: 'prima-di-milano/', label: 'Milano prima di Milano', tema: 'cultura', d: 'la città dal 1783 al 1951 nei vecchi volumi di statistica: ruota degli esposti, colera, borghi fuori dalle mura, spagnola, fabbriche, auto del 1904, case di una stanza, bagno in casa' },
     { path: 'milano-raccontata/', label: 'Milano raccontata', tema: 'cultura', d: 'i luoghi della città nei film e nei libri' },
     { path: 'mura/', label: 'Le mura invisibili', tema: 'cultura', d: 'se i Bastioni dividono ancora Milano: laureati, locali, voto, prezzi, CAP' },
     { path: 'musei/', label: 'Musei', tema: 'cultura', d: 'visitatori dei musei di Milano, da Brera al Cenacolo ai civici' },
