@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """prepara.py - dati della pagina «Milano prima di Milano» (prima-di-milano).
 
-Legge i campioni già trascritti dalle prove ISTAT del 23/12/2026 (cartelle _idee/istat-carta_2026-12-23/<persone|lavoro|vita|novecento|case-voto>/dati/),
+Legge i campioni già trascritti dalle prove ISTAT del 23/12/2026 (cartelle _idee/istat-carta_2026-12-23/<persone|lavoro|vita|novecento|case-voto|giro2-industria|giro2-avanzi>/dati/),
 rifà i controlli delle somme contro i totali stampati e scrive un solo file:
     bozze-grafici/prima-di-milano-v2/data/prima.json
-Se la pagina è già pubblicata (docs/prima-di-milano/ esiste) lo copia anche lì.
+Con --pubblica lo copia anche nella pagina pubblicata (docs/prima-di-milano/data/); senza, non tocca docs/.
 Nessun numero nuovo: tutto viene dai csv trascritti dalle immagini delle pagine (volumi ISTAT, CC BY 4.0).
 Si può rilanciare quante volte si vuole: riscrive il file da capo.
 Uso: python -I -X utf8 prima-di-milano/scripts/prepara.py"""
-import csv, json, os, sys
+import csv, json, os, re, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -316,12 +316,126 @@ for b in bagno + fuori:
 D["bagno"] = {"bagno": bagno, "fuori": fuori, "latrina_1931": 56.9, "cucina_no_1931": 28.8, "termo_1931": 19.0,
               "bagno_citta_1931": [["Roma", 28.4], ["Milano", 23.5], ["Firenze", 17.6], ["Genova", 17.0], ["Torino", 8.6], ["Napoli", 7.6]]}
 
+# ---------- giro 2 (23/12/2026): meccanica, operai 1911, cascine, ruota dopo la chiusura, proprietari 1921 ----------
+AV = "giro2-avanzi/dati/"
+IN = "giro2-industria/dati/"
+
+# meccanica 1891-1951: addetti di fabbrica (senza i cantieri edili)
+with open(os.path.join(P, IN + "serie_industria_1891_1951.json"), encoding="utf-8") as f:
+    SI = json.load(f)
+assert [s["anno"] for s in SI] == [1891, 1911, 1927, 1937, 1951]
+for s in SI:
+    assert s["fabbriche"] == s["totale"] - (s["costruzioni"] or 0)
+    assert abs(100 * s["metalli"] / s["fabbriche"] - s["quota_metalli_fabbriche"]) < 0.06
+metallurgia = [x for x in fab if x[0] == "Metallurgia"][0][2]
+meccanica = [x for x in fab if x[0] == "Meccanica"][0][2]
+assert meccanica + metallurgia == SI[0]["metalli"] == 11394
+D["meccanica"] = {
+    "serie": [[s["anno"], s["fabbriche"], s["metalli"], s["tessile"]] for s in SI],
+    "meccanica_1891": meccanica, "metallurgia_1891": metallurgia,
+    "motori": [[1911, 12193], [1927, 45120], [1937, 107324]],
+    "densita_1927": {"Milano": 287.5, "Torino": 290.2},
+}
+
+# operai e ragazzi, 1911
+CL = leggi(IN + "1911_classi_comune_milano.csv", ";")
+CT = [r for r in leggi(IN + "1911_categorie_comune_milano.csv", ";") if r["categoria"] == "Industrie in complesso"][0]
+col_op = ("operai_m_sotto15", "operai_m_sopra15", "operai_f_sotto15", "operai_f_sopra15")
+for r in CL:
+    assert sum(i(r[c]) for c in col_op) == i(r["operai"]), r["classe"]
+assert sum(i(r["operai"]) for r in CL) == 129060
+# [nome del volume, operai, operaie, sotto i 15 anni (maschi), sotto i 15 anni (femmine)]
+grandi = [[r["classe"], i(r["operai"]), i(r["operai_f_sotto15"]) + i(r["operai_f_sopra15"]),
+           i(r["operai_m_sotto15"]), i(r["operai_f_sotto15"])] for r in CL if i(r["operai"]) >= 1000]
+assert len(grandi) == 21, len(grandi)
+tot_f = i(CT["operai_f_sotto15"]) + i(CT["operai_f_sopra15"])
+assert (i(CT["operai"]), tot_f, i(CT["operai_m_sotto15"]), i(CT["operai_f_sotto15"])) == (129060, 37018, 7130, 4345)
+DIM = leggi(IN + "1911_imprese_per_dimensione_comune_milano.csv", ";")
+D["operai1911"] = {"classi": grandi, "operai": 129060, "operaie": 37018, "ragazzi_m": 7130, "ragazzi_f": 4345,
+                   "imprese": 8238, "imprese_fino_5": 4531, "imprese_oltre_1000": 8}
+
+# cascine: i 90 nomi elencati dal censimento del 1951 fuori dal centro «Milano», seguiti in otto censimenti
+sys.path.insert(0, os.path.join(P, "giro2-avanzi", "script"))
+from confronto_cascine import ALIAS, norm
+ANNI = [1951, 1961, 1971, 1981, 1991, 2001, 2011, 2021]
+per_anno = {}
+for a in ANNI:
+    voci = []
+    for r in leggi(AV + "localita_%d.csv" % a):
+        if r["tipo"] == "case_sparse":
+            continue
+        n = norm(r["nome"])
+        voci.append((n, ALIAS.get(n, (n, ""))[0], i(r["residenti_%d" % a])))
+    per_anno[a] = voci
+nomi = []
+for r in leggi(AV + "localita_1951.csv"):
+    if r["tipo"] == "case_sparse" or norm(r["nome"]) == "milano":
+        continue
+    n = norm(r["nome"])
+    k = ALIAS.get(n, (n, ""))[0]
+    mostra = re.sub(r"^Cascina ", "", re.sub(r"\s*\(.*?\)|\*", "", r["nome"]).strip())
+    valori, insieme = [], []
+    for a in ANNI:
+        righe_k = [v for v in per_anno[a] if v[1] == k]
+        if not righe_k:
+            valori.append(None)
+            continue
+        if k == "selvanesco e gaggiolo":
+            # separati fino al 1971; dal 1991 l'ISTAT ne fa un nucleo solo
+            proprie = [v for v in righe_k if v[0] == n]
+            if proprie:
+                valori.append(proprie[0][2])
+            else:
+                valori.append(sum(v[2] for v in righe_k))
+                insieme.append(a)
+        else:
+            valori.append(sum(v[2] for v in righe_k))
+    if r["tipo"] == "centro":
+        tipo = "borgo"
+    elif r["nome"].startswith(("Cascina ", "Cascinazza", "Cascinetta", "Cascinette", "Cassinazza", "Cassinetta")):
+        tipo = "cascina"
+    elif r["nome"].startswith("Molino "):
+        tipo = "mulino"
+    else:
+        tipo = "altro"
+    nomi.append([mostra, tipo, valori, insieme])
+conta_tipi = {t: sum(1 for x in nomi if x[1] == t) for t in ("borgo", "cascina", "mulino", "altro")}
+assert len(nomi) == 90 and conta_tipi == {"borgo": 7, "cascina": 71, "mulino": 6, "altro": 6}, conta_tipi
+assert sum(x[2][0] for x in nomi) == 13755 - 415
+RIE = leggi(AV + "riepilogo_localita.csv")
+assert [i(r["anno"]) for r in RIE] == ANNI and [i(r["nuclei"]) for r in RIE] == [83, 78, 35, 10, 3, 5, 5, 6]
+D["cascine"] = {
+    "anni": ANNI, "nomi": nomi, "tipi": conta_tipi,
+    "trovati": [sum(1 for x in nomi if x[2][k] is not None) for k in range(8)],
+    # anno, nuclei abitati, abitanti dei nuclei, case sparse, tutti gli abitanti fuori dal centro «Milano»
+    "riepilogo": [[i(r["anno"]), i(r["nuclei"]), i(r["residenti_nuclei"]), i(r["case_sparse"]), i(r["fuori_dal_centro_Milano"])] for r in RIE],
+    "carcere_2021": 831, "campo_2021": 270,
+}
+assert D["cascine"]["trovati"][0] == 90 and D["cascine"]["trovati"][7] == 10, D["cascine"]["trovati"]
+print("cascine: nomi del 1951 ritrovati a ogni censimento", D["cascine"]["trovati"])
+
+# la ruota dopo la chiusura (1887)
+RD = {r["voce"]: i(r["valore"]) for r in leggi(AV + "ruota_dopo_chiusura.csv")}
+p = "brefotrofio_milano_1887_"
+assert RD[p + "presenti_1_gennaio"] + RD[p + "ammessi"] - RD[p + "morti"] - RD[p + "cessati_altro"] == RD[p + "rimasti_31_dicembre"]
+l54 = [r for r in D["ruota"]["legittimi"] if r[0] == 1854][0]
+D["ruota"]["confronto"] = {"ruota_1854": [l54[2], l54[1]], "ammessi_1887": [RD[p + "ammessi_legittimi"], RD[p + "ammessi"]],
+                           "presenti_1887": RD[p + "presenti_1_gennaio"], "morti_1887": RD[p + "morti"]}
+
+# proprietari di case o terreni, censimento 1921, Lombardia, Tav. XXIV A (p. 647) e B (p. 650): [uomini, donne]
+pr = {"solo terreni": [943, 591], "solo fabbricati": [3079, 2211], "terreni e fabbricati": [3908, 2173]}
+uomini = sum(v[0] for v in pr.values())
+donne_pr = sum(v[1] for v in pr.values())
+assert (uomini, donne_pr, uomini + donne_pr) == (7930, 4975, 12905)
+D["case"]["proprietari_1921"] = {"tutti": uomini + donne_pr, "donne": donne_pr, "per_mille": 17}
+
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 txt = json.dumps(D, ensure_ascii=False, separators=(",", ":"))
 open(OUT, "w", encoding="utf-8").write(txt)
 print("scritto", OUT, len(txt.encode("utf-8")), "byte")
+# La copia nella pagina pubblicata si fa solo alla pubblicazione, chiedendola: python ... prepara.py --pubblica
 pub = os.path.join(R, "docs", "prima-di-milano", "data")
-if os.path.isdir(os.path.dirname(pub)):
+if "--pubblica" in sys.argv and os.path.isdir(os.path.dirname(pub)):
     os.makedirs(pub, exist_ok=True)
     open(os.path.join(pub, "prima.json"), "w", encoding="utf-8").write(txt)
     print("copiato anche in", pub)

@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = None
+PRE = os.environ.get("FOTO_PREFISSO", "")
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8781/anteprima/prima-di-milano/"
 OUT = os.path.join(R, "_idee", "istat-carta_2026-12-23", "costruiti")
@@ -25,16 +26,16 @@ with sync_playwright() as p:
         im = Image.open(tmp)
         h = im.height
         for f in os.listdir(OUT):
-            if f.startswith("prima-di-milano_%d" % larg):
+            if f.startswith(PRE + "prima-di-milano_%d" % larg):
                 os.remove(os.path.join(OUT, f))
         if h <= 8000:
-            im.save(os.path.join(OUT, "prima-di-milano_%d.png" % larg))
+            im.save(os.path.join(OUT, PRE + "prima-di-milano_%d.png" % larg))
             print(larg, h, "una foto")
         else:
             n = -(-h // 6000)
             alto = -(-h // n)
             for k in range(n):
-                im.crop((0, k * alto, im.width, min(h, (k + 1) * alto))).save(os.path.join(OUT, "prima-di-milano_%d_%d.png" % (larg, k + 1)))
+                im.crop((0, k * alto, im.width, min(h, (k + 1) * alto))).save(os.path.join(OUT, PRE + "prima-di-milano_%d_%d.png" % (larg, k + 1)))
             print(larg, h, n, "pezzi da", alto)
         im.close()
         os.remove(tmp)

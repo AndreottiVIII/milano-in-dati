@@ -43,3 +43,16 @@ Licenza di tutti i volumi: ISTAT, CC BY 4.0. Abitanti per i tassi delle cause di
 2. **Mocarelli sui Corpi Santi**: esiste. L. Mocarelli, «The long-term evolution of the suburbs of Milan», Popolazione e Storia 16(1), 2015, pp. 135-156 (scheda su boa.unimib.it/handle/10281/88901): parla dei Corpi Santi dal Settecento e della loro annessione. Citato sotto il grafico.
 3. **Ruota, 15.041 due volte**: riletto a 500 dpi (Mov. stato civile 1864, PDF 79, immagine in `prima-di-milano/pagine/esposti_p79_morti.png`): la cifra è stampata davvero uguale nel 1811-1820 e nel 1831-1840. La tavola non ha un totale dei morti e il testo (PDF 80) non dà altri numeri per controllarla. Resta come stampata, nei limiti, insieme al 1.597 del 1791-1800; la colonna dei morti non va nel grafico.
 4. **Cause di morte contro la serie del Comune**: contano cose diverse. Il volume del 1881 (PDF 7-8) conta le morti «avvenute» nel comune, di residenti e di «avventizi», «esclusi i nati-morti»; nei capoluoghi lombardi 1.985 morti su 10.000 erano di popolazione avventizia; il volume stesso avverte che la divisione è «grossolanamente» approssimativa. La serie del Comune (ds71) conta i decessi dei residenti registrati in anagrafe, per data di registrazione (metadati del dataset). Il 1918 più alto nei volumi (+1.319) fa pensare ai malati venuti da fuori: è una deduzione. Scritto nei limiti; le due serie non stanno mai nello stesso grafico.
+
+## Secondo giro (23/12/2026): quattro aggiunte, in anteprima
+Capitoli «La città della meccanica» (`#meccanica`) e «Chi lavorava in fabbrica» (`#operai1911`), capitolo «Le cascine dentro il comune» (`#cascine`), grafico 1854 contro 1887 nella ruota, frase sui proprietari del 1921 in «Case strette».
+
+Come si rifà:
+1. `python -I -X utf8 prima-di-milano/scripts/prepara.py` -> `prima.json` del sorgente. Non tocca più `docs/`: la copia nella pagina pubblicata si chiede con `--pubblica`.
+2. `python -I -X utf8 prima-di-milano/scripts/giro2.py` -> parte dalla pagina pubblicata e scrive il sorgente, con i pezzi di `scripts/giro2/`. Vale fino alla pubblicazione; dopo si modifica il sorgente a mano.
+3. `python -I -X utf8 prima-di-milano/scripts/anteprima.py` (al posto di `anteprima.py prima-di-milano`): l'anteprima legge i suoi dati, non quelli pubblicati.
+4. Controlli: `controlla.py` e `scatta.py` con l'indirizzo come argomento; con `FOTO_PREFISSO=giro2_` le foto non coprono quelle vecchie.
+
+Dati: `giro2-industria/dati/` (serie 1891-1951, classi e categorie 1911), `giro2-avanzi/dati/` (località 1951-2021, ruota 1887). I proprietari del 1921 sono scritti in `prepara.py` e riletti sull'immagine di p. 647.
+
+Scelte: il muro segue i 90 nomi del 1951 (7 borghi, 71 cascine, 6 mulini, 6 altri luoghi); i numeri grandi sono quanti dei 90 nomi ci sono a ogni censimento, i «nuclei abitati» ISTAT stanno solo nella tabella. Nella meccanica il secondo colore è il verde M2: blu e lilla non passavano il controllo per chi non distingue bene i colori.

@@ -70,7 +70,7 @@ with sync_playwright() as p:
         print("testi piccoli", r["piccoli"][:10])
         print("testi che si toccano", r["tocchi"][:30])
         print("testi fuori dal disegno", r["fuori"][:20])
-        pg.screenshot(path=os.path.join(FOTO, "prima-di-milano_intera_%d.png" % larg), full_page=True)
+        pg.screenshot(path=os.path.join(FOTO, os.environ.get("FOTO_PREFISSO", "") + "prima-di-milano_intera_%d.png" % larg), full_page=True)
         if tocco:
             for t in r["titoli"]:
                 print("titolo:", t)
