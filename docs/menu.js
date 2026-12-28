@@ -150,6 +150,7 @@
     { path: 'voli/', label: 'Dove si vola da Milano', tema: 'muoversi', d: 'verso quali città partono i voli da Linate, Malpensa e Bergamo, e come è cambiata la mappa dal 2004' },
     { path: 'merci/', label: 'Le merci di Milano', tema: 'muoversi', d: 'i furgoni e i camion che entrano in città, che cosa scaricano e quanto pesa' },
     { path: 'metro/', label: 'Il metrò', tema: 'muoversi', d: 'la rete cresce, i passeggeri no' },
+    { path: 'm4/', label: 'Milano con e senza la M4', tema: 'muoversi', d: 'scegli il quartiere: minuti e persone raggiungibili, con la metropolitana blu e senza' },
     { path: 'sharing/', label: 'Monopattini, scooter e auto in condivisione', tema: 'muoversi', d: 'quanto si usano i mezzi in condivisione, dal 2011 a oggi' },
     { path: 'incroci/', label: 'Incroci e incidenti', tema: 'muoversi', d: 'dove si concentrano gli incidenti, incrocio per incrocio, dal 2010' },
     { path: 'parcheggi/', label: 'Parcheggi', tema: 'muoversi', d: 'quanto spazio della città è dato alle auto ferme (stime)' },

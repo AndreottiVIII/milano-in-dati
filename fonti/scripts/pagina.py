@@ -527,7 +527,9 @@ def riscrivi(t, riscritture):
 def etichette_menu(docs):
     try:
         t = (docs / "menu.js").read_text(encoding="utf-8")
-        return {m.group(2): m.group(4) for m in re.finditer(r"path:\s*(['\"])(.+?)/?\1\s*,\s*label:\s*(['\"])(.*?)\3\s*\}", t)}
+        # dopo label ci sono tema e descrizione: ci si ferma alla prima virgoletta non preceduta da una barra
+        return {m.group(2): re.sub(r"\\(.)", r"\1", m.group(4))
+                for m in re.finditer(r"path:\s*(['\"])(.+?)/?\1\s*,\s*label:\s*(['\"])((?:\\.|(?!\3).)*)\3", t)}
     except OSError:
         return {}
 
