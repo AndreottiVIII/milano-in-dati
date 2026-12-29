@@ -62,11 +62,11 @@ O_ = osm_rows(OSMX['elements']); T_ = O_.t
 def tag(k): return T_.map(lambda t: t.get(k))
 def bad(t): return any(k in t for k in ['disused', 'abandoned', 'disused:tourism', 'was:tourism', 'disused:shop']) or t.get('access') in ('private', 'no')
 LOG['osm_extra_timestamp'] = OSMT
-# -------- cinema (filiera 14, sola lettura)
-cn = pd.read_csv(ROOT + '/cinema-spariti/pulito/cinema.csv', dtype=str, encoding='utf-8-sig')
-LOG['cinema_stato_2026'] = cn.stato_2026.value_counts().to_dict()
-ca = cn[cn.stato_2026.str.startswith('attivo')]
-d = finish('cinema', pd.DataFrame({'nome': ca.nome.values, 'lon': ca.lon.values, 'lat': ca.lat.values, 'sub': ''}), 'filiera 14 (cinema-spariti), cinema.csv, solo stato_2026 = attivo', 'OSM 29/10/2026', len(ca), 'solo i cinema aperti; esclusi 168 chiusi, 4 da verificare, 2 disused; sono 29, non 28', dedup_m=40, same_name=False)
+# -------- cinema (filiera 14, sola lettura): lo stesso elenco della pagina Cinema spariti, voci con st = aperto
+cj = json.load(open(ROOT + '/docs/cinema-spariti/data/cinema.json', encoding='utf-8'))
+ca = [z for z in cj['cinema'] if z['st'] == 'aperto']
+LOG['cinema_meta'] = cj['meta']; LOG['cinema_aperti'] = [z['n'] for z in ca]; LOG['cinema_non_confermati'] = [z['n'] for z in ca if z.get('dc')]
+d = finish('cinema', pd.DataFrame({'nome': [z['n'] for z in ca], 'lon': [z['lon'] for z in ca], 'lat': [z['lat'] for z in ca], 'sub': ['non confermato' if z.get('dc') else '' for z in ca]}), 'filiera 14 (cinema-spariti), stesso elenco della pagina Cinema spariti, solo le sale aperte', 'OSM 29/10/2026, controllati il 29/12/2026', len(ca), 'solo i cinema aperti; %d non confermati da una programmazione' % sum(1 for z in ca if z.get('dc')), dedup_m=40, same_name=False)
 # -------- teatri e musei
 th = O_[(tag('amenity') == 'theatre').values].copy(); th['sub'] = 'teatro'
 mu = O_[(tag('tourism') == 'museum').values].copy(); mu['sub'] = 'museo OSM'
