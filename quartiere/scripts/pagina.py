@@ -514,10 +514,10 @@ add('pietre', 'Storia e memoria', 'Pietre d\'inciampo ogni 10.000 abitanti', 'pi
     origine_citta='calcolato: somma pietre / somma abitanti × 10.000 (pietre-inciampo/data/nil.csv)')
 st = read_csv('statue/data/per_nil.csv')
 st_c = sum(num(r['opere']) for r in st) / sum(num(r['area_kmq']) for r in st)
-add('opere', 'Storia e memoria', 'Statue, lapidi e murali per km²', 'statue', 'statue/data/per_nil.csv', 'opere_per_kmq', 2026,
+add('opere', 'Storia e memoria', 'Statue e murali per km²', 'statue', 'statue/data/per_nil.csv', 'opere_per_kmq', 2026,
     'per km²', 'num', round(st_c, 1), full(cells(st, 'id_nil', 'opere_per_kmq')),
-    alto='più statue, lapidi e murali per km²', basso='meno statue, lapidi e murali per km²', evid=False,
-    nota='Opere trovate in Wikidata, OpenStreetMap e catalogo ICCD: non è un censimento completo.',
+    alto='più statue e murali per km²', basso='meno statue e murali per km²', evid=False,
+    nota='Opere trovate in Wikidata, OpenStreetMap e catalogo ICCD: non è un censimento completo. Le lapidi sono nella pagina Lapidi e targhe.',
     origine_citta='calcolato: somma opere / somma area_kmq (statue/data/per_nil.csv)')
 
 # ================================================================== VOTO

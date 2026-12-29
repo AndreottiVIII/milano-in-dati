@@ -43,7 +43,7 @@
     'beni-confiscati': ['confiscati', 'dove', 'Beni confiscati', 'beni confiscati alla mafia nel quartiere', 'c'],
     'botteghe': ['botteghe', 'tuo', 'Botteghe storiche', 'botteghe storiche nel quartiere', 'c'],
     'pietre-inciampo': ['pietre', 'quartieri', 'Pietre d’inciampo', 'pietre d’inciampo ogni 10.000 abitanti'],
-    'statue': ['opere', 'dove', 'Statue e monumenti', 'statue, lapidi e murali per km²'],
+    'statue': ['opere', 'dove', 'Statue e monumenti', 'statue e murali per km²'],
     'elezioni': ['affluenza22', 'luogo', 'Elezioni', 'affluenza alle politiche 2022']
   };
   /* i quattro numeri della home (se uno manca si passa al successivo) */
