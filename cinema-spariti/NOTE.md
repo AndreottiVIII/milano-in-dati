@@ -41,3 +41,34 @@ Cosa è stato deciso o trovato:
 - **Numeri**: massimo di sale attive nel 1960 = 119 poi chiuse + 4 aperte con anno noto = 123 (la stampa dice circa 160 negli anni Settanta; il nostro 1970 è 111+5). Chiusure per decennio: 1980: 50, 2000: 31, 1970: 21, 1930: 20. Riferimenti stampa sul grafico etichettati come stime: 110 nel 1950 (VareseNews 2019), circa 160 anni Settanta e 29 nel 2022 (Il Giorno).
 - **Trappola grafica**: la curva delle sale poi chiuse scende per forza vicino al presente (si vedono solo le chiuse): la pagina lo dice sotto il grafico.
 - Trappola tecnica: con python -I il terminale Windows stampa in cp1252; per stampare accenti usare sys.stdout.reconfigure(encoding="utf-8").
+
+
+## Fase 3 (29/12/2026): correzioni, biglietti e prezzi (pagina pubblicata)
+Programmi: scripts\12_prezzi_biglietti.py e scripts\13_sale_aperte.py (dati), bozze-grafici\fonti-dicembre\capitoli\scripts\fai8_cinema-spariti.py (pagina), foto8_cinema.py (schermate e controlli). Dati in docs\cinema-spariti\data: prezzi.json, biglietti.json, cinema.json e ohm_cinema_anni.json corretti; in serie.json è cambiato solo il conto delle sale aperte. L’ordine è pagina_dati.py, poi 13_sale_aperte.py una volta sola.
+
+**Prezzi 1948-1978** (Milano, lire): ISTAT, Annuario statistico italiano, volumi 1949-50 e 1952-1979, letti a immagine; volume, pagina e tavola di ogni anno in pulito\prezzi_1948_1978.csv. Se due volumi danno lo stesso anno vale il più recente. Dal gennaio 1953 regole nuove: non si confronta con prima. Dal volume 1980 la tavola non c'è più.
+
+**Biglietti 1936-1941**: ISTAT, Annuario 1938-1943 (pulito\biglietti_1936_2010.csv). **1995-2010**: Comune ds157; il 2005 è vuoto, il 1998 ripete il 1999. Per il 1998 vale ISTAT, Statistiche culturali 1998, tav. 6.11 (7.525.249); l'ISTAT conferma il 1999 (6.619.809). Abitanti: Comune ds1494, popolazione calcolata. Dal 1942 al 1994 nessun dato della sola Milano.
+
+**28 e 29**: la mappa contava anche l'Ariberto (solo OpenHistoricalMap, 1969-oggi). Zero lo classifica tra i teatri e non è negli elenchi dei cinema: nel 2026 non si conta più.
+
+**Sale aperte oggi: 30** (controllo del 29/12/2026). MM = https://www.mymovies.it/cinema/milano/ con orari del 29/12/2026; CS = https://www.comingsoon.it/cinema/milano/ (elenco, senza date).
+| Sala | Prova | Esito |
+|---|---|---|
+| Ducale, UCI Bicocca, Gloria, Orfeo, Arcobaleno, Ariosto, Centrale, Colosseo, Eliseo, Anteo, Anteo CityLife, Il Cinemino, Noise, Palestrina, Mexico, Beltrade, Martinitt, Plinius | MM e CS | aperte |
+| UCI Certosa | MM e CS come «Cinelandia Milano Certosa» | aperta, nome cambiato |
+| Cineteca Milano Arlecchino | MM; https://www.cinetecamilano.it/ (film dal 29 al 31/12/2026) | aperta |
+| Cinema Godard | CS; ciclo da ottobre 2026 a maggio 2027: https://www.mentelocale.it/milano/139227-human-brains-screen-talk-al-cinema-godard-incontri-e-proiezioni-su-neuroscienze-e-studi-sul-cervello-umano.htm | aperta |
+| Notorious Merlata Bloom | MM e CS; 10 sale, 15/11/2023: https://www.cinefilos.it/cinema-news/2023/notorious-cinemas-apre-il-merlata-bloom-a-milano-596507 ; nel comune di Milano, Municipio 8 (Nominatim) | AGGIUNTA |
+| Wanted Clan | MM (film alle 21 del 29/12/2026) e CS, via Tertulliano 68, Municipio 4. La data di apertura, 24/10/2024, è da confermare | AGGIUNTA |
+| Cineteca Milano MIC | MM; cinetecamilano.it (film il 29 e il 31/12/2026); viale Fulvio Testi 121, Municipio 9. Anno di apertura non messo: le fonti oscillano tra 2011 e 2012 | AGGIUNTA |
+| Casoretto | Il Giorno 26/5/2026: chiuso da circa trent'anni, https://www.ilgiorno.it/speciali/servizi/lex-cinema-e-il-progetto-4c6edcb3 ; Zero 2020: chiuso dal 1997 | TOLTA dalle aperte, non messa tra le 171 chiuse |
+| Arena Umanitaria | non è tra le quattro arene AriAnteo 2026: https://www.mentelocale.it/milano/126890-arianteo-milano-2026-programma-location-e-biglietti-per-un-estate-di-cinema-all-aperto.htm | NON confermata, lasciata |
+| Cineteca Milano Meet | non compare tra le sedi su cinetecamilano.it | NON confermata, lasciata |
+| Auditorium Don Bosco | Movieplayer: nessun film in programma | NON confermata, lasciata |
+| Cineteatro San Carlo | Zero lo elenca, nessun film trovato | NON confermata, lasciata |
+| Cine teatro Delfino | CS lo elenca, trovati solo spettacoli teatrali | NON confermata, lasciata |
+| Medicinema Niguarda | attività nel 2026 (sala dell'ospedale), nessun programma di fine anno | NON confermata, lasciata |
+| Nuovo Armenia | nuovoarmenia.it: «Attualmente non ci sono eventi» | NON aggiunta |
+
+Non sono in elenco ma ComingSoon le dà come cinema: Asteria (film il 29/12/2026 su MYmovies), Osoppo, Oscar, Orizzonte, Rosetum, Gregorianum, Wagner, Stella, Santa Maria del Rosario, San Fedele. Non aggiunte.

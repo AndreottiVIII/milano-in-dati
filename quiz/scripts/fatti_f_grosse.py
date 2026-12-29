@@ -142,11 +142,11 @@ def cultura():
     ap = p.v(C, 'aperti_oggi_totale')
     s60 = p.calc('p[0]+p[1]')
     out.append(numero(p, id='cinema-1960', pagina='cinema-spariti', diff='media',
-        domanda='Nel 1960 a Milano c’erano almeno quante sale cinematografiche attive? (Oggi i cinema aperti sono 28.)',
+        domanda='Nel 1960 a Milano c’erano almeno quante sale cinematografiche attive? (Oggi i cinema aperti risultano 30.)',
         v=s60, lo=0, hi=400, passo=5, unita='sale',
         confronto=[('cinema aperti oggi', ap, 'sale'), ('sale attive nel 1960 (almeno)', s60, 'sale')],
-        spiega='Almeno 123 sale, il massimo di sempre: il conto è per difetto, perché mancano le sale parrocchiali e le arene. Oggi ne restano 28.',
-        anno='1960', fonte='spazioCinema, Wikidata e Wikipedia; cinema aperti oggi: OpenStreetMap', licenza='CC BY-SA 4.0'))
+        spiega='Almeno 123 sale, il massimo di sempre: il conto è per difetto, perché mancano le sale parrocchiali e le arene. Oggi ne risultano aperti 30.',
+        anno='1960', fonte='spazioCinema, Wikidata e Wikipedia; cinema aperti oggi: OpenStreetMap, controllati il 29/12/2026', licenza='CC BY-SA 4.0'))
 
     # --- Film girati o ambientati a Milano
     R = 'milano-raccontata/data/stats.json'
